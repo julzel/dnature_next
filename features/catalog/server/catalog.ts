@@ -17,7 +17,15 @@ type PublishedProductContent = {
   assets: ContentfulAsset[];
 };
 
-export async function loadAvifyCatalog(): Promise<AvifyProduct[]> {
+// The store uses one inventory location. Overlapping cart and quote requests
+// can share the same pagination, but never reuse a settled price or failure.
+let loadingInventory: Promise<AvifyProduct[]> | undefined;
+export function loadAvifyCatalog(): Promise<AvifyProduct[]> {
+  loadingInventory ??= fetchInventory().finally(() => { loadingInventory = undefined; });
+  return loadingInventory;
+}
+
+async function fetchInventory(): Promise<AvifyProduct[]> {
   const first = await getAvifyProducts({ page: 1, pageSize: AVIFY_PAGE_SIZE });
   const products = [...first.products];
   const total = first.totalCount;

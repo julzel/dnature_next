@@ -15,7 +15,7 @@ export const previewPackages: FeedingPackage[] = [
 ].map((pack) => {
   const subtotal = pack.lines.reduce((sum, line) => sum + line.quantity * line.price, 0);
   const iva = Math.round(subtotal * .13);
-  return { ...pack, subtotal, iva, total: subtotal + iva, ready: pack.id !== "premium", issues: pack.id === "premium" ? ["Probiótico: confirmar existencias y la pauta de uso antes de completar este paquete."] : [], notes: ["El excedente de los envases no aumenta la porción diaria."] };
+  return { ...pack, lines: pack.lines.map((line) => ({ ...line, parentSku: line.sku })), subtotal, iva, total: subtotal + iva, ready: pack.id !== "premium", issues: pack.id === "premium" ? ["Probiótico: confirmar existencias y la pauta de uso antes de completar este paquete."] : [], notes: ["El excedente de los envases no aumenta la porción diaria."] };
 });
 
 export const previewQuote: QuoteResponse = {

@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 import { indexingHeaders } from "./lib/seo/config";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["better-auth", "pg"],
+  // Developer-only account files must stay out of deployment artifacts.
+  outputFileTracingExcludes: { "/*": ["./.dnature/**/*"] },
   allowedDevOrigins: (process.env.ALLOWED_DEV_ORIGINS ?? "")
     .split(",")
     .map((hostname) => hostname.trim())

@@ -13,12 +13,12 @@ const packageSchema = z.object({
   subtotal: z.number().nonnegative(), iva: z.number().nonnegative(), total: z.number().nonnegative(),
   issues: z.array(z.string()), notes: z.array(z.string()),
   lines: z.array(z.object({
-    sku: z.string(), name: z.string(), presentation: z.string(), href: z.string().regex(/^\/producto\/[^/?#\\]+$/),
+    parentSku: z.string().optional(), sku: z.string(), name: z.string(), presentation: z.string(), href: z.string().regex(/^\/producto\/[^/?#\\]+$/),
     quantity: z.number().int().positive(), price: z.number().nonnegative(), role: z.string(), note: z.string(),
   })),
 });
 
-const planSchema = z.object({
+export const planSchema = z.object({
   pet: feedingPetSchema,
   days: z.union([z.literal(14), z.literal(28)]),
   calculatedAt: z.iso.datetime(),

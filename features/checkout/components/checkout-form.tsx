@@ -14,10 +14,10 @@ import { OrderTotals } from "./order-totals";
 import { OrderReview } from "./order-review";
 import styles from "./checkout.module.css";
 
-export function CheckoutForm({ items, blocked, hidden = false, onStepChange }: { items: CartItem[]; blocked: boolean; hidden?: boolean; onStepChange?: (step: CartStep) => void }) {
+export function CheckoutForm({ contact, items, blocked, hidden = false, onStepChange }: { contact?: Pick<CheckoutFields, "name" | "phone">; items: CartItem[]; blocked: boolean; hidden?: boolean; onStepChange?: (step: CartStep) => void }) {
   const form = useRef<HTMLFormElement>(null);
   const submitting = useRef(false);
-  const [fields, setFields] = useState<CheckoutFields>({ ...emptyCheckout });
+  const [fields, setFields] = useState<CheckoutFields>({ ...emptyCheckout, ...contact });
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [error, setError] = useState<string | null>(null);
   const [issues, setIssues] = useState<{ sku: string; message: string }[]>([]);
@@ -61,7 +61,7 @@ export function CheckoutForm({ items, blocked, hidden = false, onStepChange }: {
   return <div className={styles.checkout}>
     {order ? <OrderReview order={order} onEdit={handleEdit} /> : <form ref={form} onSubmit={handleSubmit} noValidate aria-busy={pending}>
       <h2 id="checkout-title" tabIndex={-1}>Completa tu pedido</h2>
-      <p>Completá tus datos y elegí cómo recibirlo. Te prepararemos un resumen para enviar por WhatsApp.</p>
+      <p>{contact ? "Revisá los datos de Mi DNAture" : "Completá tus datos"} y elegí cómo recibirlo. Te prepararemos un resumen para enviar por WhatsApp.</p>
       {prepared && <p role="status">El carrito cambió. Generá un nuevo resumen con tu selección actual.</p>}
       <fieldset disabled={pending} className={styles.fields}>
         <legend>Tus datos</legend>

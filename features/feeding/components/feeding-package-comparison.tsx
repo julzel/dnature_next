@@ -5,12 +5,16 @@ import { FeedingPackage } from "./feeding-package";
 import styles from "./feeding-results.module.css";
 
 export function FeedingPackageComparison({ result, days, savedDate }: { result: FeedingResult; days: number; savedDate?: string }) {
-  const [selected, setSelected] = useState(result.packages.find((pack) => pack.ready)?.id ?? result.packages[0]?.id);
+  const available = result.packages.filter((pack) => pack.ready).sort((a, b) => a.total - b.total);
+  const [selected, setSelected] = useState(available[0]?.id ?? result.packages[0]?.id);
   const group = useId();
 
   function handleSelect(event: ChangeEvent<HTMLInputElement>) { setSelected(event.currentTarget.value); }
 
   return <>
+    {available.length > 1 && available[0].total < available[1].total && <p className={styles.lowest}>
+      <strong>{available[0].name}</strong> es el paquete completo de menor costo para {result.name} en esta propuesta.
+    </p>}
     <fieldset className={styles.mobileComparison}>
       <legend>Compará sus opciones</legend>
       <div>{result.packages.map((pack) => <label key={pack.id} data-selected={selected === pack.id}>

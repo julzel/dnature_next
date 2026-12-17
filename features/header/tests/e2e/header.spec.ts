@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { dismissArrivalDialog } from "../../../../tests/helpers/dismiss-arrival-dialog";
 
-test.beforeEach(async ({ page }) => { await page.goto("/", { waitUntil: "commit" }); await dismissArrivalDialog(page); });
+test.beforeEach(async ({ page }) => { await page.goto("/", { waitUntil: "commit" }); await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Perro", exact: true })).toBeVisible(); });
 
 test("header contains a 74px navigation row without a top section", async ({ page }) => {
   const bottom = page.locator('[data-header-section="bottom"]');
@@ -185,7 +184,7 @@ test("search updates while typing, clears accessibly, and keeps the input steady
   await expect(search.getByRole("status")).toHaveCount(0);
   await search.getByRole("button", { name: "Borrar búsqueda", exact: true }).click();
   await search.getByRole("button", { name: "Cerrar búsqueda", exact: true }).click();
-  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Perro", exact: true })).toBeVisible();
 });
 
 test("Spotlight arrow keys navigate results and Enter opens a match", async ({ page }) => {

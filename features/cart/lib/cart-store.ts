@@ -1,5 +1,6 @@
 "use client";
 
+import { cartFingerprint } from "@/features/checkout/lib/checkout";
 import { useSyncExternalStore } from "react";
 import { CartStorageError, parseCart } from "./cart-storage";
 import type { CartItem } from "../types/cart";
@@ -38,3 +39,10 @@ export function saveValidatedCartItem(item: CartItem, previousQuantity: number) 
 }
 export function removeCartItem(sku: string) { save(getCartItems().filter((item) => item.sku !== sku)); }
 export function clearCart() { save([]); }
+
+export function saveValidatedCart(items: CartItem[], previous: CartItem[]) {
+  if (cartFingerprint(getCartItems()) !== cartFingerprint(previous)) {
+    throw new CartStorageError("El carrito cambió en otra pestaña. Revisalo antes de volver a agregar el paquete.");
+  }
+  save(parseCart(JSON.stringify(items)));
+}

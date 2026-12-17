@@ -2,13 +2,14 @@
 
 import { createPortal } from "react-dom";
 import { Check, ChevronDown, Search } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ChangeEvent, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type SelectHTMLAttributes } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ChangeEvent, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type SelectHTMLAttributes } from "react";
 import { searchableLabel, selectPopupPosition, type SelectOption } from "./select-utils";
 import styles from "./select.module.css";
 
 export type { SelectOption } from "./select-utils";
 export type SelectProps<Value extends string = string> = Pick<SelectHTMLAttributes<HTMLSelectElement>, "id" | "name" | "form" | "disabled" | "required" | "aria-describedby" | "aria-invalid" | "aria-label"> & {
   label: string;
+  labelAction?: ReactNode;
   value: Value;
   options: readonly SelectOption<Value>[];
   onValueChange: (value: Value) => void;
@@ -32,14 +33,15 @@ function serverSnapshot() { return false; }
  * `allowCustom` requires an explicit choice to commit typed entries.
  * Pass `required` for native form validation, or `optional` for the label hint.
  */
-export function Select<Value extends string>({ label, value, options, onValueChange, placeholder = "Seleccioná una opción", className, autocomplete = false, allowCustom = false, onSearchChange, maxLength = 100, optional = false, required, id: providedId, name, form, disabled, "aria-label": ariaLabel, "aria-describedby": describedBy, "aria-invalid": invalid }: SelectProps<Value>) {
+export function Select<Value extends string>({ label, labelAction, value, options, onValueChange, placeholder = "Seleccioná una opción", className, autocomplete = false, allowCustom = false, onSearchChange, maxLength = 100, optional = false, required, id: providedId, name, form, disabled, "aria-label": ariaLabel, "aria-describedby": describedBy, "aria-invalid": invalid }: SelectProps<Value>) {
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const enhanced = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [validationError, setValidationError] = useState(false);
+  const [failedValidation, setValidationError] = useState(false);
+  const validationError = failedValidation && !value;
   const [position, setPosition] = useState<ReturnType<typeof selectPopupPosition>>({ left: 0, width: 0, top: 0, bottom: undefined, maxHeight: 320 });
   const [popupHost, setPopupHost] = useState<HTMLElement | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -60,6 +62,7 @@ export function Select<Value extends string>({ label, value, options, onValueCha
   const highlightedIndex = enabledIndices.includes(activeIndex) ? activeIndex : autocomplete ? -1 : enabledIndices.includes(selectedIndex) ? selectedIndex : (enabledIndices[0] ?? -1);
   const unavailable = disabled || (!autocomplete && !options.some((option) => !option.disabled));
   const expanded = isOpen && !unavailable;
+  const visible = expanded && popupHost !== null;
   const labelId = `${id}-label`;
   const listId = `${id}-options`;
   const errorId = `${id}-required`;
@@ -83,8 +86,12 @@ export function Select<Value extends string>({ label, value, options, onValueCha
       const control = controlRef.current;
       if (!control) return;
       const rect = control.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > innerHeight) closeMenu();
-      else setPosition(selectPopupPosition(control));
+      // Mobile keyboards and automatic scrolling can briefly move a focused
+      // field outside the viewport. Keep the search alive while it's focused.
+      if (rect.bottom < 0 || rect.top > innerHeight) {
+        if (autocomplete && inputRef.current === document.activeElement) setPopupHost(null);
+        else closeMenu();
+      } else positionMenu();
     }
     document.addEventListener("pointerdown", handleOutsidePointer);
     window.addEventListener("resize", handleViewportChange);
@@ -178,9 +185,12 @@ export function Select<Value extends string>({ label, value, options, onValueCha
   function handleOptionPointerMove(event: PointerEvent<HTMLUListElement>) { const index = optionIndex(event.target); if (event.pointerType !== "touch" && matches[index] && !matches[index].disabled) setActiveIndex(index); }
   function handleOptionMouseDown(event: MouseEvent<HTMLUListElement>) { event.preventDefault(); }
 
-  const accessible = { "aria-label": ariaLabel, "aria-labelledby": ariaLabel ? undefined : labelId, "aria-haspopup": "listbox" as const, "aria-activedescendant": expanded && highlightedIndex >= 0 ? `${id}-option-${highlightedIndex}` : undefined, "aria-describedby": description, "aria-invalid": validationError ? true : invalid, "aria-required": required || undefined };
+  const accessible = { "aria-label": ariaLabel, "aria-labelledby": ariaLabel ? undefined : labelId, "aria-haspopup": "listbox" as const, "aria-activedescendant": visible && highlightedIndex >= 0 ? `${id}-option-${highlightedIndex}` : undefined, "aria-describedby": description, "aria-invalid": validationError ? true : invalid, "aria-required": required || undefined };
+  const fieldLabel = <label id={labelId} htmlFor={enhanced ? id : `${id}-native`} className={styles.label}>
+    {label}{optional && <span className={styles.optional}> (opcional)</span>}
+  </label>;
   return <div ref={rootRef} className={`${styles.field}${className ? ` ${className}` : ""}`} data-disabled={unavailable || undefined} onBlur={handleBlur}>
-    <label id={labelId} htmlFor={enhanced ? id : `${id}-native`} className={styles.label}>{label}</label>
+    {labelAction ? <div className={styles.labelRow}>{fieldLabel}{labelAction}</div> : fieldLabel}
     <div ref={controlRef} className={styles.control}>
       <select id={`${id}-native`} name={name} form={form} value={value} onChange={handleNativeChange} onInvalid={handleInvalid} required={required} disabled={disabled} tabIndex={enhanced ? -1 : undefined} aria-hidden={enhanced || undefined} className={enhanced ? styles.nativeEnhanced : styles.native} aria-label={ariaLabel} aria-describedby={describedBy} aria-invalid={invalid}>
         {!options.some((option) => option.value === "") && <option value="" disabled hidden>{placeholder}</option>}
@@ -190,17 +200,17 @@ export function Select<Value extends string>({ label, value, options, onValueCha
       {!enhanced && <ChevronDown size={18} className={styles.nativeIcon} aria-hidden="true" />}
       {enhanced && (autocomplete ? <div className={styles.searchControl}>
         <Search size={18} aria-hidden="true" className={styles.searchIcon} />
-        <input ref={inputRef} id={id} type="text" role="combobox" aria-expanded={expanded} aria-controls={expanded ? listId : undefined} className={styles.searchInput} value={query ?? selected?.label ?? (allowCustom ? value : "")} onChange={handleInput} onClick={handleInputFocus} onFocus={handleInputFocus} onKeyDown={handleKeyDown} disabled={disabled} autoComplete="off" spellCheck={false} maxLength={maxLength} placeholder={placeholder} aria-autocomplete="list" {...accessible} />
-        <button type="button" className={styles.toggle} disabled={disabled} tabIndex={-1} aria-label={`Mostrar opciones de ${label.toLowerCase()}`} onClick={handleToggle}><ChevronDown size={18} className={styles.chevron} data-open={expanded} aria-hidden="true" /></button>
-      </div> : <button ref={triggerRef} id={id} type="button" role="combobox" aria-expanded={expanded} aria-controls={expanded ? listId : undefined} className={styles.trigger} disabled={unavailable} {...accessible} onClick={handleToggle} onKeyDown={handleKeyDown}>
-        <span data-placeholder={!selected || undefined}>{selected?.label ?? placeholder}</span><ChevronDown size={18} className={styles.chevron} data-open={expanded} aria-hidden="true" />
+        <input ref={inputRef} id={id} type="text" role="combobox" aria-expanded={visible} aria-controls={visible ? listId : undefined} className={styles.searchInput} value={query ?? selected?.label ?? (allowCustom ? value : "")} onChange={handleInput} onClick={handleInputFocus} onFocus={handleInputFocus} onKeyDown={handleKeyDown} disabled={disabled} autoComplete="off" spellCheck={false} maxLength={maxLength} placeholder={placeholder} aria-autocomplete="list" {...accessible} />
+        <button type="button" className={styles.toggle} disabled={disabled} tabIndex={-1} aria-label={`Mostrar opciones de ${label.toLowerCase()}`} onClick={handleToggle}><ChevronDown size={18} className={styles.chevron} data-open={visible} aria-hidden="true" /></button>
+      </div> : <button ref={triggerRef} id={id} type="button" role="combobox" aria-expanded={visible} aria-controls={visible ? listId : undefined} className={styles.trigger} disabled={unavailable} {...accessible} onClick={handleToggle} onKeyDown={handleKeyDown}>
+        <span data-placeholder={!selected || undefined}>{selected?.label ?? placeholder}</span><ChevronDown size={18} className={styles.chevron} data-open={visible} aria-hidden="true" />
       </button>)}
     </div>
     {validationError && <p id={errorId} className={styles.error}>Seleccioná una opción para continuar.</p>}
-    {autocomplete && <span className="sr-only" role="status">{expanded ? `${matches.length} ${matches.length === 1 ? "opción" : "opciones"}. Usá las flechas y Enter para elegir.` : ""}</span>}
+    {autocomplete && <span className="sr-only" role="status">{visible ? `${matches.length} ${matches.length === 1 ? "opción" : "opciones"}. Usá las flechas y Enter para elegir.` : ""}</span>}
     {expanded && popupHost && createPortal(<ul ref={listRef} id={listId} role="listbox" aria-label={ariaLabel ?? label} className={styles.listbox} style={{ left: position.left, width: position.width, top: position.top, bottom: position.bottom, maxHeight: position.maxHeight }} onClick={handleOptionClick} onPointerMove={handleOptionPointerMove} onMouseDown={handleOptionMouseDown}>
       {matches.map((option, index) => <li key={option.value} id={`${id}-option-${index}`} role="option" aria-selected={option.value === value} aria-disabled={option.disabled || undefined} data-option-index={index} data-active={index === highlightedIndex || undefined} className={styles.option}>
-        <span>{option.label}{search && option.aliases?.filter((alias) => searchableLabel(alias).includes(search) && searchableLabel(alias) !== searchableLabel(option.label)).map((alias) => <span key={alias} className={styles.alias}> · {alias}</span>)}</span>
+        <span>{option.label}{search && option.aliases?.filter((alias) => searchableLabel(alias).includes(search) && searchableLabel(alias) !== searchableLabel(option.label)).slice(0, 1).map((alias) => <span key={alias} className={styles.alias}> · {alias}</span>)}</span>
         {option.value === value && <Check size={18} aria-hidden="true" />}
       </li>)}
       {!matches.length && <li role="presentation" className={styles.empty}>No encontramos coincidencias. Probá con otro nombre.</li>}

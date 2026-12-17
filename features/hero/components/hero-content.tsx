@@ -1,35 +1,32 @@
-import { ArrowCta } from "@/components/arrow-cta";
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionEyebrow } from "@/components/section-eyebrow";
+import { useVisitPreference } from "@/features/experience/hooks/use-visit-preference";
 import styles from "./hero.module.css";
 
-const actions = [
-  { href: "/productos", label: "Explorá nuestros productos" },
-  { href: "/nosotros", label: "Conocé DNAture" },
-] as const;
-
 export function HeroContent() {
+  const visit = useVisitPreference();
+  function handleGuide() { visit.choose("guided"); }
+  function handleShop() { visit.choose("explore"); }
+
   return (
     <div className={styles.copy}>
-      <SectionEyebrow label="100 % natural - Costa Rica" tone="light" />
-      <h1 className={styles.heading}>
-        <span>Nutrición</span>
-        <span className={styles.highlight}>a la medida</span>
-      </h1>
+      <SectionEyebrow label="Nutrición natural · Costa Rica" tone="light" />
+      <h1 className={styles.heading}>Su biología <br />es <span>única.</span></h1>
       <p className={styles.description}>
-        Su nutrición merece atención individual. En DNAture unimos ciencia y
-        naturaleza para nutrir con conciencia, respetando la esencia de cada
-        mascota.
+        Elegí la alimentación de tu perro o gato con nuestra guía o explorá la tienda a tu ritmo.
       </p>
       <div className={styles.actions}>
-        {actions.map((action) => (
-          <ArrowCta
-            href={action.href}
-            label={action.label}
-            tone="light"
-            key={action.href}
-          />
-        ))}
+        <a className={styles.guide} href="#experiencia-personalizada" onClick={handleGuide}>
+          Visita guiada <ArrowRight aria-hidden="true" />
+        </a>
+        <Link href="/productos" prefetch={false} onClick={handleShop}>
+          Explorar productos <ArrowUpRight aria-hidden="true" />
+        </Link>
       </div>
+      {visit.error && <p role="status">{visit.error}</p>}
     </div>
   );
 }

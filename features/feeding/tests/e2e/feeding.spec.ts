@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { PET_STORAGE_KEY } from "@/features/experience/data/pet-storage";
+import { answer, choose, essentials } from "../helpers/answer-guide";
 import { DRAFT_KEY } from "../../lib/intake";
 
 const pet = { id: "pet-1", name: "Luna", species: "dog", breed: "Labrador Retriever" };
@@ -7,28 +8,6 @@ async function seed(page: Page, pets = [pet]) {
   await page.addInitScript(({ key, pets }) => localStorage.setItem(key, JSON.stringify({ version: 1, pets })), { key: PET_STORAGE_KEY, pets });
   await page.goto("/mi-dnature/mis-mascotas");
 }
-async function choose(page: Page, name: string, value: string) {
-  const native = page.locator(`select[name="${name}"]`);
-  const id = (await native.getAttribute("id"))!.replace(/-native$/, "");
-  await page.locator(`[id="${id}"]`).click();
-  const label = await native.locator(`option[value="${value}"]`).textContent();
-  await page.getByRole("option", { name: label!, exact: true }).click();
-}
-async function essentials(page: Page, id = pet.id, weight = "20") {
-  await page.getByLabel("Edad en años", { exact: true }).fill("3");
-  await page.getByLabel("Peso actual en kg").fill(weight);
-  await choose(page, `${id}.lifeStage`, "adult");
-  await choose(page, `${id}.neutered`, "yes");
-}
-async function answer(page: Page, id = pet.id) {
-  await essentials(page, id);
-  await page.getByRole("button", { name: "Continuar", exact: true }).click();
-  for (const [key, value] of Object.entries({ body: "ideal", activity: "normal", behavior: "calm", brachycephaly: "no" })) await choose(page, `${id}.${key}`, value);
-  await page.getByRole("button", { name: "Continuar", exact: true }).click();
-  for (const [key, value] of Object.entries({ health: "healthy", allergyStatus: "no", goal: "wellness" })) await choose(page, `${id}.${key}`, value);
-  await page.getByRole("button", { name: /Revisar sus datos|Continuar con/ }).click();
-}
-
 test("guided steps validate inputs, keep the pet visible and display four live quotes", async ({ page }, testInfo) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -62,6 +41,17 @@ test("guided steps validate inputs, keep the pet visible and display four live q
   for (const name of ["Base", "Funcional", "Masticación", "Premium"]) await expect(page.getByRole("article", { name: `Paquete ${name}`, exact: true })).toBeVisible();
   await expect(page.getByText("600 g", { exact: true })).toBeVisible();
   await expect(page.getByText(/g por comida/)).toHaveCount(0);
+  const purchasable = page.locator('[data-ready="true"]').getByRole("button", { name: /Agregar paquete/ }).first();
+  if (await purchasable.count()) {
+    await purchasable.click();
+    await expect(page.getByRole("link", { name: "Ver carrito", exact: true })).toBeVisible({ timeout: 15_000 });
+    const lines = await page.evaluate(() => JSON.parse(localStorage.getItem("dnature.cart.v1")!));
+    const pack = data.pets[0].packages.find((item: { ready: boolean }) => item.ready);
+    expect(lines.reduce((sum: number, line: { quantity: number }) => sum + line.quantity, 0)).toBe(
+      pack.lines.reduce((sum: number, line: { quantity: number }) => sum + line.quantity, 0));
+  } else {
+    await expect(page.locator('[data-ready="false"]')).toHaveCount(4);
+  }
   await page.reload();
   await expect(page.getByRole("heading", { name: "Mis mascotas", level: 1 })).toBeVisible();
   await expect(page.getByRole("article", { name: "Perfil de Luna" }).getByText("600 g", { exact: true })).toBeVisible();

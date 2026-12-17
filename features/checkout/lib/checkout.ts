@@ -1,3 +1,4 @@
+import { validPhone } from "@/lib/phone";
 import type { CartItemRequest } from "@/features/cart/types/cart";
 import type { CheckoutErrors, CheckoutFields, OrderTotals } from "../types/order";
 
@@ -26,7 +27,7 @@ export function validateCheckout(value: unknown): { fields: CheckoutFields; erro
     Object.assign(fields, { [key]: text });
   }
   if (!fields.name || fields.name.length > 100 || /[\r\n]/.test(fields.name)) errors.name = "Ingresá tu nombre (máximo 100 caracteres).";
-  if (!/^\+?[\d ()-]+$/.test(fields.phone) || !/^\d{8,15}$/.test(fields.phone.replace(/\D/g, "")) || fields.phone.length > 30) errors.phone = "Ingresá un teléfono válido, con código de país si corresponde.";
+  if (!validPhone(fields.phone)) errors.phone = "Ingresá un teléfono válido, con código de país si corresponde.";
   if (!["pickup", "delivery"].includes(fields.fulfillment)) errors.fulfillment = "Elegí retiro o entrega a domicilio.";
   if (fields.fulfillment === "delivery") {
     if (!["gam", "outside"].includes(fields.zone)) errors.zone = "Indicá si la dirección está dentro o fuera de la GAM.";

@@ -9,10 +9,10 @@ const pets = [
 
 test("guided choice persists without redirecting returning visitors or reopening the chooser", async ({ page, context }) => {
   await page.goto("/");
-  await page.getByRole("dialog").getByRole("link", { name: "Visita guiada", exact: true }).click();
+  await page.getByRole("main").getByRole("link", { name: "Visita guiada", exact: true }).click();
   await page.goto("/");
   await expect(page.getByRole("dialog")).toBeHidden();
-  await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Empecemos" })).toBeAttached();
+  await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Perro", exact: true })).toBeAttached();
   await expect(page).toHaveURL(/\/$/);
   const tab = await context.newPage();
   await tab.goto("/");
@@ -86,13 +86,12 @@ test("blocked preference storage keeps the visit usable and explains persistence
     };
   }, VISIT_STORAGE_KEY);
   await page.goto("/");
-  await page.getByRole("dialog").getByRole("button", { name: "Explorar por mi cuenta", exact: true }).click();
+  await page.getByRole("main").getByRole("link", { name: "Visita guiada", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page.getByRole("status").filter({ hasText: "no pudimos guardar tu tipo de visita" })).toBeVisible();
   await page.evaluate((key) => localStorage.removeItem(key), VISIT_STORAGE_KEY);
   await page.reload();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
   expect(await page.evaluate((key) => localStorage.getItem(key), VISIT_STORAGE_KEY)).toBeNull();
 });
 
@@ -104,9 +103,9 @@ test("corrupt stored data keeps the first-visit flow available without replacing
     localStorage.setItem(visitKey, "invalid-visit");
   }, { petsKey: PET_STORAGE_KEY, visitKey: VISIT_STORAGE_KEY });
   await page.goto("/");
-  await page.getByRole("dialog").getByRole("link", { name: "Visita guiada", exact: true }).click();
+  await page.getByRole("main").getByRole("link", { name: "Visita guiada", exact: true }).click();
   const section = page.locator("#experiencia-personalizada");
   await expect(section.getByRole("alert")).toContainText("No pudimos leer los perfiles");
-  await expect(section.getByRole("button", { name: "Empecemos" })).toBeVisible();
+  await expect(section.getByRole("button", { name: "Perro", exact: true })).toBeVisible();
   expect(await page.evaluate((key) => localStorage.getItem(key), PET_STORAGE_KEY)).toBe("invalid-pets");
 });

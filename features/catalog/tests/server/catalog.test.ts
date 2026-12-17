@@ -50,6 +50,19 @@ test("missing or unpublished image assets are omitted; duplicate SKU mappings fa
   assert.throws(() => joinProducts([commerce, commerce], [content], [asset]), { code: "INVALID_RESPONSE" });
 });
 
+test("concurrent cart and quote lookups share only in-flight inventory and recover after throttling", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async () => new Response("", { status: 429 }));
+  const both = await Promise.allSettled([loadAvifyProductsBySkus([commerce.sku]), loadAvifyCatalog()]);
+  assert.deepEqual(both.map((result) => result.status), ["rejected", "rejected"]);
+  assert.equal(fetch.mock.callCount(), 1);
+  fetch.mock.mockImplementation(async () => Response.json({ data: { products: { products: [commerce], pageSize: 100, totalCount: 1 } } }));
+  const [cart, quote] = await Promise.all([loadAvifyProductsBySkus([commerce.sku]), loadAvifyCatalog()]);
+  assert.deepEqual(cart, quote);
+  assert.equal(fetch.mock.callCount(), 2);
+  await loadAvifyCatalog();
+  assert.equal(fetch.mock.callCount(), 3);
+});
+
 test("loads every Avify page and rejects an incomplete catalog", async (t) => {
   const fetch = t.mock.method(globalThis, "fetch", async (_url: URL, init: RequestInit) => {
     const pageNum = JSON.parse(init.body as string).variables.pageNum;

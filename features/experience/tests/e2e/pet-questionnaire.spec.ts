@@ -5,9 +5,8 @@ type SlideFrame = { text: string; opacity: number; underlineAnimatingBeforeSlide
 test.beforeEach(async ({ page }) => {
   // The personalized form is in the static shell; catalog streaming is unrelated.
   await page.goto("/", { waitUntil: "commit" });
-  await page.getByRole("dialog").getByRole("link", { name: "Visita guiada", exact: true }).click();
-  await page.locator("#experiencia-personalizada").getByRole("button", { name: "Empecemos", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "¿Gato o perro?", exact: true })).toBeFocused();
+  await page.getByRole("main").getByRole("link", { name: "Visita guiada", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "¿Gato o perro?", exact: true })).toBeVisible();
 });
 
 test("questions slide in the navigation direction without losing answers", async ({ page }) => {
@@ -120,8 +119,12 @@ test("changing species clears the breed and preserves the pet name", async ({ pa
   await breed.fill("caniche");
   await expect(page.getByRole("option", { name: "Caniche", exact: true })).toHaveCount(0);
   await breed.fill("");
-  await section.screenshot({ path: testInfo.outputPath("pet-breeds.png") });
-  await page.getByRole("option", { name: "No lo sé", exact: true }).click();
+  const unknown = page.getByRole("option", { name: "No lo sé", exact: true });
+  await expect(unknown).toBeVisible();
+  // The list is portaled into the viewport. Capturing the entire section
+  // scrolls the focused input offscreen on narrow phones.
+  await page.screenshot({ path: testInfo.outputPath("pet-breeds.png") });
+  await unknown.click();
   await section.getByRole("button", { name: "Ver perfil" }).click();
   await expect(section.locator("dd")).toHaveText(["Toby", "Gato", "No lo sé"]);
 });

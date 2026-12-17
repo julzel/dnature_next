@@ -3,9 +3,8 @@ import { brand } from "@/lib/seo/config";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Header } from "@/features/header/components/header";
 import { Hero } from "@/features/hero/components/hero";
-import { ExperienceArrivalDialog } from "@/features/experience/components/experience-arrival-dialog";
+import { HomeGuide } from "@/features/account/components/home-guide";
 import { ExperienceSection } from "@/features/experience/components/experience-section";
-import { PetExperience } from "@/features/experience/components/pet-experience";
 import { Contact } from "@/features/contact/components/contact";
 import { PartnershipsPreview } from "@/features/partnerships/components/partnerships-preview";
 import { Footer } from "@/features/footer/components/footer";
@@ -24,15 +23,15 @@ export default function Home() {
   return (
     <>
       <Header />
-      <ExperienceArrivalDialog />
-      <main>
+      <a className="skip-link" href="#contenido">Saltar al contenido</a>
+      <main id="contenido">
         <Hero />
         <ExperienceSection
           id="experiencia-personalizada"
           label="Cuéntanos sobre tu mascota"
           showEyebrow={false}
         >
-          <PetExperience />
+          <Suspense fallback={<p role="status">Preparando tu visita…</p>}><HomeGuide /></Suspense>
         </ExperienceSection>
         <ExperienceSection id="explorar" label="Treats populares" showEyebrow={false}>
           <Suspense fallback={<BestSellingSnacksLoading />}>

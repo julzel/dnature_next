@@ -120,3 +120,5 @@
 .drawerFlow .groupSteps { margin-block-end: var(--dn-space-6); }
 .drawerFlow .groupSteps button { flex-direction: column; padding: var(--dn-space-3) var(--dn-space-2); font-size: 12px; }
 .drawerFlow .field input, .drawerFlow .field select { scroll-margin-block-start: var(--dn-space-4); }
+.reviewFinish .refresh { display: flex; align-items: center; gap: var(--dn-space-3); margin-block-end: var(--dn-space-4); min-block-size: 44px; }
+.refresh input { inline-size: 18px; block-size: 18px; flex-shrink: 0; accent-color: var(--dn-surface-dark); }

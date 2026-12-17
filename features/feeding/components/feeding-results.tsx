@@ -1,5 +1,5 @@
 import { useState, type Ref } from "react";
-import { Pencil } from "lucide-react";
+import { Pencil, UserRoundPlus } from "lucide-react";
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { Select } from "@/components/select";
 import type { PetProfile } from "@/features/experience/data/pet-profiles";
@@ -9,6 +9,7 @@ import { PetFeedingResult } from "./pet-feeding-result";
 import styles from "./feeding-results.module.css";
 
 type Props = {
+  guest?: boolean;
   plans: SavedFeedingPlan[];
   freshIds: string[];
   pets: PetProfile[];
@@ -20,7 +21,7 @@ type Props = {
   onShowPets: () => void;
 };
 
-export function FeedingResults({ plans, freshIds, pets, answers, headingRef, onEdit, onEditAllergies, initialPetId, onShowPets }: Props) {
+export function FeedingResults({ guest, plans, freshIds, pets, answers, headingRef, onEdit, onEditAllergies, initialPetId, onShowPets }: Props) {
   const [activeId, setActiveId] = useState(initialPetId ?? plans[0].pet.id);
   const plan = plans.find(({ pet }) => pet.id === activeId) ?? plans[0];
   const active = plan.result;
@@ -44,6 +45,7 @@ export function FeedingResults({ plans, freshIds, pets, answers, headingRef, onE
           <button className={styles.savedPetsLink} type="button" onClick={onShowPets}>Ver mis mascotas</button>
         </div>
       </div>
+      {guest && <a href="/mi-dnature" className={styles.saveAccount}><UserRoundPlus size={18} aria-hidden="true" />Guardar en Mi DNAture</a>}
     </header>
     {multiple && <div className={styles.petSwitch}>
       <Select label="Ver la propuesta de" value={active.id} options={plans.map(({ pet }) => ({ value: pet.id, label: pet.name }))} onValueChange={handlePetChange} autocomplete={plans.length > 6} />

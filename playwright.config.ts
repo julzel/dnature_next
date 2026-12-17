@@ -83,6 +83,9 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 180_000,
     env: {
+      ACCOUNT_DATABASE_URL: "",
+      BETTER_AUTH_URL: baseURL,
+      ACCOUNT_TEST_DB: "1",
       NEXT_TELEMETRY_DISABLED: "1",
       SITE_URL: "https://dnaturefood.com",
       SEO_INDEXING_ENABLED: "true",

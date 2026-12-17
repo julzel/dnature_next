@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useTransition, type AnimationEvent, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight, LoaderCircle, PawPrint, Pencil, Plus, Monitor } from "lucide-react";
 import { PetSpeciesImage } from "@/components/pet-species-image";
 import { getBreedArtwork, type PetSpecies } from "../data/pet-breeds";
@@ -21,7 +20,7 @@ export function PetQuestionnaire({ initialPets = [] }: { initialPets?: PetProfil
   const router = useRouter();
   const [navigating, startNavigation] = useTransition();
   const [saveError, setSaveError] = useState("");
-  const [step, setStep] = useState(initialPets.length > 1 ? 4 : lastPet ? 3 : -1);
+  const [step, setStep] = useState(initialPets.length > 1 ? 4 : lastPet ? 3 : 0);
   const [name, setName] = useState(lastPet?.name ?? "");
   const [species, setSpecies] = useState<PetSpecies | null>(lastPet?.species ?? null);
   const [breed, setBreed] = useState(lastPet?.breed ?? "");
@@ -40,13 +39,14 @@ export function PetQuestionnaire({ initialPets = [] }: { initialPets?: PetProfil
   const transitioning = phase !== "idle";
   const complete = step === 3;
   const viewingPets = step === 4;
-  const welcoming = step === -1;
-  const question = welcoming ? "¡Qué bueno tenerte por aquí!" : ["¿Gato o perro?", "¿Cómo se llama tu mascota?", `¿De qué raza es ${name}?`, `¡Un gusto, ${reviewedPet?.name ?? name}!`, "Tus mascotas"][step];
-  const description = welcoming ? "Las necesidades nutricionales de nuestras mascotas se pueden ver condicionadas por una serie de factores como la raza, el sexo, la actividad diaria, edad, entre otros." : ["Elegí a tu compañero para comenzar.", "Ese nombre que hace que levante las orejas.", "Si no la conocés, también está bien.", "Revisá sus datos antes de continuar.", "Cada uno con su nombre, cada uno con su esencia."][step];
+  const question = ["¿Gato o perro?", "¿Cómo se llama tu mascota?", `¿De qué raza es ${name}?`, `¡Un gusto, ${reviewedPet?.name ?? name}!`, "Tus mascotas"][step];
+  const description = ["Elegí a tu compañero para comenzar.", "Ese nombre que hace que levante las orejas.", "Si no la conocés, también está bien.", "Revisá sus datos antes de continuar.", "Cada uno con su nombre, cada uno con su esencia."][step];
   const limitReached = pets.length >= MAX_PETS;
 
   useEffect(function focusQuestion() {
-    if (hasNavigated.current && phase === "idle") heading.current?.focus({ preventScroll: true });
+    if (hasNavigated.current && phase === "idle" && !heading.current?.parentElement?.contains(document.activeElement)) {
+      heading.current?.focus({ preventScroll: true });
+    }
   }, [step, phase]);
 
   useEffect(function syncReducedMotion() {
@@ -97,6 +97,7 @@ export function PetQuestionnaire({ initialPets = [] }: { initialPets?: PetProfil
     const next = event.currentTarget.value;
     if (next !== "cat" && next !== "dog") return;
     if (next !== species) setBreed("");
+    visit.choose("guided");
     setSpecies(next);
     goToStep(1);
   }
@@ -111,7 +112,6 @@ export function PetQuestionnaire({ initialPets = [] }: { initialPets?: PetProfil
     if (viewingPets) form.current?.scrollIntoView({ block: "start", behavior: "auto" });
   }
   function handleEdit() { goToStep(0); }
-  function handleStart() { visit.choose("guided"); goToStep(0); }
   function handleExplore() { visit.choose("explore"); }
 
   function handleContinue() {
@@ -190,28 +190,12 @@ export function PetQuestionnaire({ initialPets = [] }: { initialPets?: PetProfil
   return (
     <div className={styles.questionnaire}>
       <PetQuestionnaireIntro />
-      <form ref={form} className={styles.form} onSubmit={handleSubmit} noValidate aria-label={welcoming ? "Experiencia guiada" : undefined} aria-labelledby={welcoming ? undefined : "pet-question"} aria-busy={transitioning}>
+      <form ref={form} className={styles.form} onSubmit={handleSubmit} noValidate aria-labelledby="pet-question" aria-busy={transitioning}>
         <div className={styles.stageViewport}>
         <div className={styles.stage} key={step} data-direction={direction} data-phase={phase} onAnimationEnd={handleSlideEnd} inert={transitioning}>
-          {/* {!welcoming && (viewingPets || complete) && <p className={styles.stepCount} aria-live="polite">{viewingPets ? "Tus perfiles" : "Todo listo"}</p>} */}
-          {!welcoming && <h3 id="pet-question" ref={heading} className={styles.question} tabIndex={-1}>{question}</h3>}
+          <p className={styles.stepCount}>{step < 3 ? `Perfil · ${step + 1} de 3` : "Tu manada"}</p>
+          <h3 id="pet-question" ref={heading} className={styles.question} tabIndex={-1}>{question}</h3>
           <p className={styles.description}>{description}</p>
-
-          {welcoming && (
-            <>
-            <div className={styles.welcome}>
-              <p>A continuación conoceremos más de tu mascota para ofrecerle un plan nutricional que se ajuste a sus necesidades.</p>
-            </div>
-            <Image
-              src="/images/pets/pet-diversity-v2.svg"
-              alt="Perros y gatos de distintos tamaños y razas, incluidos mestizos, sentados juntos."
-              width={2000}
-              height={1000}
-              unoptimized
-              className={styles.welcomeArtwork}
-            />
-            </>
-          )}
 
           {step === 1 && (
             <div className={styles.answer}>
@@ -268,12 +252,7 @@ export function PetQuestionnaire({ initialPets = [] }: { initialPets?: PetProfil
             <button type="button" className={styles.back} onClick={handleEdit} aria-label="Editar respuestas">
               <Pencil size={20} aria-hidden="true" /><span>Editar respuestas</span>
             </button>
-          ) : <a className={styles.skip} href="#explorar" onClick={handleExplore}>Prefiero explorar</a>}
-          {welcoming && (
-            <button type="button" className={`${styles.next} ${styles.start}`} onClick={handleStart}>
-              <span>Empecemos</span><ArrowRight size={24} aria-hidden="true" />
-            </button>
-          )}
+          ) : <a className={styles.skip} href="/productos" onClick={handleExplore}>Prefiero explorar</a>}
           {(step === 1 || step === 2) && (
             <button type="submit" className={styles.next} aria-label={step === 2 ? "Ver perfil" : "Continuar"}>
               <span>{step === 2 ? "Ver perfil" : "Continuar"}</span><ArrowRight size={24} aria-hidden="true" />
@@ -298,7 +277,7 @@ export function PetQuestionnaire({ initialPets = [] }: { initialPets?: PetProfil
             </button>
           )}
         </div>
-        <p className={styles.storageNote}><Monitor size={16} aria-hidden="true" />Al continuar, sus perfiles se guardan en este navegador.</p>
+        <p className={styles.storageNote}><Monitor size={16} aria-hidden="true" />Podés continuar sin cuenta. Guardaremos el perfil en este navegador.</p>
         <p className="sr-only" role="status">{navigating ? "Preparando su alimentación…" : ""}</p>
         {visit.error && <p role="status" className={styles.error}>{visit.error}</p>}
         {saveError && <p className={styles.error} role="alert">{saveError}</p>}

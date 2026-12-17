@@ -6,7 +6,9 @@ welcome introduces the saved pets and their breed illustrations. Each dog then
 moves through Datos esenciales, Su día a día, and Últimos detalles beside a
 sticky profile. Users can switch pets, review/edit the complete profiles, and
 then request the daily portion and four independently priced alternatives.
-Answers and the current step persist per tab, bound to each pet identity.
+Guest answers and the current step persist per tab, bound to each pet identity.
+Signed-in customers start from an individual profile and can reuse recorded
+age and weight. The server stores their completed proposal with their pet.
 Meals per day are optional: a blank answer returns no per-meal breakdown. Cats have a direct review
 path without being assigned a dog's formula.
 
@@ -69,6 +71,11 @@ quantities, tax breakdowns, usage notes and pending requirements remain availabl
 through native disclosures. On phones, a compact radio group compares the four
 prices and displays one package at a time; larger screens show aligned columns.
 Both layouts support keyboard use.
+Complete packages can be added to the cart as a single operation. The store
+merges duplicate SKUs, checks the combined quantities and expected prices
+against fresh inventory and saves only if the previous cart is still current.
+Older proposals without parent SKUs need a new estimate before adding to cart.
+
 Ready packages offer a WhatsApp enquiry containing that pet's package, quantities,
 estimate and tax. Incomplete packages offer a review enquiry explicitly identifying
 the partial total and pending requirements. These links only open a customer-controlled
@@ -83,14 +90,15 @@ anatomy is unknown. Age, weight, body condition, activity, neutering, health,
 allergy status, goal, behavior and anatomy are explicit answers. Meals only split
 the displayed estimate; they do not multiply the daily quantity.
 
-In-progress answers stay in session storage. After a successful estimate, each
+For guests, in-progress answers stay in session storage. After a successful estimate, each
 pet's validated feeding answers, portion or review status, package period, and
 dated quote are saved through `lib/saved-feeding-plans.ts`. These records live
 in local storage and are linked to the existing pet IDs. Returning visits open
 Mis mascotas and read the records without calling the quote API. Package details
 show the date of the saved quote and direct the customer to confirm its terms.
 
-The dashboard lets users complete or edit one pet independently. A name or meal
+The guest dashboard lets users complete or edit one pet independently.
+They can also request updated pricing without changing any answers. A name or meal
 count change can reuse the saved proposal. Changes to feeding inputs request a
 new estimate for that pet. A change of species or breed invalidates the saved
 proposal. The personalized route inherits the `/mi-dnature` noindex policy.

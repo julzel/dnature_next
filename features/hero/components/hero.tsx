@@ -5,7 +5,7 @@ import styles from "./hero.module.css";
 
 export function Hero() {
   const common = {
-    alt: "Perro levantando una pata entre helechos y troncos en el bosque.",
+    alt: "Perro corriendo por un sendero entre helechos.",
     fill: true,
     sizes: "100vw",
     loading: "eager",
@@ -21,7 +21,7 @@ export function Hero() {
       </div>
       <div className={styles.image} data-hero-section="image">
         <picture>
-          <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes="100vw" />
+          <source media="(min-width: 768px) and (min-aspect-ratio: 1/1)" srcSet={desktop.srcSet} sizes="100vw" />
           <img {...mobile} alt={common.alt} />
         </picture>
       </div>

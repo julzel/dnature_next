@@ -19,51 +19,26 @@ For development on another device, set `ALLOWED_DEV_ORIGINS=192.168.100.13`
 in `.env.local` and restart the dev server. Separate multiple hostnames with commas;
 omit the protocol and port.
 
-The homepage at [http://localhost:3000](http://localhost:3000) currently contains the
-header, a full-viewport hero with lorem ipsum copy, two CTAs, a dog photograph, and empty contact
-and footer sections. Its header feature lives in
-`features/header/`: a 74px navigation row and a compact Spotlight-style search dialog near the upper center,
-independent of the header's scrolling styles. It locks background scrolling, traps
-focus, and closes through its close button, Escape, backdrop, or a result link.
-Search filters the published editorial pages as the
-user types. The floating surface is capped at 500px, with a leading search icon,
-a single X that clears text or closes the empty search, and results in a separate
-floating panel 12px below the field. Arrow keys move
-through results and Enter opens the first match from the input.
-The navigation row fades from transparent to solid white over the first 45px of scrolling
-below 1024px, and over 60px on desktop.
-The header logo starts white and changes with the same scroll progress as the
-background, reaching its brand color when the background becomes solid white.
-The header logo remains 114px wide throughout scrolling.
-Below 1024px, a menu button beside search opens a left-side navigation drawer
-with keyboard focus containment, Escape/backdrop dismissal, and reduced-motion support.
-The hero is implemented in `features/hero/` and uses a full-width photograph with
-the text and CTAs layered above it on mobile and desktop. Contact and footer placeholders live in
-`features/contact/` and `features/footer/`.
-The current hero photo is `public/images/hero-02.jpg`; the previous photo is
-preserved at `public/images/hero.png`.
-Review the extracted prototype at [http://localhost:3000/prototype](http://localhost:3000/prototype).
-Both routes are noindex and excluded from the public sitemap.
+## Shopping and customer accounts
 
-The landing page's personalized experience lives in `features/experience/`.
-It uses a three-question flow inspired by [Creative Types](https://mycreativetype.com/):
-cat/dog selection, pet name, and a keyboard-accessible breed autocomplete, followed
-by an editable profile review. Users can add up to 24 pets and edit completed
-profiles without consuming another slot. Adding a pet resets the questionnaire.
-Once two pets are complete, “Ver mis mascotas” opens a fifth slide containing all
-badges and edit controls. Returning from it restores the previous question.
-The interface does not display pet counts or the maximum. “Continuar” on either
-completed-profile slide saves the collection to `localStorage` under
-`dnature.pet-profiles.v1` and navigates to `/mis-mascotas`. The page reads validated,
-versioned profiles from the same browser, with empty/error states and a link back
-to manage them. Returning to the landing page restores saved profiles for editing
-or adding pets. Unsaved changes stay in page state until “Continuar”; storage
-failures preserve those changes and offer a retry. Profiles are not sent to a server.
-`/mis-mascotas` is noindex and excluded from the sitemap. The local starter breed
-catalogue uses [FCI](https://www.fci.be/es/nomenclature/varietes.aspx) and
-[CFA](https://cfa.org/breeds/) names, Spanish search aliases, mixed/unknown options,
-and an explicit custom-entry choice for breeds outside the list. Changing species
-clears the previous breed. Motion respects the user's reduced-motion preference.
+Use Node 22.13 or later for the built-in SQLite driver. Start at
+[the storefront](http://localhost:3000). The hero links directly to the
+guided experience or [the product catalog](http://localhost:3000/productos).
+Both paths work as a guest and share the browser cart. Checkout prepares an
+order for the customer to send through WhatsApp.
+
+- The guide collects species, name and breed, then continues to
+  `/mi-dnature/mis-mascotas` for [feeding estimates](features/feeding/README.md).
+  The breed selector supports Spanish aliases and custom entries, with names
+  based on [FCI](https://www.fci.be/es/nomenclature/varietes.aspx) and
+  [CFA](https://cfa.org/breeds/).
+- [Mi DNAture](http://localhost:3000/mi-dnature) provides registration,
+  sign-in, customer details and a journal and saved proposal for each pet.
+  Guests choose whether to move profiles and feeding data to their account.
+  See [customer account setup and deployment](features/account/README.md)
+  before enabling registration on a hosted site.
+- The shared header and footer link to customer accounts. Personal pages and
+  the cart stay out of the public sitemap.
 
 Edit `components/landing-prototype.tsx` to work on the prototype. The shared header
 and footer for the prototype and editorial pages live in `app/(site)/layout.tsx`.

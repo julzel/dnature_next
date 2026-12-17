@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { Select } from "@/components/select";
+import { BodyConditionGuide } from "./body-condition-guide";
 import { feedingQuestions, type FeedingKey } from "../data/questions";
 import styles from "./feeding.module.css";
 
@@ -8,7 +9,9 @@ export function FeedingField({ questionKey, name, value, onAnswerChange }: { que
   const question = feedingQuestions[questionKey];
   const optional = questionKey === "meals";
   function handleSelection(selected: string) { onAnswerChange(name, selected); }
-  if ("options" in question) return <Select id={id} name={name} label={question.label} value={value} required={!optional} optional={optional} onValueChange={handleSelection} options={[
+  if ("options" in question) return <Select id={id} name={name} label={question.label}
+    labelAction={questionKey === "body" && <BodyConditionGuide value={value} onChoose={handleSelection} />}
+    value={value} required={!optional} optional={optional} onValueChange={handleSelection} options={[
     ...(optional ? [{ value: "", label: "Aún no lo he definido" }] : []),
     ...question.options.map(([value, label]) => ({ value, label })),
   ]} />;

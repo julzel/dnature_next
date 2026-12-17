@@ -158,8 +158,9 @@ category by units sold in completed or processing orders during the last 30
 days. It groups variant sales under the parent SKU, then selects the first four
 matched products with a published image, positive stock, and a valid current
 price. A configurable product uses the lowest priced stocked active variant and
-displays “Desde”. The sales ranking is cached for one hour; catalog price and
-stock are read afresh. The section streams a loading state and offers a retry
+displays “Desde”. The sales ranking is cached for one hour. Prices and stock
+share the catalog’s 30-second revalidation window. Cart additions and checkout
+validate against fresh inventory. The section streams a loading state and offers a retry
 action on upstream errors. Avify currently marks every returned parent product
 `inactive`, including stocked simple products, so this feature uses quantity
 rather than parent status to decide whether a card appears.

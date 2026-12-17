@@ -21,13 +21,16 @@
     "test:regression": "playwright test tests/regression",
     "test:regression:update": "playwright test tests/regression --update-snapshots",
     "test:ui": "playwright test --ui",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "account:migrate": "node --conditions=react-server --import tsx features/account/server/migrate.ts"
   },
   "dependencies": {
     "@dnature/feeding-engine": "file:vendor/dnature-feeding-engine-0.1.1.tgz",
     "@next/env": "^16.4.5",
+    "better-auth": "^1.7.30",
     "lucide-react": "^1.69.0",
     "next": "16.4.5",
+    "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1",
@@ -35,7 +38,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

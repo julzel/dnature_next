@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
-import { Search } from "lucide-react";
+import { Search, UserRound } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { SearchDialog } from "./search-dialog";
 import { MobileMenu } from "./mobile-menu";
@@ -101,6 +101,9 @@ export function Header({ solid = false }: { solid?: boolean }) {
               </Suspense>
             </nav>
             <div className={styles.actions}>
+              <a href="/mi-dnature" className={styles.actionControl} aria-label="Mi DNAture, mi cuenta" title="Mi DNAture">
+                <UserRound size={22} strokeWidth={1.5} aria-hidden="true" />
+              </a>
               <Suspense fallback={<CartLink className={styles.actionControl} />}>
                 <ActiveCartLink className={styles.actionControl} />
               </Suspense>

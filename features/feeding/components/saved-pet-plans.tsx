@@ -23,7 +23,7 @@ export function SavedPetPlans({ pets, plans, onAdd, onEditProfile, onEditFeeding
       <div>
         <SectionEyebrow label="Mi DNAture" />
         <h1 id="saved-pets-title" tabIndex={-1}>Mis mascotas</h1>
-        <p>Consultá sus porciones y propuestas, o actualizá sus datos si algo cambió.</p>
+        <p>Estos perfiles están en este navegador. <a href="/mi-dnature">Guardalos en Mi DNAture</a> para acceder desde otros dispositivos y registrar sus vacunas.</p>
       </div>
       {pets.length < MAX_PETS ? <button type="button" className={styles.add} onClick={handleAdd}><Plus size={20} aria-hidden="true" />Agregar mascota</button>
         : <p>Alcanzaste el máximo de {MAX_PETS} mascotas.</p>}

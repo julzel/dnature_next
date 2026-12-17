@@ -170,3 +170,10 @@
     margin-inline-start: 0;
   }
 }
+
+@media (max-width: 375px) {
+  .header { --header-gap: var(--dn-space-1); --header-gutter: var(--dn-space-3); }
+  .actions { gap: 0; }
+  .logo { flex-shrink: 1; min-width: 0; }
+  .logo img { max-inline-size: 100%; block-size: auto; }
+}

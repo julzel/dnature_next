@@ -47,3 +47,5 @@
   .option[aria-selected="true"] { border-inline-start-color: Highlight; }
   .option[data-active="true"] { outline-color: Highlight; }
 }
+.labelRow { display: flex; align-items: center; min-inline-size: 0; }
+.labelRow label { min-inline-size: 0; overflow-wrap: anywhere; }

@@ -1,4 +1,5 @@
 import { useId, useState, type ChangeEvent, type FormEvent } from "react";
+import { today } from "@/features/account/model";
 import { Check } from "lucide-react";
 import { PetSpeciesImage } from "@/components/pet-species-image";
 import { getBreedArtwork, type PetSpecies } from "../data/pet-breeds";
@@ -9,10 +10,11 @@ import styles from "./pet-profile-editor.module.css";
 
 const speciesOptions = [{ id: "dog", label: "Perro" }, { id: "cat", label: "Gato" }] as const;
 
-export function PetProfileEditor({ pet, hasPlan, onSave, onCancel }: {
+export function PetProfileEditor({ pet, hasPlan, onSave, onCancel, account }: {
+  account?: { birthday: string | null; pending: boolean; save: (profile: Omit<PetProfile, "id"> & { birthday: string | null }) => void };
   pet: PetProfile | undefined;
   hasPlan: boolean;
-  onSave: (pet: PetProfile) => void;
+  onSave?: (pet: PetProfile) => void;
   onCancel: () => void;
 }) {
   const id = useId();
@@ -48,6 +50,11 @@ export function PetProfileEditor({ pet, hasPlan, onSave, onCancel }: {
       event.currentTarget.querySelector<HTMLElement>('input[role="combobox"]')?.focus();
       return;
     }
+    if (account) {
+      const birthday = new FormData(event.currentTarget).get("birthday");
+      account.save({ name: trimmedName, species, breed: breed.trim(), birthday: birthday ? String(birthday) : null });
+      return;
+    }
     let profile: PetProfile;
     try {
       const profiles = parsePetProfiles(localStorage.getItem(PET_STORAGE_KEY));
@@ -68,7 +75,7 @@ export function PetProfileEditor({ pet, hasPlan, onSave, onCancel }: {
       setError("No pudimos guardar el perfil en este navegador. Tus cambios siguen aquí. Intentá de nuevo.");
       return;
     }
-    onSave(profile);
+    onSave?.(profile);
   }
 
   return <form className={styles.form} aria-label={pet ? `Datos de perfil de ${pet.name}` : "Datos de la nueva mascota"} onSubmit={handleSubmit}>
@@ -87,11 +94,16 @@ export function PetProfileEditor({ pet, hasPlan, onSave, onCancel }: {
       <input id={`${id}-name`} name="petName" value={name} onChange={handleName} maxLength={60} autoComplete="off" required />
     </div>
     {species && <BreedCombobox key={species} species={species} value={breed} onChange={handleBreed} error={breedError} />}
-    {hasPlan && changingIdentity && <p className={styles.notice}>La especie o la raza cambiaron. Al guardar, podrás completar los datos de alimentación para obtener una nueva propuesta.</p>}
+    {account && <div className={styles.field}>
+      <label htmlFor={`${id}-birth`}>Fecha de nacimiento (opcional)</label>
+      <input type="date" id={`${id}-birth`} name="birthday" min="1900-01-01" max={today()} defaultValue={account.birthday ?? ""} />
+    </div>}
+    {hasPlan && account && <p className={styles.notice}>Si cambiás la especie, la raza o la fecha de nacimiento, tendrás que actualizar su plan.</p>}
+    {hasPlan && !account && changingIdentity && <p className={styles.notice}>La especie o la raza cambiaron. Al guardar, podrás completar los datos de alimentación para obtener una nueva propuesta.</p>}
     {error && <p className={styles.notice} role="alert">{error}</p>}
     <div className={styles.actions}>
       <button className={styles.cancel} type="button" onClick={onCancel}>Cancelar</button>
-      <button className={styles.save} type="submit"><Check size={20} aria-hidden="true" />Guardar perfil</button>
+      <button className={styles.save} type="submit" disabled={account?.pending}><Check size={20} aria-hidden="true" />{account?.pending ? "Guardando…" : "Guardar perfil"}</button>
     </div>
   </form>;
 }

@@ -1,11 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { dismissArrivalDialog } from "../helpers/dismiss-arrival-dialog";
 
 test("home page renders its header, hero, contact and footer placeholders and remains non-indexable", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const response = await page.goto("/");
-  await dismissArrivalDialog(page);
+  await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Perro", exact: true })).toBeVisible();
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle("DNAture | Nutrición con esencia en el ADN");
   await expect(page.getByRole("banner")).toHaveCount(1);

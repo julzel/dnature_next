@@ -16,7 +16,7 @@ async function storedQuantity(page: Page) {
 test("catalog additions become live steppers, persist and remove at zero", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
   const group = await openProduct(page, simpleName);
-  const add = group.getByRole("button", { name: "Agregar al carrito", exact: true });
+  const add = group.getByRole("button", { name: `Agregar al carrito · ${simpleName}`, exact: true });
   await expect(add).toBeEnabled();
   await expect(group.getByRole("spinbutton")).toHaveCount(0);
   await add.click();
@@ -48,12 +48,12 @@ test("variable products require an explicit presentation and synchronize with ca
   test.setTimeout(90_000);
   const group = await openProduct(page, variableName);
   await expect(group.getByRole("combobox")).toHaveCount(0);
-  await group.getByRole("button", { name: "Agregar al carrito", exact: true }).click();
+  await group.getByRole("button", { name: `Agregar al carrito · ${variableName}`, exact: true }).click();
   const select = group.getByRole("combobox");
   await expect(select).toBeFocused();
   await select.click();
   await page.getByRole("option", { name: /^pequeño/ }).click();
-  await group.getByRole("button", { name: "Agregar al carrito", exact: true }).click();
+  await group.getByRole("button", { name: `Agregar al carrito · ${variableName}`, exact: true }).click();
   await expect(group.getByRole("spinbutton")).toHaveValue("1", { timeout: 20_000 });
   await expect(select).toContainText("pequeño");
   const cartPage = await context.newPage();
@@ -62,7 +62,7 @@ test("variable products require an explicit presentation and synchronize with ca
   await cartPage.getByRole("button", { name: `Quitar ${variableName} del carrito` }).click();
   await expect(group.getByRole("spinbutton")).toHaveCount(0);
   await expect(select).toHaveCount(0);
-  await expect(group.getByRole("button", { name: "Agregar al carrito", exact: true })).toBeVisible();
+  await expect(group.getByRole("button", { name: `Agregar al carrito · ${variableName}`, exact: true })).toBeVisible();
   await cartPage.close();
 });
 
@@ -76,12 +76,12 @@ test("failed and pending additions preserve the cart and prevent duplicate submi
     if (route.request().method() === "POST") { posts++; await gate; await route.abort("failed"); }
     else await route.continue();
   });
-  await group.getByRole("button", { name: "Agregar al carrito", exact: true }).click();
+  await group.getByRole("button", { name: `Agregar al carrito · ${simpleName}`, exact: true }).click();
   await expect(group.getByRole("button", { name: "Agregando…", exact: true })).toBeDisabled();
   await expect(group.getByRole("status")).toContainText("Verificando");
   release();
   await expect(group.getByRole("alert")).toContainText("No pudimos actualizar");
-  await expect(group.getByRole("button", { name: "Agregar al carrito", exact: true })).toBeEnabled();
+  await expect(group.getByRole("button", { name: `Agregar al carrito · ${simpleName}`, exact: true })).toBeEnabled();
   expect(await storedQuantity(page)).toBe(0);
   expect(posts).toBe(1);
 });

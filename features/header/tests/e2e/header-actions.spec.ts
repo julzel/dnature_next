@@ -1,5 +1,4 @@
 import { expect, test, type Locator } from "@playwright/test";
-import { dismissArrivalDialog } from "../../../../tests/helpers/dismiss-arrival-dialog";
 
 async function appearance(control: Locator) {
   return control.evaluate((element) => {
@@ -20,7 +19,7 @@ for (const width of [320, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of ["/", "/nosotros"]) {
       await page.goto(path);
-      if (path === "/") await dismissArrivalDialog(page);
+      if (path === "/") await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Perro", exact: true })).toBeVisible();
       const header = page.getByRole("banner");
       const cart = header.getByRole("link", { name: /^Carrito,/ });
       const search = header.getByRole("button", { name: "Abrir búsqueda", exact: true });

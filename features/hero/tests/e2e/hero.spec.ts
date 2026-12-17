@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { dismissArrivalDialog } from "../../../../tests/helpers/dismiss-arrival-dialog";
 
 for (const viewport of [
   { width: 320, height: 700, layout: "mobile" },
@@ -8,7 +7,7 @@ for (const viewport of [
   test(`${viewport.layout} hero fills the viewport beneath the header`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto("/");
-    await dismissArrivalDialog(page);
+    await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Perro", exact: true })).toBeVisible();
 
     const hero = await page.locator('[data-section="hero"]').boundingBox();
     const content = await page.locator('[data-hero-section="content"]').boundingBox();
@@ -25,13 +24,14 @@ for (const viewport of [
     expect(header!.y + header!.height).toBeGreaterThan(hero!.y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Su biología es\s*única\./);
-    const photo = page.getByRole("img", { name: "Perro levantando una pata entre helechos y troncos en el bosque." });
+    const photo = page.getByRole("img", { name: "Perro corriendo por un sendero entre helechos." });
     await expect.poll(() => photo.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
     const actions = page.locator('[data-hero-section="content"]').getByRole("link");
     await expect(actions).toHaveCount(2);
+    await expect(actions.first()).toHaveCSS("background-color", "rgb(255, 106, 0)");
     for (const action of await actions.all()) {
       await expect(action).toBeVisible();
-      await expect(action.locator("svg")).toHaveCSS("color", "rgb(255, 106, 0)");
+      await expect(action.locator("svg")).toBeVisible();
     }
     await expect(page.locator('[data-hero-section="content"]')).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     expect(content!.x).toBe(image!.x);

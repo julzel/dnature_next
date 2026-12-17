@@ -108,3 +108,24 @@ test("optional meal count preserves the daily ration without assuming a schedule
   assert.equal(result.pets[0].packages.length, 4);
   assert.equal(quoteRequestSchema.safeParse({ ...request, pets: [{ ...pet, meals: 0 }] }).success, false);
 });
+
+test("a whole package uses one live validation, merges identical SKUs and rejects partial or stale selections", async () => {
+  const { mergePackage } = await import("../../lib/package-cart");
+  const { validateCart } = await import("@/features/cart/server/validate-cart");
+  const catalog = products();
+  const pack = calculateQuote(request, catalog).pets[0].packages[0];
+  const first = pack.lines[0];
+  const requests = mergePackage([], { ...pack, lines: [...pack.lines, first] });
+  assert.equal(requests[0].quantity, first.quantity * 2);
+  assert.equal(requests[0].parentSku, first.parentSku);
+  let calls = 0;
+  const result = await validateCart(requests, async () => { calls++; return catalog; });
+  assert.equal(calls, 1);
+  assert.equal(result.ok, true);
+  assert.throws(() => mergePackage([], { ...pack, ready: false }));
+  assert.ok(result.ok);
+  assert.throws(() => mergePackage([{ ...result.items[0], price: first.price + 1 }], pack));
+  const changed = await validateCart([...requests.slice(1), { ...requests[0], expectedPrice: 1 }], async () => catalog);
+  assert.equal(changed.ok, false);
+  assert.equal("items" in changed, false);
+});

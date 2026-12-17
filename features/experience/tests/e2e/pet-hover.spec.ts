@@ -33,8 +33,7 @@ test("teal borders animate outward from the center on pet choices and the name i
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#experiencia-personalizada", { waitUntil: "commit" });
   const section = page.locator("#experiencia-personalizada");
-  await section.getByRole("button", { name: "Empecemos", exact: true }).click();
-  await expect(section.getByRole("heading", { name: "¿Gato o perro?" })).toBeFocused();
+  await expect(section.getByRole("heading", { name: "¿Gato o perro?" })).toBeVisible();
   const cat = section.getByRole("button", { name: "Gato", exact: true });
   await cat.hover();
   await checkTransition(cat, true);

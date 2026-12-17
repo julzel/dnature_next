@@ -27,7 +27,7 @@ export function calculateQuote(input: QuoteRequest, catalog: CatalogProduct[], c
       packages: result.packages.map((pack) => {
         const lines = pack.lines.map((line) => {
           const product = publicProducts.get(line.item.avify.sku!)!;
-          return { sku: line.variant.sku!, name: product.editorial.fields.productName || line.item.catalog.name,
+          return { parentSku: product.sku, sku: line.variant.sku!, name: product.editorial.fields.productName || line.item.catalog.name,
             presentation: line.variant.name || line.item.catalog.presentation, href: productPath({ sku: product.sku, slug: product.editorial.fields.urlSlug }),
             quantity: line.quantity, price: line.unitPrice, role: line.role,
             note: line.dose?.message ?? line.snackDecision?.reason ?? line.reason };

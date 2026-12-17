@@ -3,11 +3,11 @@
 import { Select } from "@/components/select";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import type { PetProfile } from "@/features/experience/data/pet-profiles";
 import { feedingGroups, type FeedingAnswers } from "../data/questions";
 import { feedingPayload, missingGroup, readFeedingDraft } from "../lib/feeding-draft";
-import { DRAFT_KEY, feedingPetSchema, quoteRequestSchema } from "../lib/intake";
+import { DRAFT_KEY, feedingPetSchema, quoteRequestSchema, type QuoteRequest } from "../lib/intake";
 import { answersFromPlans, plansFromQuote, reusablePlan, type SavedFeedingPlan } from "../lib/saved-feeding-plans";
 import { PetFeedingFields } from "./pet-feeding-fields";
 import { FeedingResults } from "./feeding-results";
@@ -20,17 +20,19 @@ import styles from "./feeding.module.css";
 type Props = {
   pets: PetProfile[];
   savedPlans: SavedFeedingPlan[];
-  onSave: (plans: SavedFeedingPlan[]) => void;
+  onSave?: (plans: SavedFeedingPlan[]) => void;
+  account?: { initial: FeedingAnswers; quote: (request: QuoteRequest) => Promise<void> };
   onShowPets: () => void;
   fromDashboard: boolean;
 };
 
-export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDashboard }: Props) {
+export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDashboard, account }: Props) {
   const Heading = fromDashboard ? "h3" : "h1";
   const flow = pets.flatMap((pet, petIndex) => (pet.species === "dog" ? feedingGroups : [feedingGroups[0]]).map((_, group) => ({ petIndex, group })));
   const draftKey = fromDashboard ? `${DRAFT_KEY}.${pets[0].id}` : DRAFT_KEY;
   const [initialPlan] = useState(() => fromDashboard ? savedPlans.find((plan) => plan.pet.id === pets[0].id) : undefined);
   const [saved] = useState(() => {
+    if (account) return { values: account.initial, step: 0, error: "" };
     const scoped = readFeedingDraft(pets, draftKey);
     if (!fromDashboard || initialPlan || scoped.step >= 0 || scoped.error) return scoped;
     // A pet added to an existing group can still have answers in the original group draft.
@@ -42,6 +44,7 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
     ...saved.values,
   }));
   const [step, setStep] = useState(() => saved.step >= 0 ? Math.min(saved.step, flow.length) : initialPlan ? flow.length : fromDashboard ? 0 : -1);
+  const [refreshPrices, setRefreshPrices] = useState(false);
   const [editingReview, setEditingReview] = useState(false);
   const [error, setError] = useState("");
   const [storageError, setStorageError] = useState(saved.error);
@@ -54,10 +57,13 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
   const current = flow[step];
   const pet = current ? pets[current.petIndex] : undefined;
   const reviewing = step === flow.length;
-  const needsQuote = reviewing && pets.some((pet) => {
+  const changed = !!account || reviewing && pets.some((pet) => {
     const parsed = feedingPetSchema.safeParse(feedingPayload(pet, answers));
     return !parsed.success || !reusablePlan(parsed.data, savedPlans);
   });
+
+  const needsQuote = changed || refreshPrices;
+  function handleRefresh(event: ChangeEvent<HTMLInputElement>) { setRefreshPrices(event.target.checked); }
 
   useEffect(function cancelOnLeave() { return () => controller.current?.abort(); }, []);
   useEffect(function focusStep() {
@@ -69,6 +75,7 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
   }, [step, result]);
 
   function persist(values: FeedingAnswers, nextStep: number) {
+    if (account) return;
     const draft: FeedingAnswers = { ...values, _step: String(nextStep) };
     for (const profile of pets) draft[`${profile.id}._identity`] = JSON.stringify(profile);
     try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); setStorageError(""); }
@@ -88,7 +95,7 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
   function handleStart() { goTo(0); }
   function handlePrevious() {
     if (fromDashboard && editingReview) { setEditingReview(false); goTo(flow.length); return; }
-    if (fromDashboard && step === 0) { onShowPets(); return; }
+    if ((account || fromDashboard) && step === 0) { onShowPets(); return; }
     goTo(Math.max(-1, step - 1));
   }
   function handleNext(event: FormEvent<HTMLFormElement>) { event.preventDefault(); goTo(editingReview ? flow.length : step + 1); setEditingReview(false); }
@@ -112,10 +119,17 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
     }
     const parsed = quoteRequestSchema.safeParse({ days: Number(answers.days ?? "28"), pets: pets.map((item) => feedingPayload(item, answers)) });
     if (!parsed.success) { setError("Revisá las respuestas y la duración de los paquetes para continuar."); return; }
+    if (account) {
+      setError("");
+      setPending(true);
+      try { await account.quote(parsed.data); }
+      finally { setPending(false); }
+      return;
+    }
     const plans = new Map<string, SavedFeedingPlan>();
     const unquoted = parsed.data.pets.filter((pet) => {
       const saved = reusablePlan(pet, savedPlans);
-      if (!saved) return true;
+      if (!saved || refreshPrices || saved.days !== parsed.data.days) return true;
       plans.set(pet.id, saved);
       return false;
     });
@@ -123,7 +137,7 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
     function finishQuote(freshPlans: SavedFeedingPlan[]) {
       for (const plan of freshPlans) plans.set(plan.pet.id, plan);
       const ordered = pets.map((pet) => plans.get(pet.id)!);
-      onSave(ordered);
+      onSave?.(ordered);
       if (fromDashboard) return;
       focusRequested.current = true;
       setResult({ plans: ordered, freshIds: freshPlans.map((plan) => plan.pet.id) });
@@ -147,7 +161,7 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
   }
 
   return <div className={fromDashboard ? styles.drawerFlow : undefined}>
-    {step === -1 && !result ? <FeedingWelcome headingRef={heading} pets={pets} onStart={handleStart} /> : result ? <FeedingResults plans={result.plans} freshIds={result.freshIds} pets={pets} answers={answers} headingRef={heading} onEdit={handleReturnToReview} onEditAllergies={handleEditAllergies} initialPetId={editedPetId} onShowPets={onShowPets} /> : reviewing ? <>
+    {step === -1 && !result ? <FeedingWelcome headingRef={heading} pets={pets} onStart={handleStart} /> : result ? <FeedingResults guest plans={result.plans} freshIds={result.freshIds} pets={pets} answers={answers} headingRef={heading} onEdit={handleReturnToReview} onEditAllergies={handleEditAllergies} initialPetId={editedPetId} onShowPets={onShowPets} /> : reviewing ? <>
       {!fromDashboard && <p className={styles.kicker}>Cada detalle cuenta</p>}
       <Heading tabIndex={-1} ref={heading}>{fromDashboard ? "Revisá sus datos" : "Así es tu manada."}</Heading>
       {!fromDashboard && <p>Revisá sus datos. Estamos a un paso de conocer su porción y sus paquetes.</p>}
@@ -155,6 +169,7 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
         <fieldset disabled={pending} className={styles.formFields}><legend className="sr-only">Revisión de tus mascotas</legend>
           {pets.map((item, index) => <FeedingPetReview key={item.id} pet={item} index={index} answers={answers} onEdit={handleEdit} />)}
           <div className={styles.reviewFinish}>
+            {!changed && <label className={styles.refresh}><input type="checkbox" checked={refreshPrices} onChange={handleRefresh} />Actualizar precios o cambiar la duración</label>}
             {needsQuote && <Select className={styles.period} label="Duración del paquete" name="days" value={answers.days ?? "28"} onValueChange={handleDays} options={[{ value: "14", label: "14 días" }, { value: "28", label: "28 días" }]} />}
             <p>{needsQuote ? "Las porciones son estimaciones. Si hay crecimiento, una condición de salud o alergias, te orientaremos hacia una revisión individual." : "Tu propuesta guardada se conserva si los datos que influyen en su alimentación siguen iguales."}</p>
             <button type="submit" className={styles.primary}>{pending ? "Preparando sus paquetes…" : fromDashboard ? (needsQuote ? "Guardar y estimar porción" : "Guardar datos de alimentación") : needsQuote ? "Estimar porción y ver paquetes" : "Guardar y ver propuesta"}<ArrowRight size={20} aria-hidden="true" /></button>
@@ -177,7 +192,7 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
             </div>
           </form>
         </div>
-        {!fromDashboard && <Link href="/#experiencia-personalizada" className={styles.quietLink}>Editar o agregar mascotas</Link>}
+        {!account && !fromDashboard && <Link href="/#experiencia-personalizada" className={styles.quietLink}>Editar o agregar mascotas</Link>}
       </div>
     </div> : null}
     <p role="status" aria-live="polite" className={styles.status}>{pending ? "Estamos calculando con los precios y las existencias actuales." : storageError}</p>

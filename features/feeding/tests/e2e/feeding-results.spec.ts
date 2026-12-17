@@ -49,6 +49,8 @@ test("personalized package comparison keeps details accessible and enquiries acc
   await expect(base.getByRole("link", { name: "Complete de res" })).not.toBeVisible();
   await expect(premium.getByText("Por completar", { exact: true })).toBeVisible();
   await expect(premium.getByRole("link", { name: /Pedir paquete/ })).toHaveCount(0);
+  await expect(premium.getByRole("button", { name: /al carrito/ })).toHaveCount(0);
+  await expect(base.getByRole("button", { name: /Agregar paquete Base al carrito/ })).toBeEnabled();
   const href = await base.getByRole("link", { name: /Pedir paquete Base/ }).getAttribute("href");
   expect(new URL(href!).searchParams.get("text")).toContain("17 × Complete de res");
   await page.screenshot({ path: testInfo.outputPath("packages-desktop.png"), fullPage: true });
@@ -126,6 +128,27 @@ test("correcting one pet’s allergy answer keeps the other pets’ estimates an
   await switcher.click();
   await page.getByRole("option", { name: "Luna", exact: true }).click();
   await expect(page.getByRole("region", { name: "Paquetes para Luna" })).toBeVisible();
+});
+
+test("the condition guide closes independently inside the feeding drawer and applies the chosen silhouette", async ({ page }) => {
+  await results(page);
+  await page.getByRole("button", { name: "Ver mis mascotas" }).click();
+  await page.getByRole("button", { name: "Actualizar datos de Luna" }).click();
+  await page.getByRole("button", { name: "Editar su día a día de Luna" }).click();
+  const field = page.getByRole("combobox", { name: "Condición corporal", exact: true });
+  const info = page.getByRole("button", { name: "Guía de condición corporal" });
+  const guide = page.getByRole("dialog", { name: /Qué silueta/ });
+  await info.focus();
+  await info.press("Enter");
+  await expect(guide.getByRole("button", { name: "Peso ideal" })).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+  await expect(info).toBeFocused();
+  await expect(field).toHaveText("Peso ideal");
+  await info.click();
+  await guide.getByRole("button", { name: "Sobrepeso" }).click();
+  await expect(guide).toBeHidden();
+  await expect(field).toHaveText("Sobrepeso");
+  await expect(page.locator('select[name="pet-1.body"]')).toHaveValue("overweight");
 });
 
 test("returning visitors can reopen saved portions and packages in a new tab without a quote request", async ({ page, context }) => {
