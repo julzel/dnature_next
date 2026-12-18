@@ -1,5 +1,8 @@
 # WhatsApp checkout
 
+This is the default checkout and the fallback when card payments are paused. See
+[transactional checkout](../../docs/commerce.md) for the optional payment and order flow.
+
 `/carrito` combines the persistent cart with guest checkout. Product detail already
 validates the selected presentation, quantity, current price, and stock before
 adding it. The header exposes the cart on every page.

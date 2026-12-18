@@ -1,3 +1,4 @@
+import { allocations } from "@/features/cart/lib/allocations";
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { useState } from "react";
@@ -9,7 +10,7 @@ import { mergePackage } from "../lib/package-cart";
 import type { FeedingPackage } from "../lib/result";
 import styles from "./feeding-results.module.css";
 
-export function PackageCart({ pack }: { pack: FeedingPackage }) {
+export function PackageCart({ pack, petId }: { pack: FeedingPackage; petId:string }) {
   const cart = useCart();
   const [added, setAdded] = useState("");
   const [pending, setPending] = useState(false);
@@ -25,8 +26,14 @@ export function PackageCart({ pack }: { pack: FeedingPackage }) {
         setError(checked.issues?.[0]?.message ?? checked.message);
         return;
       }
-      saveValidatedCart(checked.items, previous);
-      setAdded(cartFingerprint(checked.items));
+      const items=checked.items.map(item=>{
+        const old=previous.find(i=>i.sku===item.sku);
+        const added=item.quantity-(old?.quantity??0);
+        const shares=allocations([...(old?.allocations??[]),...(added?[{pet:petId,quantity:added}]:[])],item.quantity);
+        return {...item,allocations:shares};
+      });
+      await saveValidatedCart(items, previous);
+      setAdded(cartFingerprint(items));
     } catch (failure) {
       setError(failure instanceof CartStorageError ? failure.message : "No pudimos agregar el paquete. Intentá de nuevo.");
     } finally { setPending(false); }

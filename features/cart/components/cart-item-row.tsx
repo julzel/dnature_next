@@ -52,7 +52,7 @@ export function CartItemRow({ item, onEditingChange }: { item: CartItem; onEditi
           if (updatedPrice != null) setPriceToConfirm(updatedPrice);
           setFeedback({ error: true, message: result.message }); return;
         }
-        saveValidatedCartItem(result.item, item.quantity);
+        await saveValidatedCartItem(result.item, item.quantity);
         onEditingChange(editingKey, false);
         setPriceToConfirm(null);
         setFeedback({ error: false, message: "Carrito actualizado." });
@@ -61,8 +61,10 @@ export function CartItemRow({ item, onEditingChange }: { item: CartItem; onEditi
     });
   }
   function handleRemove() {
-    try { removeCartItem(item.sku); onEditingChange(editingKey, false); }
+    startTransition(async function remove(){
+    try { await removeCartItem(item.sku); onEditingChange(editingKey, false); }
     catch (error) { setFeedback({ error: true, message: error instanceof CartStorageError ? error.message : "No pudimos quitar el producto. Intentá de nuevo." }); }
+    });
   }
   return <li className={styles.item}>
     {item.imageUrl && <Link className={styles.image} href={item.path}><Image src={item.imageUrl} alt={item.name} width={96} height={96} /></Link>}

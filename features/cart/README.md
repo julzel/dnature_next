@@ -22,9 +22,10 @@ reservation; it is not proof of availability at a later date.
 
 The cart page supports quantity updates, removal, clearing, subtotals and a
 WhatsApp inquiry containing the selected products. Payment, delivery costs and
-fulfillment are coordinated with the team. No Avify order or payment mutation is
-performed. A future checkout must revalidate every line and calculate its final
-amount on the server; browser storage is user-controlled.
+fulfillment are coordinated with the team by default. With
+[transactional checkout](../../docs/commerce.md) enabled, signed-in customers have
+a versioned server cart, can merge local products explicitly and can assign units
+to pets. The server revalidates prices, inventory and totals at checkout.
 
 The route is noindex and reuses the existing header and footer. The product
 reference contract documents the added `quantityAvailable`, introduction and

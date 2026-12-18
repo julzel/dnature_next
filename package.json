@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:commerce": "ACCOUNT_DATABASE_URL='' ACCOUNT_TEST_DB=commerce COMMERCE_MODE=simulate AVIFY_WRITES=off next dev",
+    "test:commerce": "playwright test --config=playwright.commerce.config.ts",
     "prebuild": "npm run catalog:check",
     "build": "next build",
     "start": "next start",

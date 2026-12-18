@@ -1,3 +1,5 @@
+import { CartSync } from "@/features/cart/components/cart-sync";
+import { commerceConfig } from "@/features/orders/server/config";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { brand, seoConfig } from "@/lib/seo/config";
@@ -48,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${bodyFont.variable} ${currencyFont.variable} ${displayFont.variable}`}
     >
       <body>
+        {commerceConfig().enabled && <CartSync />}
         {children}
       </body>
     </html>

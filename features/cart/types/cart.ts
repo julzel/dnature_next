@@ -1,6 +1,8 @@
 import type { ProductOption } from "@/features/product/types/product";
 
+export type Allocation = { pet: string; quantity: number };
 export type CartItem = {
+  allocations?: Allocation[];
   sku: string;
   parentSku: string;
   name: string;

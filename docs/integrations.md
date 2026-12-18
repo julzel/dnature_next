@@ -1,9 +1,10 @@
 # Avify and Contentful backend services
 
-Backend integration modules import `server-only`. Call them from Server Components,
-Route Handlers, or server actions; never import them into a Client Component.
-The catalog and product detail pages consume these services. No public API proxy,
-checkout, order mutation, CMS migration, or content publishing is added.
+The catalog and product detail pages use server-only read adapters. The default
+checkout prepares the customer's WhatsApp message. The optional
+[transactional checkout](commerce.md) adds account carts and orders, hosted
+payment support and a separate Avify sandbox adapter. Keep credentials and
+integration calls in server components, route handlers and server actions.
 
 The shared browser cart at `/carrito` validates additions and quantity updates
 through `features/cart/actions/validate-cart-item.ts`. It reads current Avify

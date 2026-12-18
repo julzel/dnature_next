@@ -27,6 +27,8 @@ guided experience or [the product catalog](http://localhost:3000/productos).
 Both paths work as a guest and share the browser cart. Checkout prepares an
 order for the customer to send through WhatsApp.
 
+Run `npm run dev:commerce` to try guest and account checkout with simulated payments and a separate local database. See the [commerce setup and rollout guide](docs/commerce.md) for testing, operations, and the BAC and Avify verification steps.
+
 - The guide collects species, name and breed, then continues to
   `/mi-dnature/mis-mascotas` for [feeding estimates](features/feeding/README.md).
   The breed selector supports Spanish aliases and custom entries, with names

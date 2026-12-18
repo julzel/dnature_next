@@ -42,7 +42,7 @@ export function ProductOptions({ parentSku, profile }: { parentSku: string; prof
           setFeedback({ error: true, message: result.message });
           return;
         }
-        saveValidatedCartItem(result.item, previousQuantity);
+        await saveValidatedCartItem(result.item, previousQuantity);
         setFeedback({ error: false, message: "Producto agregado al carrito." });
       } catch (error) {
         setFeedback({ error: true, message: error instanceof CartStorageError ? error.message : "No pudimos agregar el producto. Conservamos tu selección; intentá de nuevo." });

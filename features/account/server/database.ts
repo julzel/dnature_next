@@ -1,4 +1,5 @@
 import "server-only";
+import { commerceSchema } from "@/features/orders/server/schema";
 import { randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
@@ -15,8 +16,13 @@ function localDatabase() {
     throw new Error("Hosted accounts require ACCOUNT_DATABASE_URL.");
   }
   mkdirSync(".dnature", { recursive: true, mode: 0o700 });
-  const db = new DatabaseSync(process.env.ACCOUNT_TEST_DB === "1" ? ".dnature/e2e.sqlite" : ".dnature/customers.sqlite");
-  db.exec("PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;");
+  const test = process.env.ACCOUNT_TEST_DB;
+  const path = test === "memory" ? ":memory:"
+    : test === "commerce" ? ".dnature/commerce.sqlite"
+    : test === "1" ? ".dnature/e2e.sqlite"
+    : ".dnature/customers.sqlite";
+  const db = new DatabaseSync(path);
+  db.exec("PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;");
   return db;
 }
 
@@ -66,7 +72,8 @@ async function initialize(migrate = false) {
       owner_id TEXT PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE,
       revision INTEGER NOT NULL,
       household TEXT NOT NULL
-    )`;
+    );
+    ${commerceSchema}`;
     if (db instanceof Pool) await db.query(sql);
     else db.exec(sql);
   }

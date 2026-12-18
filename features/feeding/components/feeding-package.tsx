@@ -30,7 +30,7 @@ export function FeedingPackage({ pack, days, pet, active, savedDate }: { pack: P
       {contents.length ? <ul>{contents.map((role) => <li key={role}><Check size={16} aria-hidden="true" /><span>{role}</span></li>)}</ul> : <p>Revisaremos los productos y su disponibilidad con vos.</p>}
     </div>
     <div className={styles.buy}>
-      {pack.ready && pack.lines.length > 0 && pack.lines.every((line) => line.parentSku) && <PackageCart pack={pack} />}
+      {pack.ready && pack.lines.length > 0 && pack.lines.every((line) => line.parentSku) && <PackageCart petId={pet.id} pack={pack} />}
       <ArrowCta className={styles.packageCta} label={pack.ready ? "Consultar por WhatsApp" : "Revisar este paquete"} aria-label={`${action} paquete ${pack.name} para ${pet.name} por WhatsApp`} href={packageWhatsAppUrl(pack, pet, days, savedDate)} target="_blank" rel="noopener noreferrer" />
     </div>
     <div className={styles.packageDetails}>

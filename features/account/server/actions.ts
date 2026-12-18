@@ -26,7 +26,7 @@ export async function saveChange(customerId: string, revision: number, input: Co
     if (data.revision !== revision) return { error: conflict };
     const error = await applyChange(data.pets, parsed.data);
     if (error) return { error };
-    if (!await writeHousehold(customer.id, data)) return { error: conflict };
+    if (!await writeHousehold(customer.id, data, parsed.data.type==="remove"?parsed.data.id:undefined)) return { error: conflict };
     return { data: { ...data, revision: revision + 1 } };
   } catch {
     return { error: "No pudimos guardar los cambios. Tus datos siguen aquí. Intentá de nuevo." };

@@ -1,5 +1,8 @@
 "use client";
 
+import {rememberPetImport,refreshCart} from "@/features/cart/lib/cart-store";
+import commerceStyles from "@/features/orders/components/commerce.module.css";
+import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState, type MouseEvent } from "react";
 import { ArrowLeft, LogOut, Plus, Trash2, UserRound } from "lucide-react";
@@ -22,9 +25,9 @@ import { ImportPets } from "./import-pets";
 import styles from "./account.module.css";
 
 type Panel = "customer" | "new" | "profile" | "record" | "remove" | "erase";
-type Props = { customer: Customer; initial: Household };
+type Props = { commerce?:boolean;staff?:boolean;customer: Customer; initial: Household };
 
-export function Dashboard({ customer, initial }: Props) {
+export function Dashboard({ customer, initial, commerce, staff }: Props) {
   const [user, setUser] = useState(customer);
   const [data, setData] = useState(initial);
   const [selected, setSelected] = useState(initial.pets[0]?.id);
@@ -74,6 +77,14 @@ export function Dashboard({ customer, initial }: Props) {
       const result = await saveChange(user.id, data.revision, command);
       if ("error" in result) { setError(result.error); return false; }
       if (command.type === "import" || (command.type === "profile" && !command.id)) setSelected(result.data.pets[pets.length].id);
+      if (commerce && command.type === "import") {
+        try {
+          rememberPetImport(user.id,command.profiles.map((profile,index)=>[profile.id,result.data.pets[pets.length+index].id]));
+        } catch {
+          message += " Podés asignar los productos a cada mascota después de comprar.";
+        }
+      }
+      if(commerce && command.type==="remove") await refreshCart();
       setData(result.data);
       setPanel(null);
       setNotice(message);
@@ -142,6 +153,10 @@ export function Dashboard({ customer, initial }: Props) {
     <div className={styles.container}>
       <p role="status" className={styles.status}>{notice}</p>
       {!panel && error && <p role="alert">{error}</p>}
+      {commerce&&<nav className={commerceStyles.nav} aria-label="Mis compras">
+        <Link href="/mi-dnature/pedidos">Mis pedidos</Link><Link href="/mi-dnature/direcciones">Mis direcciones</Link>
+        {staff&&<Link href="/operaciones">Gestionar pedidos</Link>}
+      </nav>}
       <ImportPets onImport={handleImport} pending={pending} />
       {!pets.length ? <div className={styles.intro}>
         <div>
@@ -158,6 +173,7 @@ export function Dashboard({ customer, initial }: Props) {
           </div>
           {pets.length < MAX_PETS && <button type="button" onClick={handleNew} className={styles.inline} disabled={pending} aria-label="Agregar mascota"><Plus size={18} aria-hidden="true" /><span>Agregar mascota</span></button>}
         </div>
+        {commerce&&<div className={commerceStyles.nav}><Link href={"/mi-dnature/pedidos?pet="+encodeURIComponent(pet.id)}>Productos comprados para {pet.name}</Link></div>}
         <PetJournal key={pet.id} pet={pet} onProfile={handleProfile} onRemove={handleRemove} onRecord={handleRecord} onErase={handleErase} onPlan={handleGuide} />
       </>}
     </div>

@@ -1,3 +1,4 @@
+import { commerceConfig,staff } from "@/features/orders/server/config";
 import { GuidedFeeding } from "@/features/feeding/components/guided-feeding";
 import { currentCustomer } from "../server/session";
 import { readHousehold } from "../server/household";
@@ -21,5 +22,5 @@ export async function Account({ guide = false }: { guide?: boolean }) {
     </div>;
   }
   if (!customer || !data) return guide ? <GuidedFeeding /> : <Access />;
-  return <><SessionGuard /><Dashboard key={customer.id} customer={customer} initial={data} /></>;
+  return <><SessionGuard /><Dashboard commerce={commerceConfig().enabled} staff={staff(customer.id)} key={customer.id} customer={customer} initial={data} /></>;
 }

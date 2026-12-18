@@ -41,7 +41,7 @@ export function CatalogCartQuantity({ parentSku, name, option, onOptionsChange, 
         const stored = getCartItems().find((item) => item.sku === option.sku)?.quantity ?? 0;
         if (stored !== baseline) throw new CartStorageError("El carrito cambió en otra pestaña. Revisá la cantidad e intentá de nuevo.");
         if (next === 0) {
-          removeCartItem(option.sku); setDraft(null); onEmpty();
+          await removeCartItem(option.sku); setDraft(null); onEmpty();
           setFeedback({ error: false, message: "Producto retirado del carrito." });
           return;
         }
@@ -49,7 +49,7 @@ export function CatalogCartQuantity({ parentSku, name, option, onOptionsChange, 
         const result = await validateCartItemAction({ parentSku, sku: option.sku, quantity: next, expectedPrice: option.price });
         if (!result.ok) { if (result.options) onOptionsChange(result.options); setFeedback({ error: true, message: result.message }); return; }
         focusAfterAdd.current = baseline === 0;
-        saveValidatedCartItem(result.item, baseline);
+        await saveValidatedCartItem(result.item, baseline);
         if (baseline === 0) onAdded();
         setDraft(null);
         setFeedback({ error: false, message: baseline === 0 ? "Producto agregado al carrito." : "Cantidad actualizada en el carrito.", announceOnly: baseline === 0 });
