@@ -1,6 +1,10 @@
 .link {
   --nav-ink: var(--dn-brand-teal);
+  --nav-underline-offset: var(--dn-space-2);
   color: inherit;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .link::before {

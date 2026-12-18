@@ -44,6 +44,10 @@
   background-color: rgb(255 255 255 / var(--header-scroll-opacity, 0));
 }
 
+.header[data-solid="false"] .bottom {
+  background-color: rgb(255 255 255 / calc(0.06 + 0.94 * var(--header-scroll-opacity, 0)));
+}
+
 .bottom .container {
   display: flex;
   align-items: center;
@@ -66,7 +70,7 @@
 .navigation {
   display: none;
   align-items: center;
-  gap: var(--header-gap);
+  gap: var(--dn-space-4);
   margin-inline-start: 0;
 }
 
@@ -81,26 +85,27 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 12px;
   text-decoration: none;
 }
 
 .actionControl {
+  composes: link from "../../../components/center-out-nav-link.module.css";
+  --nav-ink: var(--dn-brand-teal);
+
   display: grid;
   place-items: center;
   flex-shrink: 0;
   inline-size: 44px;
   block-size: 44px;
-  padding: 2px 0 0;
   border: 0;
-  border-block-end: 2px solid transparent;
   border-radius: 0;
   background: transparent;
   color: var(--header-blue);
 }
 
-.actionControl {
+.header .actionControl {
+  padding: 0;
   text-decoration: none;
   outline-offset: var(--dn-space-1);
 }
@@ -123,11 +128,12 @@
   color: #fff;
 }
 
-/* One state contract for links and buttons, on every header surface. */
-.header .actionControl:is(:hover, :focus-visible, :active, [aria-expanded="true"], [aria-current="page"]) {
-  background: color-mix(in srgb, var(--dn-brand-teal) 12%, var(--dn-surface-cool));
-  color: var(--dn-text-primary);
-  border-block-end-color: var(--dn-brand-teal);
+.actionControl::before {
+  content: none;
+}
+
+.actionControl:is(:active, [aria-expanded="true"])::after {
+  transform: scaleX(1);
 }
 
 .actionControl:focus-visible {
@@ -143,11 +149,6 @@
   .header {
     --header-gap: 24px;
   }
-
-  .navigation a {
-    font-size: 14px;
-  }
-
 }
 
 @media (min-width: 1024px) {

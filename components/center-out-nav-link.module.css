@@ -22,7 +22,7 @@
 
 .link::after {
   inset-inline: 0;
-  inset-block-end: 0;
+  inset-block-end: var(--nav-underline-offset, 0px);
   block-size: 2px;
   background: var(--nav-ink, var(--dn-surface-dark));
 }

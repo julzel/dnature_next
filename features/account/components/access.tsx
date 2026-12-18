@@ -40,7 +40,7 @@ export function Access() {
         <h1>La historia de <span>tu manada.</span></h1>
         <p>Desde su primer día en casa hasta su próxima vacuna. Guardá sus avances y descubrí qué alimentos le han sentado bien.</p>
       </div>
-      <Image src="/images/pets/dog-caring-for-cat-v2.svg" alt="" width={600} height={400} unoptimized />
+      <Image src="/images/pets/dog-caring-for-cat-v2.svg" alt="" width={600} height={400} loading="eager" unoptimized />
     </div>
     <div className={styles.accessBody}>
       <div>

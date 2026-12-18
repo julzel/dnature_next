@@ -29,7 +29,7 @@ export default function FaqPage() {
           description="Entender su alimentación también es cuidar. Encontrá respuestas para acompañar a tu manada, desde su primer plato."
           navigation={<Breadcrumbs items={[{ name: "Inicio", path: "/" }, { name: "Preguntas frecuentes", path: "/preguntas-frecuentes" }]} />}
           actions={<ArrowCta href="#respuestas" label="Encontrar mi respuesta" tone="light" />}
-          media={<div className={styles.heroArtwork}><Image src="/images/pets/dog-caring-for-cat-v2.svg" alt="" width={1536} height={1024} /></div>}
+          media={<div className={styles.heroArtwork}><Image src="/images/pets/dog-caring-for-cat-v2.svg" alt="" width={1536} height={1024} loading="eager" /></div>}
         />
         <FaqExplorer />
         <FaqHelp />

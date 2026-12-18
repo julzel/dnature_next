@@ -29,7 +29,7 @@ export default function TransitionPage() {
           description="Un nuevo plato, a su ritmo. Acompañá el cambio de alimentación de tu perro o gato con pasos pequeños y mucha observación."
           navigation={<Breadcrumbs items={[{ name: "Inicio", path: "/" }, { name: "Preguntas frecuentes", path: "/preguntas-frecuentes" }, { name: "Transición alimentaria", path: "/preguntas-frecuentes/transicion-alimentaria" }]} />}
           actions={<ArrowCta href="#paso-a-paso" label="Ver el paso a paso" tone="light" />}
-          media={<div className={styles.heroArtwork}><Image src="/images/pets/dog-caring-for-cat-v2.svg" alt="" width={1536} height={1024} /></div>}
+          media={<div className={styles.heroArtwork}><Image src="/images/pets/dog-caring-for-cat-v2.svg" alt="" width={1536} height={1024} loading="eager" /></div>}
         />
         <TransitionGuide />
         <FaqHelp />
