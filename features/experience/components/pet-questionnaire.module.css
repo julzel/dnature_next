@@ -82,7 +82,7 @@
   min-block-size: var(--dn-space-16);
   padding: var(--dn-space-3) var(--dn-space-4);
   border: 0;
-  border-radius: 0;
+  border-radius: var(--dn-field-radius);
   background: var(--dn-surface-cool);
   color: var(--dn-text-primary);
   font-size: clamp(24px, 3vw, 32px);

@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/native-select";
 import {
   useEffect,
   useLayoutEffect,
@@ -262,14 +263,14 @@ export function CheckoutForm({
               {!!purchase?.saved.length && (
                 <label className={styles.field}>
                   Mis direcciones
-                  <select value={addressId} onChange={chooseAddress} disabled={pending}>
+                  <NativeSelect value={addressId} onChange={chooseAddress} disabled={pending}>
                     <option value="">Otra dirección</option>
                     {purchase.saved.map((a) => (
                       <option key={a.id} value={a.id}>
                         {a.label} · {a.district}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </label>
               )}
               <fieldset

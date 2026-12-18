@@ -7,7 +7,6 @@
 .option input { inline-size: 16px; block-size: 16px; margin: 0; accent-color: var(--dn-surface-dark); }
 .option:has(input:checked) { background: var(--dn-surface-cool); border-color: var(--dn-brand-teal); }
 .field { display: grid; gap: var(--dn-space-2); }
-.field input { inline-size: 100%; min-block-size: 48px; padding: var(--dn-space-3); border: 1px solid var(--dn-border-control); border-radius: 0; color: var(--dn-text-primary); background: var(--dn-surface-base); }
 .form .notice { margin: 0; padding-inline-start: var(--dn-space-3); border-inline-start: 3px solid var(--dn-brand-orange); font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--dn-space-3); padding-block-start: var(--dn-space-4); border-block-start: 1px solid var(--dn-border-default); }
 .save, .cancel { display: inline-flex; align-items: center; justify-content: center; gap: var(--dn-space-2); min-block-size: 48px; padding: var(--dn-space-3) var(--dn-space-4); border: 1px solid transparent; background: transparent; font-weight: 650; }

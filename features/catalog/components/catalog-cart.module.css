@@ -8,7 +8,7 @@
 .add:not(:disabled):is(:hover, :focus, :active) { border-color: var(--dn-brand-teal); }
 .add:not(:disabled):hover { background: color-mix(in srgb, var(--dn-brand-teal) 12%, var(--dn-surface-base)); }
 .add:disabled { background: var(--dn-surface-muted); color: var(--dn-text-secondary); cursor: not-allowed; border-color: transparent; }
-.stepper { inline-size: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-inline-size: 100%; border: 1px solid var(--dn-border-control); background: var(--dn-surface-base); }
+.stepper { inline-size: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-inline-size: 100%; border: 1px solid var(--dn-border-control); background: var(--dn-surface-base); border-radius: var(--dn-field-radius); }
 .stepper button { display: grid; place-items: center; min-inline-size: 0; inline-size: 100%; min-block-size: 48px; padding: var(--dn-space-2); border: 0; border-radius: 0; background: transparent; color: var(--dn-surface-dark); cursor: pointer; transition: background-color 160ms ease; }
 .stepper button:hover { background: var(--dn-surface-muted); }
 .stepper button:disabled { color: var(--dn-text-secondary); cursor: not-allowed; }

@@ -18,17 +18,6 @@
 .accessBody .form { margin-block: var(--dn-space-6) var(--dn-space-4); }
 .form { display: grid; gap: var(--dn-space-6); color: var(--dn-surface-dark); }
 .form label { display: grid; min-inline-size: 0; gap: var(--dn-space-2); font-size: .875rem; font-weight: 700; }
-.form :is(input, textarea, select) {
-  width: 100%;
-  min-inline-size: 0;
-  min-block-size: var(--dn-space-12);
-  padding: var(--dn-space-3) var(--dn-space-4);
-  border: 1px solid var(--dn-border-control);
-  background: white;
-  color: var(--dn-text-primary);
-  border-radius: 0;
-  font: 400 1rem/1.5 var(--font-body);
-}
 .form input:read-only { background: var(--dn-surface-muted); }
 .form :is(input, textarea, select):focus { outline: 2px solid var(--dn-surface-dark); outline-offset: 2px; }
 .form small { margin-block-start: calc(-1 * var(--dn-space-4)); color: var(--dn-text-secondary); }

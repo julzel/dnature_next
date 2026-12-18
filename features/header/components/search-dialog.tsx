@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/input";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
@@ -145,7 +146,8 @@ export function SearchDialog({ open, onClose }: {
         <div className={`${styles.searchField} ${searchField.field}`}>
           <Search className={searchField.icon} size={22} aria-hidden="true" />
           <label className="sr-only" htmlFor="header-search-query">Buscar en el sitio</label>
-          <input
+          <Input
+            embedded
             ref={inputRef}
             id="header-search-query"
             className={searchField.input}

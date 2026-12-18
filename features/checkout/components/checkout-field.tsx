@@ -1,3 +1,5 @@
+import { Input } from "@/components/input";
+import { TextArea } from "@/components/text-area";
 import type { ChangeEventHandler, HTMLInputAutoCompleteAttribute } from "react";
 import type { CheckoutFields } from "../types/order";
 import styles from "./checkout.module.css";
@@ -20,7 +22,7 @@ export function CheckoutField({ name, label, value, onChange, error, required, m
   const props = { id, name, value, onChange, required, autoComplete, maxLength, "aria-invalid": Boolean(error), "aria-describedby": error ? `${id}-error` : undefined };
   return <div className={styles.field}>
     <label htmlFor={id}>{label}{!required && <span> (opcional)</span>}</label>
-    {multiline ? <textarea {...props} rows={3} /> : <input {...props} type={type} />}
+    {multiline ? <TextArea {...props} rows={3} /> : <Input {...props} type={type} />}
     {error && <p id={`${id}-error`} className={styles.error}>{error}</p>}
   </div>;
 }

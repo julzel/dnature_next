@@ -1,3 +1,4 @@
+import { Input } from "@/components/input";
 import type { ChangeEventHandler, FocusEventHandler, FormEventHandler, RefObject } from "react";
 import { Search, X } from "lucide-react";
 import searchField from "@/components/search-field.module.css";
@@ -21,7 +22,7 @@ export function CatalogSearchForm({ filters, categories, inputRef, onChange, onB
     <form suppressHydrationWarning className={styles.searchForm} action="/productos" method="get" role="search" onSubmit={onSubmit}>
       <div className={searchField.field}>
         <Search className={`${styles.searchIcon} ${searchField.icon}`} size={22} aria-hidden="true" />
-        <input suppressHydrationWarning ref={inputRef} id="catalog-search" name="q" type="search" className={searchField.input} value={filters.query} onChange={onChange} onBlur={onBlur} aria-label="Buscar productos" placeholder="Producto, ingrediente o SKU" maxLength={100} autoComplete="off" />
+        <Input embedded suppressHydrationWarning ref={inputRef} id="catalog-search" name="q" type="search" className={searchField.input} value={filters.query} onChange={onChange} onBlur={onBlur} aria-label="Buscar productos" placeholder="Producto, ingrediente o SKU" maxLength={100} autoComplete="off" />
         {[...params].filter(([key]) => key !== "q").map(([key, value]) => <input suppressHydrationWarning key={`${key}-${value}`} type="hidden" name={key} value={value} />)}
         {filters.query && <button className={`${styles.clearSearch} ${searchField.action}`} type="button" onClick={onClear} aria-label="Limpiar búsqueda"><X size={20} aria-hidden="true" /><span>Limpiar</span></button>}
       </div>

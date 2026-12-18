@@ -11,7 +11,6 @@
 .petFields legend span { font-size: 14px; font-weight: 400; }
 .fields { display: grid; gap: var(--dn-space-6); }
 .page label { display: grid; gap: var(--dn-space-2); font-size: 14px; min-inline-size: 0; }
-.field > input { inline-size: 100%; min-inline-size: 0; min-block-size: 48px; padding: var(--dn-space-3); border: 1px solid var(--dn-border-control); border-radius: 0; background: white; color: var(--dn-text-primary); font: inherit; font-size: 16px; }
 .period { max-inline-size: 320px; }
 .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--dn-space-4); min-block-size: 48px; padding: var(--dn-space-4) var(--dn-space-6); border: 1px solid var(--dn-text-primary); border-radius: 0; font: inherit; cursor: pointer; }
 .primary { background: var(--dn-brand-orange); color: var(--dn-text-primary); }

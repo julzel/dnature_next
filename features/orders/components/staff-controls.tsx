@@ -1,4 +1,5 @@
 "use client";
+import { Input } from "@/components/input";
 import { useState, useTransition, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { processOrder } from "../server/staff";
@@ -61,13 +62,13 @@ export function StaffControls({ order, adjusting }: { order: Order; adjusting: b
       {actions.includes("capture") && order.mode === "live" && (
         <label className={styles.field}>
           Confirmá disponibilidad y total en Avify. Ingresá el número del pedido reservado antes de capturar.
-          <input value={external} onChange={change} maxLength={100} />
+          <Input value={external} onChange={change} maxLength={100} />
         </label>
       )}
       {actions.includes("link") && (
         <label className={styles.field}>
           Pedido en Avify · Confirmá manualmente el pago y el inventario antes de vincularlo.
-          <input value={external} onChange={change} maxLength={100} />
+          <Input value={external} onChange={change} maxLength={100} />
         </label>
       )}
       <div className={styles.actions}>

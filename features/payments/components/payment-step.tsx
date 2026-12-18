@@ -1,4 +1,5 @@
 "use client";
+import { NativeSelect } from "@/components/native-select";
 import { useEffect, useRef, useState, useTransition, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import { CreditCard, MessageCircle, ShieldCheck } from "lucide-react";
@@ -191,13 +192,13 @@ export function PaymentStep({
           {options.mode === "simulate" ? (
             <label className={styles.field}>
               Resultado de prueba
-              <select value={scenario} onChange={selectScenario} disabled={pending}>
+              <NativeSelect value={scenario} onChange={selectScenario} disabled={pending}>
                 {Object.entries(scenarios).map(([id, label]) => (
                   <option key={id} value={id}>
                     {label}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </label>
           ) : (
             <p>Ingresá los datos de tu tarjeta únicamente en la ventana segura de BAC PowerTranz.</p>

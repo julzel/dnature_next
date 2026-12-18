@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/input";
 import { useEffect, useRef, useState, useTransition, type AnimationEvent, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, LoaderCircle, PawPrint, Pencil, Plus, Monitor } from "lucide-react";
@@ -201,7 +202,7 @@ export function PetQuestionnaire({ initialPets = [] }: { initialPets?: PetProfil
             <div className={styles.answer}>
               <label className={styles.label} htmlFor="pet-name">Nombre de tu mascota</label>
               <div className={styles.nameField}>
-                <input id="pet-name" className={styles.nameInput} name="petName" value={name} onChange={handleNameChange}
+                <Input embedded id="pet-name" className={styles.nameInput} name="petName" value={name} onChange={handleNameChange}
                   placeholder="Su nombre va aquí" autoComplete="off" maxLength={60} required
                   aria-invalid={Boolean(error)} aria-describedby={error ? "pet-name-error" : undefined} />
               </div>

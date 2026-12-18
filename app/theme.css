@@ -13,6 +13,7 @@
   --dn-space-20: 80px;
 
   --dn-radius: 0;
+  --dn-field-radius: 8px;
   --dn-shadow: none;
   --dn-page-gutter: var(--dn-space-4);
   --dn-home-section-padding: var(--dn-space-16);

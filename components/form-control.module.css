@@ -1,0 +1,11 @@
+.control {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--dn-space-12);
+  padding: var(--dn-space-3);
+  border: 1px solid var(--dn-border-control);
+  border-radius: var(--dn-field-radius);
+  background: var(--dn-surface-base);
+  color: var(--dn-text-primary);
+  font: 400 1rem/1.5 var(--font-body);
+}

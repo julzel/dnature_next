@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/input";
 import type { FormEvent } from "react";
 import { ArrowUpRight, ChevronDown, ListFilter, Search, SearchX, X } from "lucide-react";
 import searchField from "@/components/search-field.module.css";
@@ -39,7 +40,7 @@ export function FaqExplorer() {
             <label htmlFor="faq-query">¿Qué necesitás saber?</label>
             <div className={`${searchField.field} ${styles.searchField}`}>
               <Search className={searchField.icon} size={24} strokeWidth={1.5} aria-hidden="true" />
-              <input ref={input} className={searchField.input} id="faq-query" type="search" value={query} onChange={handleSearchChange} disabled={!ready} aria-label="Buscar en las preguntas" aria-describedby="faq-search-help" aria-controls="faq-results" placeholder="Porciones, envíos, ingredientes…" autoComplete="off" />
+              <Input embedded ref={input} className={searchField.input} id="faq-query" type="search" value={query} onChange={handleSearchChange} disabled={!ready} aria-label="Buscar en las preguntas" aria-describedby="faq-search-help" aria-controls="faq-results" placeholder="Porciones, envíos, ingredientes…" autoComplete="off" />
               {query && <button className={searchField.action} type="button" onClick={handleClear} aria-label="Borrar búsqueda"><X size={20} aria-hidden="true" /><span>Limpiar</span></button>}
             </div>
             <p id="faq-search-help">{ready ? `Buscá en las ${faq.questions.length} respuestas. Los resultados aparecen al escribir.` : "Preparando la búsqueda… Podés explorar los temas mientras tanto."}</p>

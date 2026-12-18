@@ -1,3 +1,4 @@
+import { Input } from "@/components/input";
 import { useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { validPhone } from "@/lib/phone";
@@ -22,10 +23,10 @@ export function CustomerForm({ customer, onSave }: { customer: Customer; onSave:
     if (!message) onSave({ ...customer, ...profile });
   }
   return <form className={styles.form} onSubmit={handleSubmit} aria-busy={pending}>
-    <label>Tu nombre<input required name="name" autoComplete="name" maxLength={80} defaultValue={customer.name} /></label>
-    <label>Correo de acceso<input readOnly type="email" autoComplete="email" value={customer.email} /></label>
-    <label>Teléfono (opcional)<input type="tel" name="phone" autoComplete="tel" maxLength={30} minLength={8} defaultValue={customer.phone} /></label>
-    <label>Localidad (opcional)<input name="locality" autoComplete="address-level2" maxLength={120} defaultValue={customer.locality} /></label>
+    <label>Tu nombre<Input required name="name" autoComplete="name" maxLength={80} defaultValue={customer.name} /></label>
+    <label>Correo de acceso<Input readOnly type="email" autoComplete="email" value={customer.email} /></label>
+    <label>Teléfono (opcional)<Input type="tel" name="phone" autoComplete="tel" maxLength={30} minLength={8} defaultValue={customer.phone} /></label>
+    <label>Localidad (opcional)<Input name="locality" autoComplete="address-level2" maxLength={120} defaultValue={customer.locality} /></label>
     {error && <p role="alert">{error}</p>}
     <button type="submit" className={styles.primary} disabled={pending}><Check size={18} aria-hidden="true" />{pending ? "Guardando…" : "Guardar mis datos"}</button>
   </form>;

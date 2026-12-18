@@ -1,4 +1,6 @@
 "use client";
+import { Input } from "@/components/input";
+import { NativeSelect } from "@/components/native-select";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
@@ -104,17 +106,17 @@ export function OrderTools({ order, pets }: { order: Order; pets: { id: string; 
               <input type="hidden" name="sku" value={item.sku} />
               <label className={styles.field}>
                 Mascota
-                <select name="pet">
+                <NativeSelect name="pet">
                   {pets.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </label>
               <label className={styles.field}>
                 Unidades
-                <input required type="number" name="quantity" min={0} max={item.quantity} />
+                <Input required type="number" name="quantity" min={0} max={item.quantity} />
               </label>
               <button className={styles.secondary} disabled={pending}>
                 Guardar asignación

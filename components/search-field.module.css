@@ -1,5 +1,5 @@
-.field { position: relative; display: flex; align-items: center; min-inline-size: 0; min-block-size: 48px; padding-inline: var(--dn-space-3); border-block-end: 2px solid var(--dn-surface-dark); background: var(--dn-search-idle-bg, transparent); }
-.field::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -2px; block-size: 2px; background: var(--dn-brand-teal); transform: scaleX(0); transform-origin: center; pointer-events: none; }
+.field { position: relative; display: flex; align-items: center; min-inline-size: 0; min-block-size: 48px; padding-inline: var(--dn-space-3); border-block-end: 2px solid var(--dn-surface-dark); background: var(--dn-search-idle-bg, transparent); border-radius: var(--dn-field-radius); }
+.field::after { content: ""; position: absolute; inset-inline: var(--dn-field-radius); inset-block-end: -2px; block-size: 2px; background: var(--dn-brand-teal); transform: scaleX(0); transform-origin: center; pointer-events: none; }
 .field:focus-within { background: var(--dn-surface-base); }
 .field:focus-within::after { transform: scaleX(1); }
 .icon { flex: 0 0 auto; margin-inline-end: var(--dn-space-3); color: var(--dn-surface-dark); }

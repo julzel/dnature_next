@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/input";
 import { useEffect, useId, useRef, useState, useTransition, type ChangeEvent, type FormEvent } from "react";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { validateCartItemAction } from "@/features/cart/actions/validate-cart-item";
@@ -76,7 +77,7 @@ export function CatalogCartQuantity({ parentSku, name, option, onOptionsChange, 
         <label htmlFor={id} className="sr-only">Cantidad de {name} ({option.name})</label>
         <div className={styles.stepper}>
           <button type="button" onClick={handleDecrease} disabled={pending || Boolean(invalidNumber)} aria-label={`Disminuir cantidad de ${name} (${option.name})`}><Minus size={16} aria-hidden="true" /></button>
-          <input ref={input} id={id} type="number" inputMode="numeric" min="0" step="1" max={maximum} value={value} onChange={handleChange} disabled={pending} aria-invalid={Boolean(invalid)} aria-describedby={invalid ? `${id}-error` : undefined} />
+          <Input embedded ref={input} id={id} type="number" inputMode="numeric" min="0" step="1" max={maximum} value={value} onChange={handleChange} disabled={pending} aria-invalid={Boolean(invalid)} aria-describedby={invalid ? `${id}-error` : undefined} />
           <button type="button" onClick={handleIncrease} disabled={pending || Boolean(invalid) || !option.inStock || (maximum !== undefined && Number(value) >= maximum)} aria-label={`Aumentar cantidad de ${name} (${option.name})`}><Plus size={16} aria-hidden="true" /></button>
         </div>
       </>}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/input";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Eye, EyeOff } from "lucide-react";
@@ -47,10 +48,10 @@ export function Access() {
         <h2>{register ? "Creá tu cuenta" : "¡Qué bueno verte!"}</h2>
         <p>{register ? "¿Ya tenés cuenta?" : "¿Primera visita?"} <button type="button" onClick={handleMode} disabled={pending} className={styles.link}>{register ? "Iniciar sesión" : "Crear cuenta"}</button></p>
         <form onSubmit={handleSubmit} className={styles.form} aria-busy={pending}>
-          {register && <label>Tu nombre<input name="name" autoComplete="name" maxLength={80} required /></label>}
-          <label>Correo electrónico<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+          {register && <label>Tu nombre<Input name="name" autoComplete="name" maxLength={80} required /></label>}
+          <label>Correo electrónico<Input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
           <div className={styles.password}>
-            <label>Contraseña<input name="password" type={show ? "text" : "password"} autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 10 : undefined} maxLength={128} aria-describedby={register ? "length" : undefined} /></label>
+            <label>Contraseña<Input name="password" type={show ? "text" : "password"} autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 10 : undefined} maxLength={128} aria-describedby={register ? "length" : undefined} /></label>
             <button type="button" className="icon-button" onClick={handleVisibility} aria-label={show ? "Ocultar contraseña" : "Mostrar contraseña"}><Icon size={20} aria-hidden="true" /></button>
           </div>
           {register && <small id="length">Usá al menos 10 caracteres.</small>}

@@ -1,3 +1,4 @@
+import { Input } from "@/components/input";
 import type { ChangeEventHandler } from "react";
 import { Minus, Plus } from "lucide-react";
 import styles from "./quantity-stepper.module.css";
@@ -36,7 +37,8 @@ export function QuantityStepper({
       >
         <Minus size={16} aria-hidden="true" />
       </button>
-      <input
+      <Input
+        embedded
         id={id}
         type="number"
         inputMode="numeric"

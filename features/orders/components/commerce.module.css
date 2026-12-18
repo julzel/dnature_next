@@ -200,16 +200,6 @@
   font-weight: 700;
   color: var(--dn-surface-dark);
 }
-.field :is(input, select) {
-  min-width: 0;
-  width: 100%;
-  min-height: 48px;
-  background: white;
-  color: var(--dn-text-primary);
-  border: 1px solid var(--dn-border-control);
-  padding: var(--dn-space-3);
-  font: 400 1rem var(--font-body);
-}
 .option {
   display: flex;
   align-items: center;

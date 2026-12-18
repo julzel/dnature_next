@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/input";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDown, RefreshCw, RotateCcw, Search } from "lucide-react";
@@ -104,7 +105,7 @@ export function SalesDashboard({ dataset }: { dataset: SalesDataset }) {
         </div>
         <div className={styles.filters}>
           <label className={styles.searchLabel}>Buscar producto o SKU
-            <span className={styles.searchWrap}><Search size={18} aria-hidden="true" /><input type="search" value={filters.search} onChange={handleSearch} placeholder="Buscar producto" /></span>
+            <span className={styles.searchWrap}><Search size={18} aria-hidden="true" /><Input type="search" value={filters.search} onChange={handleSearch} placeholder="Buscar producto" /></span>
           </label>
           <Select label="Período" value={filters.period} onValueChange={handlePeriod} options={[{ value: "30", label: "Últimos 30 días" }, { value: "90", label: "Últimos 90 días" }, { value: "6m", label: "Últimos 6 meses" }]} />
           <Select label="Categoría" value={filters.category} onValueChange={handleCategory} autocomplete={categories.length > 8} options={[{ value: "", label: "Todas" }, ...categories.map(([value, label]) => ({ value, label }))]} />

@@ -139,7 +139,7 @@
 .tableRegion { max-inline-size: 100%; overflow-x: auto; }
 .quantityField { display: grid; justify-items: start; gap: var(--dn-space-2); }
 .quantityField > label { font-size: 14px; font-weight: 650; color: var(--dn-surface-dark); }
-.quantityStepper { display: grid; grid-template-columns: 48px minmax(48px, 64px) 48px; max-inline-size: 100%; border: 1px solid var(--dn-border-control); }
+.quantityStepper { display: grid; grid-template-columns: 48px minmax(48px, 64px) 48px; max-inline-size: 100%; border: 1px solid var(--dn-border-control); border-radius: var(--dn-field-radius); }
 .quantityStepper button { display: grid; place-items: center; min-block-size: 48px; padding: 0; border: 0; background: transparent; color: var(--dn-surface-dark); cursor: pointer; }
 .quantityStepper button:disabled { color: var(--dn-text-secondary); cursor: not-allowed; }
 .quantityStepper input { inline-size: 100%; min-inline-size: 0; padding: var(--dn-space-2); border: 0; border-inline: 1px solid var(--dn-border-default); border-radius: 0; background: transparent; color: var(--dn-text-primary); font: inherit; text-align: center; appearance: textfield; }

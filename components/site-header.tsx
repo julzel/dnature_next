@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/input";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type ChangeEvent, type MouseEvent } from "react";
@@ -49,7 +50,7 @@ export function SiteHeader() {
       {panel === "search" ? <>
         <p className="eyebrow">Encontrá tu punto de partida</p><h2 id="header-dialog-title">¿Qué querés explorar?</h2>
         <label className="search-label" htmlFor="site-search">Buscar una familia de productos</label>
-        <input id="site-search" className="search-input" type="search" placeholder="Por ejemplo, recetas o suplementos" value={query} onChange={handleSearchChange} />
+        <Input id="site-search" className="search-input" type="search" placeholder="Por ejemplo, recetas o suplementos" value={query} onChange={handleSearchChange} />
         <p className="small muted" role="status">{results.length} {results.length === 1 ? "familia encontrada" : "familias encontradas"}</p>
         <div className="search-results">{results.length ? results.map((family) => <Link key={family.id} href="/productos" onClick={handleCloseDialog}><span className="family-dot" style={{ background: family.color }} />{family.name}<Icon name="arrow" /></Link>) : <div className="empty-state"><p>No encontramos una familia con ese nombre.</p><button className="text-button" onClick={handleClearQuery}>Ver todas las familias</button></div>}</div>
       </> : panel === "cart" ? <div className="empty-state"><span className="empty-icon"><Icon name="bag" /></span><p className="eyebrow">Un nuevo comienzo</p><h2 id="header-dialog-title">Tu carrito está vacío</h2><p>Explorá las familias y conocé qué información revisar antes de elegir.</p><Link href="/productos" className="button button-primary" onClick={handleCloseDialog}>Explorar productos <Icon name="arrow" /></Link><p className="small muted">Esta vista previa todavía no permite realizar compras.</p></div> : <div className="empty-state"><span className="empty-icon"><Icon name="paw" /></span><p className="eyebrow">Mi DNAture</p><h2 id="header-dialog-title">Cada historia tiene un comienzo.</h2><p>Cuando la tienda esté disponible, este será tu espacio para volver a tus productos y continuar tu rutina.</p><Link className="button button-primary" href="/productos" onClick={handleCloseDialog}>Explorar las familias <Icon name="arrow" /></Link></div>}

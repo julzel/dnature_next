@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/input";
 import { Children, useRef, useState, useSyncExternalStore, type ChangeEvent, type ReactNode } from "react";
 import { Search, X } from "lucide-react";
 import { Select } from "@/components/select";
@@ -38,7 +39,7 @@ export function PartnerDirectory({ entries, children }: { entries: DirectoryEntr
           <label htmlFor="partner-search">Nombre, servicio o ubicación</label>
           <div className={searchField.field}>
             <Search className={searchField.icon} size={21} aria-hidden="true" />
-            <input suppressHydrationWarning ref={search} id="partner-search" className={searchField.input} type="search" placeholder="Por ejemplo, nutrición o Cartago" value={query} onChange={handleSearch} disabled={!ready} autoComplete="off" maxLength={100} />
+            <Input embedded suppressHydrationWarning ref={search} id="partner-search" className={searchField.input} type="search" placeholder="Por ejemplo, nutrición o Cartago" value={query} onChange={handleSearch} disabled={!ready} autoComplete="off" maxLength={100} />
             {query && <button className={searchField.action} type="button" onClick={handleClear} aria-label="Limpiar búsqueda de profesionales"><X size={19} aria-hidden="true" /><span>Limpiar</span></button>}
           </div>
         </div>

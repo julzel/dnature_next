@@ -1,3 +1,4 @@
+import { Input } from "@/components/input";
 import { useId } from "react";
 import { Select } from "@/components/select";
 import { BodyConditionGuide } from "./body-condition-guide";
@@ -17,7 +18,7 @@ export function FeedingField({ questionKey, name, value, onAnswerChange }: { que
   ]} />;
   return <div className={styles.field}>
     <label htmlFor={id}>{question.label}</label>
-    <input id={id} name={name} type="number" inputMode="decimal" min={question.min} max={question.max} step="0.01" defaultValue={value} placeholder={question.placeholder} required aria-describedby={`${id}-help`} />
+    <Input id={id} name={name} type="number" inputMode="decimal" min={question.min} max={question.max} step="0.01" defaultValue={value} placeholder={question.placeholder} required aria-describedby={`${id}-help`} />
     <small id={`${id}-help`}>{question.help}</small>
   </div>;
 }

@@ -1,3 +1,4 @@
+import { Input } from "@/components/input";
 import { useId, useState, type ChangeEvent, type FormEvent } from "react";
 import { today } from "@/features/account/model";
 import { Check } from "lucide-react";
@@ -91,12 +92,12 @@ export function PetProfileEditor({ pet, hasPlan, onSave, onCancel, account }: {
     </fieldset>
     <div className={styles.field}>
       <label htmlFor={`${id}-name`}>Nombre de tu mascota</label>
-      <input id={`${id}-name`} name="petName" value={name} onChange={handleName} maxLength={60} autoComplete="off" required />
+      <Input id={`${id}-name`} name="petName" value={name} onChange={handleName} maxLength={60} autoComplete="off" required />
     </div>
     {species && <BreedCombobox key={species} species={species} value={breed} onChange={handleBreed} error={breedError} />}
     {account && <div className={styles.field}>
       <label htmlFor={`${id}-birth`}>Fecha de nacimiento (opcional)</label>
-      <input type="date" id={`${id}-birth`} name="birthday" min="1900-01-01" max={today()} defaultValue={account.birthday ?? ""} />
+      <Input type="date" id={`${id}-birth`} name="birthday" min="1900-01-01" max={today()} defaultValue={account.birthday ?? ""} />
     </div>}
     {hasPlan && account && <p className={styles.notice}>Si cambiás la especie, la raza o la fecha de nacimiento, tendrás que actualizar su plan.</p>}
     {hasPlan && !account && changingIdentity && <p className={styles.notice}>La especie o la raza cambiaron. Al guardar, podrás completar los datos de alimentación para obtener una nueva propuesta.</p>}

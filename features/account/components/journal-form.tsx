@@ -1,3 +1,6 @@
+import { Input } from "@/components/input";
+import { TextArea } from "@/components/text-area";
+import { NativeSelect } from "@/components/native-select";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Check, Search } from "lucide-react";
 import { useCart } from "@/features/cart/lib/cart-store";
@@ -51,30 +54,30 @@ export function JournalForm({ pet, initial, kind, pending, onSave }: Props) {
 
   return <form className={styles.form} onSubmit={handleSubmit} aria-busy={pending}>
     <label>Tipo de registro
-      <select value={type} onChange={handleType}>{Object.entries(entryTypes).map(([key, name]) => <option value={key} key={key}>{name}</option>)}</select>
+      <NativeSelect value={type} onChange={handleType}>{Object.entries(entryTypes).map(([key, name]) => <option value={key} key={key}>{name}</option>)}</NativeSelect>
     </label>
     <label>{labels[type]}
-      {type === "product" ? <input name="title" required maxLength={160} list="pet-products" value={product} onChange={handleProduct} /> :
-        <input key={type} name="title" required maxLength={160} defaultValue={initial?.kind === type ? initial.title : ""}
+      {type === "product" ? <Input name="title" required maxLength={160} list="pet-products" value={product} onChange={handleProduct} /> :
+        <Input key={type} name="title" required maxLength={160} defaultValue={initial?.kind === type ? initial.title : ""}
           {...(type === "weight" ? { type: "number", min: 0.01, max: 200, step: .01, inputMode: "decimal" as const } : {})} />}
     </label>
     {type === "product" && <>
       <datalist id="pet-products">{Array.from(products.keys()).map((name) => <option key={name} value={name} />)}</datalist>
       <small>Registrá solo lo que ya le diste. Podés escribir el nombre o elegir un producto.</small>
       {catalog.length ? <label>Productos DNAture
-        <select onChange={handleProduct} value={catalog.some((item) => item.name === product) ? product : ""}>
+        <NativeSelect onChange={handleProduct} value={catalog.some((item) => item.name === product) ? product : ""}>
           <option value="" disabled>Elegí del catálogo</option>
           {catalog.map(({ name, path }) => <option key={path} value={name}>{name}</option>)}
-        </select>
+        </NativeSelect>
       </label> : <button type="button" className={styles.link} disabled={loading || pending} onClick={handleCatalog}>
         <Search aria-hidden="true" size={18} /> {loading ? "Cargando productos…" : "Buscar en el catálogo"}
       </button>}
       <span className="sr-only" role="status">{loading ? "Cargando productos…" : catalog.length ? "Catálogo disponible." : ""}</span>
       {error && <p role="alert">{error}</p>}
     </>}
-    <label>Fecha<input type="date" name="date" required min={pet.birthday ?? "1900-01-01"} max={today()} defaultValue={initial?.date ?? today()} /></label>
-    {health && <label>Próximo control (opcional)<input type="date" name="due" defaultValue={initial?.due ?? ""} /></label>}
-    <label>Notas (opcional)<textarea name="notes" rows={4} maxLength={1200} defaultValue={initial?.notes}
+    <label>Fecha<Input type="date" name="date" required min={pet.birthday ?? "1900-01-01"} max={today()} defaultValue={initial?.date ?? today()} /></label>
+    {health && <label>Próximo control (opcional)<Input type="date" name="due" defaultValue={initial?.due ?? ""} /></label>}
+    <label>Notas (opcional)<TextArea name="notes" rows={4} maxLength={1200} defaultValue={initial?.notes}
       placeholder={health ? "Clínica, profesional e indicaciones recibidas" : type === "product" ? "Cantidad, frecuencia y cómo le sentó" : "Detalles que querés recordar"} /></label>
     {health && <small>Este registro es personal. Anotá las fechas indicadas por su profesional veterinario.</small>}
     <button type="submit" className={styles.primary} disabled={pending}><Check size={18} aria-hidden="true" />{pending ? "Guardando…" : "Guardar registro"}</button>

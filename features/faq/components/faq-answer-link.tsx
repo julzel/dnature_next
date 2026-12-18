@@ -1,5 +1,6 @@
 "use client";
 
+import { Input } from "@/components/input";
 import { useEffect, useRef, useState } from "react";
 import { Check, Link2 } from "lucide-react";
 import styles from "./faq.module.css";
@@ -42,7 +43,7 @@ export function FaqAnswerLink({ id, ready }: { id: string; ready: boolean }) {
         {status === "copied" ? "Enlace copiado" : status === "pending" ? "Copiando…" : "Copiar link"}
       </button>
       <span className="sr-only" role="status">{status === "copied" ? "Enlace copiado al portapapeles." : status === "manual" ? "No pudimos copiar automáticamente. Seleccioná y copiá el enlace." : ""}</span>
-      {status === "manual" && <label>Copiá este enlace<input ref={input} readOnly value={url} /></label>}
+      {status === "manual" && <label>Copiá este enlace<Input ref={input} readOnly value={url} /></label>}
     </div>
   );
 }

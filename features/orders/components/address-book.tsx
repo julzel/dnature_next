@@ -1,4 +1,6 @@
 "use client";
+import { Input } from "@/components/input";
+import { NativeSelect } from "@/components/native-select";
 import { useState, useTransition, type FormEvent } from "react";
 import type { Address } from "../model";
 import { saveAddress } from "../server/actions";
@@ -83,7 +85,7 @@ export function AddressBook({ owner, initial }: { owner: string; initial: Addres
         <h2>{selected ? "Editar dirección" : "Nueva dirección"}</h2>
         <label className={styles.field}>
           Nombre de la dirección
-          <input
+          <Input
             id="address-label"
             name="label"
             placeholder="Casa, oficina…"
@@ -94,16 +96,16 @@ export function AddressBook({ owner, initial }: { owner: string; initial: Addres
         </label>
         <label className={styles.field}>
           Zona
-          <select required name="zone" defaultValue={selected?.zone ?? ""}>
+          <NativeSelect required name="zone" defaultValue={selected?.zone ?? ""}>
             <option value="">Elegí una zona</option>
             <option value="gam">Dentro de la GAM</option>
             <option value="outside">Fuera de la GAM</option>
-          </select>
+          </NativeSelect>
         </label>
         {(["province", "canton", "district", "address"] as const).map((field, i) => (
           <label className={styles.field} key={field}>
             {["Provincia", "Cantón", "Distrito", "Dirección exacta y referencias"][i]}
-            <input
+            <Input
               name={field}
               required
               minLength={i === 3 ? 10 : 1}
