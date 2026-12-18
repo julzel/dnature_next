@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import Link from "next/link";
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -21,7 +22,7 @@ export function ProductFailure({ reset }: { reset?: () => void }) {
       <div className={styles.failure} role="alert">
         <h1>No pudimos cargar este producto</h1>
         <p>Intentá de nuevo en un momento o volvé al catálogo.</p>
-        <button type="button" className={styles.primaryAction} onClick={handleRetry} disabled={pending}>{pending ? "Reintentando…" : "Reintentar"}</button>
+        <Button type="button" onClick={handleRetry} disabled={pending}>{pending ? "Reintentando…" : "Reintentar"}</Button>
         <Link href="/productos">Volver al catálogo</Link>
       </div>
     </div>

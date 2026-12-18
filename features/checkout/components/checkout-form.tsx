@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import { NativeSelect } from "@/components/native-select";
 import {
   useEffect,
@@ -400,7 +401,7 @@ export function CheckoutForm({
               )}
             </div>
           )}
-          <button className={styles.primaryAction} type="submit" disabled={pending || blocked}>
+          <Button type="submit" disabled={pending || blocked}>
             <span>
               {pending
                 ? "Verificando pedido…"
@@ -411,7 +412,7 @@ export function CheckoutForm({
                   : "Generar pedido"}
             </span>
             <ArrowRight size={20} aria-hidden="true" />
-          </button>
+          </Button>
           <p className={styles.note} role="status">
             {pending
               ? "Estamos verificando los precios y la disponibilidad de tu selección."

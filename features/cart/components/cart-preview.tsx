@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { formatCatalogPrice } from "@/features/catalog/lib/catalog-money";
@@ -50,9 +51,9 @@ export default function CartPreview({ onClose }: { onClose: () => void }) {
           </p>
         )}
         {hasEdits && <p role="status">Actualizá las cantidades pendientes para continuar.</p>}
-        <Link className="button button-primary" href="/carrito" aria-disabled={hasEdits} onNavigate={handleViewCart}>
+        <Button href="/carrito" aria-disabled={hasEdits} onNavigate={handleViewCart}>
           Ver carrito <ArrowRight aria-hidden="true" />
-        </Link>
+        </Button>
       </div>
     </>
   );

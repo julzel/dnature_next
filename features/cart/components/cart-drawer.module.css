@@ -116,19 +116,6 @@
   color: var(--dn-surface-dark);
 }
 
-.footer a {
-  justify-content: space-between;
-  border-radius: 8px;
-  font-size: inherit;
-  font-weight: 800;
-}
-.footer a[aria-disabled="true"] {
-  color: var(--dn-text-secondary);
-  background: var(--dn-surface-muted);
-  border-color: transparent;
-  cursor: not-allowed;
-}
-
 @media (min-width: 480px) {
   .drawer { --drawer-gutter: var(--dn-space-6); }
 }

@@ -1,8 +1,8 @@
 "use client";
 
+import { Button } from "@/components/button";
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-import styles from "./best-selling-snacks.module.css";
 
 export function FeaturedSnacksRetry() {
   const router = useRouter();
@@ -12,7 +12,7 @@ export function FeaturedSnacksRetry() {
     startTransition(() => router.refresh());
   }
 
-  return <button type="button" className={styles.retry} onClick={handleRetry} disabled={pending}>
+  return <Button variant="outline" type="button" onClick={handleRetry} disabled={pending}>
     {pending ? "Reintentando…" : "Reintentar"}
-  </button>;
+  </Button>;
 }

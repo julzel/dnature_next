@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { Children, useRef, useState, useSyncExternalStore, type ChangeEvent, type ReactNode } from "react";
 import { Search, X } from "lucide-react";
@@ -49,7 +50,7 @@ export function PartnerDirectory({ entries, children }: { entries: DirectoryEntr
       <ul className={styles.list}>{entries.map((entry, index) => <li key={entry.id} id={entry.id} hidden={!matches[index]}>{rows[index]}</li>)}</ul>
       {count === 0 && <div className={styles.empty}>
         <h3>Probemos otra búsqueda.</h3><p>No encontramos profesionales con esos criterios. Cambiá el servicio o la modalidad de atención.</p>
-        <button type="button" onClick={handleReset}>Ver todos los profesionales</button>
+        <Button type="button" onClick={handleReset}>Ver todos los profesionales</Button>
       </div>}
       <noscript><p>Podés consultar todos los perfiles y sus contactos en este listado. Para filtrar, activá JavaScript.</p></noscript>
     </div>

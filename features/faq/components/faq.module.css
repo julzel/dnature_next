@@ -86,8 +86,7 @@
 .empty > svg { margin-block-end: var(--dn-space-6); }
 .empty h3 { font-size: 26px; }
 .empty p { max-inline-size: 50ch; margin-block-start: var(--dn-space-4); color: var(--dn-text-secondary); }
-.empty button { display: flex; align-items: center; gap: var(--dn-space-4); min-block-size: 48px; margin-block-start: var(--dn-space-6); padding: var(--dn-space-3) var(--dn-space-4); border: 0; background: var(--dn-brand-orange); font-weight: 600; text-align: start; }
-.empty button svg { flex-shrink: 0; }
+.empty button { margin-block-start: var(--dn-space-6); }
 .empty > a { display: inline-flex; align-items: center; min-block-size: 48px; margin-block-start: var(--dn-space-4); font-size: 14px; }
 
 .help { background: var(--dn-surface-dark); color: var(--dn-text-inverse); }

@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import { useState, type Ref } from "react";
 import { Pencil, UserRoundPlus } from "lucide-react";
 import { SectionEyebrow } from "@/components/section-eyebrow";
@@ -41,8 +42,8 @@ export function FeedingResults({ guest, plans, freshIds, pets, answers, headingR
       <div className={styles.headerBottom}>
         <p>{multiple ? "Cada perfil tiene su propio punto de partida. Descubrí la propuesta de cada uno." : "Sus datos nos dieron el punto de partida. Ahora, encontremos una forma de alimentar su esencia."}</p>
         <div className={styles.headerActions}>
-          <button className={styles.edit} type="button" onClick={onEdit} aria-label="Editar respuestas y recalcular"><Pencil size={18} aria-hidden="true" /><span>Editar sus datos</span></button>
-          <button className={styles.savedPetsLink} type="button" onClick={onShowPets}>Ver mis mascotas</button>
+          <Button variant="ghost" compact className={styles.edit} type="button" onClick={onEdit} aria-label="Editar respuestas y recalcular"><Pencil size={18} aria-hidden="true" /><span>Editar sus datos</span></Button>
+          <Button type="button" onClick={onShowPets}>Ver mis mascotas</Button>
         </div>
       </div>
       {guest && <a href="/mi-dnature" className={styles.saveAccount}><UserRoundPlus size={18} aria-hidden="true" />Guardar en Mi DNAture</a>}

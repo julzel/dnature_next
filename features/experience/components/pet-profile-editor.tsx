@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { useId, useState, type ChangeEvent, type FormEvent } from "react";
 import { today } from "@/features/account/model";
@@ -103,8 +104,8 @@ export function PetProfileEditor({ pet, hasPlan, onSave, onCancel, account }: {
     {hasPlan && !account && changingIdentity && <p className={styles.notice}>La especie o la raza cambiaron. Al guardar, podrás completar los datos de alimentación para obtener una nueva propuesta.</p>}
     {error && <p className={styles.notice} role="alert">{error}</p>}
     <div className={styles.actions}>
-      <button className={styles.cancel} type="button" onClick={onCancel}>Cancelar</button>
-      <button className={styles.save} type="submit" disabled={account?.pending}><Check size={20} aria-hidden="true" />{account?.pending ? "Guardando…" : "Guardar perfil"}</button>
+      <Button variant="ghost" type="button" onClick={onCancel}>Cancelar</Button>
+      <Button type="submit" disabled={account?.pending}><Check size={20} aria-hidden="true" />{account?.pending ? "Guardando…" : "Guardar perfil"}</Button>
     </div>
   </form>;
 }

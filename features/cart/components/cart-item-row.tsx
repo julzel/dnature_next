@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import Link from "next/link";
 import Image from "next/image";
 import { useId, useRef, useState, useTransition, type ChangeEvent, type FormEvent } from "react";
@@ -11,7 +12,7 @@ import { removeCartItem, saveValidatedCartItem } from "../lib/cart-store";
 import { CartStorageError } from "../lib/cart-storage";
 import { cartEditKey } from "../lib/use-cart-edits";
 import type { CartItem } from "../types/cart";
-import { QuantityStepper } from "./quantity-stepper";
+import { QuantityStepper } from "@/components/quantity-stepper";
 import styles from "./cart.module.css";
 
 type CartItemRowProps = {
@@ -89,10 +90,10 @@ export function CartItemRow({ item, compact, onEditingChange, onNavigate }: Cart
     });
   }
   const removeButton = (
-    <button className={styles.remove} type="button" onClick={handleRemove} disabled={pending} aria-label={`Quitar ${item.name} del carrito`}>
+    <Button variant="ghost" compact className={styles.remove} type="button" onClick={handleRemove} disabled={pending} aria-label={`Quitar ${item.name} del carrito`}>
       <Trash2 size={16} aria-hidden="true" />
       <span>{compact ? "Quitar" : "Quitar producto"}</span>
-    </button>
+    </Button>
   );
   const thumbnail = item.imageUrl && <Image src={item.imageUrl} alt={compact ? "" : item.name} width={96} height={96} />;
   const unitPrice = formatCatalogPrice(item.price);
@@ -118,14 +119,16 @@ export function CartItemRow({ item, compact, onEditingChange, onNavigate }: Cart
       <form className={styles.itemActions} onSubmit={handleUpdate} aria-busy={pending}>
         <QuantityStepper
           id={quantityId}
+          label="Cantidad"
           productName={item.name}
+          disableIncrease={Boolean(invalid)}
           value={quantity}
           disabled={pending}
           errorId={invalid ? `${quantityId}-error` : undefined}
           onChange={handleQuantityChange}
           onStep={handleStep}
         />
-        {(Number(quantity) !== item.quantity || priceToConfirm !== null || feedback?.error) && <button className={styles.update} type="submit" disabled={pending || Boolean(invalid)} aria-label={pending ? "Actualizando…" : "Actualizar"}><RefreshCw size={16} aria-hidden="true" /><span>{pending ? "Actualizando…" : "Actualizar"}</span></button>}
+        {(Number(quantity) !== item.quantity || priceToConfirm !== null || feedback?.error) && <Button variant="ghost" compact className={styles.update} type="submit" disabled={pending || Boolean(invalid)} aria-label={pending ? "Actualizando…" : "Actualizar"}><RefreshCw size={16} aria-hidden="true" /><span>{pending ? "Actualizando…" : "Actualizar"}</span></Button>}
         {pending && <span className={styles.pending} role="status">Actualizando…</span>}
       </form>
       {compact && removeButton}

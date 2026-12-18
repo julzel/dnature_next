@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { NativeSelect } from "@/components/native-select";
 import { useState, useTransition, type FormEvent } from "react";
@@ -118,9 +119,9 @@ export function AddressBook({ owner, initial }: { owner: string; initial: Addres
           <input type="checkbox" name="preferred" defaultChecked={selected?.preferred ?? !entries.length} />
           Usar como principal
         </label>
-        <button className={styles.primary} disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? "Guardando…" : "Guardar dirección"}
-        </button>
+        </Button>
         {selected && (
           <button type="button" className={styles.link} disabled={pending} onClick={edit}>
             Cancelar

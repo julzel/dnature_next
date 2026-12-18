@@ -9,3 +9,11 @@
   color: var(--dn-text-primary);
   font: 400 1rem/1.5 var(--font-body);
 }
+
+.control:focus,
+.control:has(> input:focus),
+.focusable:focus,
+.focusable:has(> input:focus) {
+  outline: 2px solid var(--dn-focus-ring);
+  outline-offset: 2px;
+}

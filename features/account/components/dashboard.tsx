@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import {rememberPetImport,refreshCart} from "@/features/cart/lib/cart-store";
 import commerceStyles from "@/features/orders/components/commerce.module.css";
 import Link from "next/link";
@@ -163,7 +164,7 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
           <SectionEyebrow label="Tu manada" />
           <h2>¿Quién te acompaña?</h2>
           <p>Creá un perfil para cada perro o gato. Podés seguir su peso, anotar vacunas y preparar su plan de alimentación.</p>
-          <button className={styles.primary} type="button" onClick={handleNew} disabled={pending}>Agregar mascota <Plus size={20} aria-hidden="true" /></button>
+          <Button type="button" onClick={handleNew} disabled={pending}>Agregar mascota <Plus size={20} aria-hidden="true" /></Button>
         </div>
         <Image src="/images/pets/pet-diversity-v2.svg" width={720} height={360} unoptimized alt="" />
       </div> : <>
@@ -171,7 +172,7 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
           <div role="group" aria-label="Mis mascotas" className={styles.tabs}>
             {pets.map((item) => <button type="button" key={item.id} value={item.id} onClick={handleSelect} aria-pressed={pet.id === item.id}>{item.name}</button>)}
           </div>
-          {pets.length < MAX_PETS && <button type="button" onClick={handleNew} className={styles.inline} disabled={pending} aria-label="Agregar mascota"><Plus size={18} aria-hidden="true" /><span>Agregar mascota</span></button>}
+          {pets.length < MAX_PETS && <Button compact className={styles.inline} type="button" onClick={handleNew} disabled={pending} aria-label="Agregar mascota"><Plus size={18} aria-hidden="true" /><span>Agregar mascota</span></Button>}
         </div>
         {commerce&&<div className={commerceStyles.nav}><Link href={"/mi-dnature/pedidos?pet="+encodeURIComponent(pet.id)}>Productos comprados para {pet.name}</Link></div>}
         <PetJournal key={pet.id} pet={pet} onProfile={handleProfile} onRemove={handleRemove} onRecord={handleRecord} onErase={handleErase} onPlan={handleGuide} />
@@ -186,7 +187,7 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
         <p>{panel === "erase" ? `Vas a borrar «${entry?.title}» de su historia.` : "Se eliminarán su perfil, su propuesta y todos sus registros."} Esta acción no se puede deshacer.</p>
         <div className={styles.actions}>
           <button type="button" onClick={handleClose} className={styles.link} disabled={pending}>Cancelar</button>
-          <button type="button" onClick={handleDelete} className={styles.primary} disabled={pending}><Trash2 size={18} aria-hidden="true" />{pending ? "Eliminando…" : "Sí, eliminar"}</button>
+          <Button type="button" onClick={handleDelete} disabled={pending}><Trash2 size={18} aria-hidden="true" />{pending ? "Eliminando…" : "Sí, eliminar"}</Button>
         </div>
       </>}
       {panel && error && <p role="alert">{error}</p>}

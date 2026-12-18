@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import type { MouseEvent } from "react";
 import { ArrowUpRight, ChevronDown, Pencil, Utensils } from "lucide-react";
 import { ArrowCta } from "@/components/arrow-cta";
@@ -38,9 +39,9 @@ export function SavedPetPlanRow({ pet, plan, onEditProfile, onEditFeeding }: {
         <div className={styles.identity}>
           <PetSpeciesImage species={pet.species} src={getBreedArtwork(pet.species, pet.breed)} alt="" size={104} />
           <div><h2>{pet.name}</h2><p>{pet.breed}</p>
-            <button type="button" className={styles.editProfile} aria-label={`Editar perfil de ${pet.name}`} onClick={handleEditProfile}>
+            <Button variant="ghost" compact type="button" className={styles.editProfile} aria-label={`Editar perfil de ${pet.name}`} onClick={handleEditProfile}>
               <Pencil size={16} aria-hidden="true" /><span>Editar perfil</span>
-            </button>
+            </Button>
           </div>
         </div>
         <div className={styles.portion}>
@@ -54,9 +55,9 @@ export function SavedPetPlanRow({ pet, plan, onEditProfile, onEditFeeding }: {
           </>}
         </div>
         <div className={styles.actions}>
-          {pet.species !== "cat" || !plan ? <button type="button" className={styles.edit} aria-label={`${editLabel} de ${pet.name}`} onClick={handleEditFeeding}>
+          {pet.species !== "cat" || !plan ? <Button variant="ghost" compact type="button" className={styles.edit} aria-label={`${editLabel} de ${pet.name}`} onClick={handleEditFeeding}>
             <Utensils size={18} aria-hidden="true" /><span>{editLabel}</span>
-          </button> : null}
+          </Button> : null}
           {result?.review && <ArrowCta href={contact.whatsapp.url} label="Consultar con DNAture" target="_blank" rel="noopener noreferrer" />}
         </div>
       </div>

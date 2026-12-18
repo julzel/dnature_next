@@ -1,6 +1,7 @@
 import { Input } from "@/components/input";
 import type { ChangeEventHandler, FocusEventHandler, FormEventHandler, RefObject } from "react";
 import { Search, X } from "lucide-react";
+import formControl from "@/components/form-control.module.css";
 import searchField from "@/components/search-field.module.css";
 import type { CatalogCategory, CatalogFilters } from "../lib/browse-catalog";
 import { catalogFilterUrl } from "../lib/catalog-filter-url";
@@ -20,7 +21,7 @@ export function CatalogSearchForm({ filters, categories, inputRef, onChange, onB
   // form server-rendered and tolerate browser-managed attributes on these nodes.
   return (
     <form suppressHydrationWarning className={styles.searchForm} action="/productos" method="get" role="search" onSubmit={onSubmit}>
-      <div className={searchField.field}>
+      <div className={`${formControl.control} ${styles.searchControl}`}>
         <Search className={`${styles.searchIcon} ${searchField.icon}`} size={22} aria-hidden="true" />
         <Input embedded suppressHydrationWarning ref={inputRef} id="catalog-search" name="q" type="search" className={searchField.input} value={filters.query} onChange={onChange} onBlur={onBlur} aria-label="Buscar productos" placeholder="Producto, ingrediente o SKU" maxLength={100} autoComplete="off" />
         {[...params].filter(([key]) => key !== "q").map(([key, value]) => <input suppressHydrationWarning key={`${key}-${value}`} type="hidden" name={key} value={value} />)}

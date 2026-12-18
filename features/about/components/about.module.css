@@ -53,9 +53,7 @@
 .invitation h2 { color: var(--dn-surface-dark); }
 .invitation p:not(:global(.sr-only)) { max-inline-size: 48ch; }
 .invitation h2 + p { margin-block-start: var(--dn-space-4); color: var(--dn-text-secondary); }
-.primaryLink { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--dn-space-6); min-block-size: var(--dn-space-12); max-inline-size: 100%; margin-block-start: var(--dn-space-8); padding: var(--dn-space-4) var(--dn-space-6); border: 1px solid transparent; border-radius: 0; background: var(--dn-brand-orange); color: var(--dn-text-primary); font-size: 14px; font-weight: 750; text-decoration: none; }
-.primaryLink svg { flex-shrink: 0; }
-.primaryLink:is(:hover, :focus-visible) { border-color: currentColor; text-decoration: underline; }
+.primaryLink { margin-block-start: var(--dn-space-8); }
 .nextSteps > a { display: flex; align-items: center; justify-content: space-between; gap: var(--dn-space-6); min-block-size: var(--dn-space-20); padding-block: var(--dn-space-6); border-block-start: 1px solid var(--dn-border-control); text-decoration: none; }
 .nextSteps > a:last-child { border-block-end: 1px solid var(--dn-border-control); }
 .nextSteps > a > span { display: grid; gap: var(--dn-space-2); }

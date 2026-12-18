@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import type { FormEvent } from "react";
 import { ArrowUpRight, ChevronDown, ListFilter, Search, SearchX, X } from "lucide-react";
@@ -74,7 +75,7 @@ export function FaqExplorer() {
                 <SearchX size={48} strokeWidth={1.25} aria-hidden="true" />
                 <h3>No encontramos coincidencias.</h3>
                 <p>Probá una palabra más corta, como “porción” o “envío”. También podés volver a explorar los temas.</p>
-                <button type="button" onClick={handleReset}>Ver todas las preguntas <ArrowUpRight size={22} aria-hidden="true" /></button>
+                <Button type="button" onClick={handleReset}>Ver todas las preguntas <ArrowUpRight size={22} aria-hidden="true" /></Button>
                 <a href={contact.whatsapp.url} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp<span className="sr-only"> (abre en otra pestaña)</span></a>
               </div>
             )}

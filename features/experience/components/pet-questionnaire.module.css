@@ -154,42 +154,9 @@
   padding-block-start: var(--dn-space-6);
   border-block-start: 1px solid var(--dn-border-default);
 }
-.back,
-.next {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--dn-space-2);
-  min-block-size: var(--dn-space-12);
-  min-inline-size: var(--dn-space-12);
-  padding: var(--dn-space-3);
-  border: 1px solid transparent;
-  border-radius: 0;
-  color: var(--dn-text-primary);
-  font-size: 14px;
-  font-weight: 650;
-  text-decoration: none;
-  cursor: pointer;
-}
-.back {
-  background: transparent;
-}
-.next {
-  margin-inline-start: auto;
-  background: var(--dn-action-primary-bg);
-  color: var(--dn-action-primary-text);
-}
-.next:disabled {
-  cursor: wait;
-}
+.next { margin-inline-start: auto; }
 .spinner {
   animation: spin 900ms linear infinite;
-}
-.back:is(:hover, :focus-visible) {
-  background: var(--dn-surface-muted);
-}
-.next:is(:hover, :focus-visible) {
-  border-color: var(--dn-text-primary);
 }
 .back span,
 .next span {
@@ -210,9 +177,6 @@
 .controls :focus-visible {
   outline: 3px solid var(--dn-focus-ring);
   outline-offset: var(--dn-space-1);
-}
-.addPet {
-  border-color: var(--dn-border-control);
 }
 .storageNote {
   display: flex;
@@ -282,10 +246,6 @@
   .back span,
   .next span {
     display: inline;
-  }
-  .back,
-  .next {
-    padding-inline: var(--dn-space-4);
   }
 }
 @media (min-width: 900px) {

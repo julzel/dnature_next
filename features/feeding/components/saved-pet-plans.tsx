@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import type { MouseEvent } from "react";
 import { Plus } from "lucide-react";
 import { SectionEyebrow } from "@/components/section-eyebrow";
@@ -25,7 +26,7 @@ export function SavedPetPlans({ pets, plans, onAdd, onEditProfile, onEditFeeding
         <h1 id="saved-pets-title" tabIndex={-1}>Mis mascotas</h1>
         <p>Estos perfiles están en este navegador. <a href="/mi-dnature">Guardalos en Mi DNAture</a> para acceder desde otros dispositivos y registrar sus vacunas.</p>
       </div>
-      {pets.length < MAX_PETS ? <button type="button" className={styles.add} onClick={handleAdd}><Plus size={20} aria-hidden="true" />Agregar mascota</button>
+      {pets.length < MAX_PETS ? <Button type="button" onClick={handleAdd}><Plus size={20} aria-hidden="true" />Agregar mascota</Button>
         : <p>Alcanzaste el máximo de {MAX_PETS} mascotas.</p>}
     </header>
     <ul className={styles.pets} aria-label="Tus mascotas">

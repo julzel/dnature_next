@@ -172,16 +172,16 @@ test("sorts all matches by price, keeps missing prices last in either direction,
   assert.deepEqual(filterCatalog(listings, categories, filters({ sort: "name" })).products.map(({ sku }) => sku), ["missing", "a", "z"]);
 });
 
-test("filter URLs use readable category slugs and round-trip the full selection without losing typing spaces", () => {
+test("filter URLs use readable category slugs and keep one category without losing typing spaces", () => {
   const entries = [product("p", "Receta", "Recetas completas"), product("o", "Hígado", "Órganos")];
   entries[0].commerce.categories[0].id = "14528";
   entries[1].commerce.categories[0].id = "14527";
   const { categories } = prepareCatalog(entries);
   const selection = filters({ query: "búfalo ", categoryIds: ["14528", "14527", "14527", "unknown"], inStockOnly: true, sort: "price-asc" });
   const url = catalogFilterUrl(selection, categories);
-  assert.equal(url, "/productos?q=b%C3%BAfalo+&categoria=recetas-completas&categoria=organos&disponible=1&orden=price-asc");
+  assert.equal(url, "/productos?q=b%C3%BAfalo+&categoria=recetas-completas&disponible=1&orden=price-asc");
   const parsed = readCatalogFilters(new URL(url, "https://example.com").searchParams, categories);
-  assert.deepEqual(parsed, { ...selection, categoryIds: ["14528", "14527"] });
+  assert.deepEqual(parsed, { ...selection, categoryIds: ["14528"] });
   assert.equal(catalogFilterUrl(parsed, categories), url);
   assert.equal(catalogFilterUrl(filters(), categories), "/productos?categoria=todas");
   assert.equal(readCatalogFilters(new URLSearchParams("q=+"), categories).query, " ");

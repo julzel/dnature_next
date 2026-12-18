@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { useEffect, useRef, useState, useTransition, type AnimationEvent, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -246,36 +247,36 @@ export function PetQuestionnaire({ initialPets = [] }: { initialPets?: PetProfil
 
         <div className={styles.controls} inert={transitioning || navigating}>
           {step > 0 && !complete ? (
-            <button type="button" className={styles.back} onClick={handleBack} aria-label="Volver a la pregunta anterior">
+            <Button type="button" variant="ghost" compact className={styles.back} onClick={handleBack} aria-label="Volver a la pregunta anterior">
               <ArrowLeft size={20} aria-hidden="true" /><span>Anterior</span>
-            </button>
+            </Button>
           ) : complete ? (
-            <button type="button" className={styles.back} onClick={handleEdit} aria-label="Editar respuestas">
+            <Button type="button" variant="ghost" compact className={styles.back} onClick={handleEdit} aria-label="Editar respuestas">
               <Pencil size={20} aria-hidden="true" /><span>Editar respuestas</span>
-            </button>
+            </Button>
           ) : <a className={styles.skip} href="/productos" onClick={handleExplore}>Prefiero explorar</a>}
           {(step === 1 || step === 2) && (
-            <button type="submit" className={styles.next} aria-label={step === 2 ? "Ver perfil" : "Continuar"}>
+            <Button type="submit" compact className={styles.next} aria-label={step === 2 ? "Ver perfil" : "Continuar"}>
               <span>{step === 2 ? "Ver perfil" : "Continuar"}</span><ArrowRight size={24} aria-hidden="true" />
-            </button>
+            </Button>
           )}
           {(complete || viewingPets) && !limitReached && (
-            <button type="button" className={`${styles.back} ${styles.addPet}`} onClick={handleAddPet}
+            <Button type="button" variant="outline" compact className={styles.back} onClick={handleAddPet}
               aria-label="Agregar otra mascota">
               <Plus size={20} aria-hidden="true" /><span>Agregar otra mascota</span>
-            </button>
+            </Button>
           )}
           {!viewingPets && pets.length >= 2 && (
-            <button type="button" className={styles.back} onClick={handleViewPets} aria-label="Ver mis mascotas">
+            <Button type="button" variant="ghost" compact className={styles.back} onClick={handleViewPets} aria-label="Ver mis mascotas">
               <PawPrint size={20} aria-hidden="true" /><span>Ver mis mascotas</span>
-            </button>
+            </Button>
           )}
           {(viewingPets || (complete && pets.length === 1)) && (
-            <button type="button" className={styles.next} onClick={handleContinue} disabled={navigating}
+            <Button type="button" compact className={styles.next} onClick={handleContinue} disabled={navigating}
               aria-label={navigating ? "Preparando su alimentación" : "Continuar"}>
               <span>{navigating ? "Abriendo…" : "Continuar"}</span>
               {navigating ? <LoaderCircle className={styles.spinner} size={24} aria-hidden="true" /> : <ArrowRight size={24} aria-hidden="true" />}
-            </button>
+            </Button>
           )}
         </div>
         <p className={styles.storageNote}><Monitor size={16} aria-hidden="true" />Podés continuar sin cuenta. Guardaremos el perfil en este navegador.</p>

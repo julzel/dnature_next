@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import { Select } from "@/components/select";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -172,7 +173,7 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
             {!changed && <label className={styles.refresh}><input type="checkbox" checked={refreshPrices} onChange={handleRefresh} />Actualizar precios o cambiar la duración</label>}
             {needsQuote && <Select className={styles.period} label="Duración del paquete" name="days" value={answers.days ?? "28"} onValueChange={handleDays} options={[{ value: "14", label: "14 días" }, { value: "28", label: "28 días" }]} />}
             <p>{needsQuote ? "Las porciones son estimaciones. Si hay crecimiento, una condición de salud o alergias, te orientaremos hacia una revisión individual." : "Tu propuesta guardada se conserva si los datos que influyen en su alimentación siguen iguales."}</p>
-            <button type="submit" className={styles.primary}>{pending ? "Preparando sus paquetes…" : fromDashboard ? (needsQuote ? "Guardar y estimar porción" : "Guardar datos de alimentación") : needsQuote ? "Estimar porción y ver paquetes" : "Guardar y ver propuesta"}<ArrowRight size={20} aria-hidden="true" /></button>
+            <Button type="submit">{pending ? "Preparando sus paquetes…" : fromDashboard ? (needsQuote ? "Guardar y estimar porción" : "Guardar datos de alimentación") : needsQuote ? "Estimar porción y ver paquetes" : "Guardar y ver propuesta"}<ArrowRight size={20} aria-hidden="true" /></Button>
           </div>
         </fieldset>
       </form>
@@ -187,8 +188,8 @@ export function FeedingWorkflow({ pets, savedPlans, onSave, onShowPets, fromDash
           <form onSubmit={handleNext} onChange={handleAnswers} aria-label={`Datos de ${pet.name}`}>
             {pet.species === "dog" && <PetFeedingFields onAnswerChange={handleAnswerChange} pet={pet} group={current.group} answers={answers} />}
             <div className={styles.actions}>
-              <button className={styles.backButton} type="button" onClick={handlePrevious} aria-label="Volver al paso anterior"><ArrowLeft size={20} aria-hidden="true" /><span>Volver</span></button>
-              <button type="submit" className={styles.primary}>{editingReview ? "Guardar y revisar" : step + 1 === flow.length ? "Revisar sus datos" : flow[step + 1].petIndex !== current.petIndex ? `Continuar con ${pets[flow[step + 1].petIndex].name}` : "Continuar"}<ArrowRight size={20} aria-hidden="true" /></button>
+              <Button variant="ghost" compact className={styles.backButton} type="button" onClick={handlePrevious} aria-label="Volver al paso anterior"><ArrowLeft size={20} aria-hidden="true" /><span>Volver</span></Button>
+              <Button type="submit">{editingReview ? "Guardar y revisar" : step + 1 === flow.length ? "Revisar sus datos" : flow[step + 1].petIndex !== current.petIndex ? `Continuar con ${pets[flow[step + 1].petIndex].name}` : "Continuar"}<ArrowRight size={20} aria-hidden="true" /></Button>
             </div>
           </form>
         </div>

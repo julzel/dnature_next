@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import Image from "next/image";
 import Link from "next/link";
@@ -56,9 +57,9 @@ export function Access() {
           </div>
           {register && <small id="length">Usá al menos 10 caracteres.</small>}
           {error && <p role="alert">{error}</p>}
-          <button className={styles.primary} type="submit" disabled={pending}>
+          <Button type="submit" disabled={pending}>
             {pending ? "Un momento…" : label}<ArrowRight size={20} aria-hidden="true" />
-          </button>
+          </Button>
           <span role="status" className="sr-only">{pending ? "Procesando tu solicitud…" : ""}</span>
         </form>
         <Link className={styles.browse} href="/productos" prefetch={false}>Seguir explorando sin cuenta <ArrowUpRight size={18} aria-hidden="true" /></Link>

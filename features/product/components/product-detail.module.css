@@ -59,10 +59,6 @@
 .presentation small { display: block; color: var(--dn-text-secondary); font-size: 12px; }
 .optionPrice { grid-column: auto; font-size: 14px; font-variant-numeric: tabular-nums; }
 .singlePresentation { color: var(--dn-text-secondary); font-size: 14px; }
-.primaryAction { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--dn-space-4); min-block-size: 48px; max-inline-size: 100%; padding: var(--dn-space-3) var(--dn-space-6); border: 2px solid transparent; background: var(--dn-action-primary-bg); color: var(--dn-action-primary-text); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
-.primaryAction svg { flex-shrink: 0; }
-.primaryAction:hover { border-color: var(--dn-text-primary); }
-.primaryAction:disabled { background: var(--dn-surface-muted); color: var(--dn-text-secondary); border-color: var(--dn-border-default); cursor: not-allowed; }
 .purchaseNote { color: var(--dn-text-secondary); font-size: 13px; }
 .ingredients { display: grid; gap: var(--dn-space-4); }
 .ingredients h2 { margin-block-end: 0; }
@@ -122,7 +118,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .primaryAction { transition: border-color 160ms ease; }
   .presentation { transition: background-color 160ms ease; }
   .skeletonSummary span, .skeletonImage { animation: productSkeleton 1.6s ease-in-out infinite alternate; }
 }
@@ -139,11 +134,6 @@
 .tableRegion { max-inline-size: 100%; overflow-x: auto; }
 .quantityField { display: grid; justify-items: start; gap: var(--dn-space-2); }
 .quantityField > label { font-size: 14px; font-weight: 650; color: var(--dn-surface-dark); }
-.quantityStepper { display: grid; grid-template-columns: 48px minmax(48px, 64px) 48px; max-inline-size: 100%; border: 1px solid var(--dn-border-control); border-radius: var(--dn-field-radius); }
-.quantityStepper button { display: grid; place-items: center; min-block-size: 48px; padding: 0; border: 0; background: transparent; color: var(--dn-surface-dark); cursor: pointer; }
-.quantityStepper button:disabled { color: var(--dn-text-secondary); cursor: not-allowed; }
-.quantityStepper input { inline-size: 100%; min-inline-size: 0; padding: var(--dn-space-2); border: 0; border-inline: 1px solid var(--dn-border-default); border-radius: 0; background: transparent; color: var(--dn-text-primary); font: inherit; text-align: center; appearance: textfield; }
-.quantityStepper input::-webkit-inner-spin-button, .quantityStepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .fieldError { color: var(--dn-surface-dark); font-size: 14px; line-height: 1.6; }
 .related { margin-block-end: var(--dn-space-8); }
 @media (min-width: 640px) and (max-width: 1023px) {

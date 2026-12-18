@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import Link from "next/link";
 import { useId, useRef, useState, useTransition, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { ShoppingCart } from "lucide-react";
@@ -60,9 +61,9 @@ export function ProductOptions({ parentSku, profile }: { parentSku: string; prof
     </div>
     <div className={styles.purchaseActions}>
       <ProductQuantity value={quantity} maximum={maximum} disabled={!available || pending} onChange={handleQuantityChange} />
-      <button className={styles.primaryAction} type="submit" disabled={!canAdd}>
+      <Button type="submit" disabled={!canAdd}>
         <span>{pending ? "Agregando…" : "Agregar al carrito"}</span><ShoppingCart size={20} aria-hidden="true" />
-      </button>
+      </Button>
     </div>
     {feedback && <p className={styles.cartFeedback} role={feedback.error ? "alert" : "status"}>{feedback.message}</p>}
     {cart.error && <p className={styles.fieldError} role="alert">{cart.error} <Link href="/carrito">Revisar carrito</Link></p>}

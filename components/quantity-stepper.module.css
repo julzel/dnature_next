@@ -1,12 +1,14 @@
 .stepper {
   display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   border: 1px solid var(--dn-border-default);
   border-radius: var(--dn-field-radius);
   overflow: clip;
 }
 
 .stepper button, .stepper input {
-  min-block-size: 44px;
+  min-block-size: var(--dn-space-12);
   border: 0;
   border-radius: 0;
 }
@@ -14,13 +16,15 @@
 .stepper button {
   display: grid;
   place-items: center;
-  inline-size: 44px;
+  flex: 1 0 44px;
+  padding: 0;
   background: var(--dn-surface-muted);
   color: var(--dn-surface-dark);
 }
 
 .stepper input {
-  inline-size: max(40px, 3ch);
+  flex: 1 1 40px;
+  inline-size: 40px;
   min-inline-size: 0;
   padding: var(--dn-space-1);
   background: var(--dn-surface-base);
@@ -36,4 +40,5 @@
 .stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .stepper button:enabled:hover { background: var(--dn-border-default); }
 .stepper button:disabled { color: var(--dn-text-secondary); cursor: not-allowed; }
-.stepper :focus-visible { outline-offset: -3px; }
+.stepper input:focus { outline: none; }
+.stepper button:focus-visible { outline-offset: -3px; }

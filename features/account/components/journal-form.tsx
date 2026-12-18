@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { TextArea } from "@/components/text-area";
 import { NativeSelect } from "@/components/native-select";
@@ -80,6 +81,6 @@ export function JournalForm({ pet, initial, kind, pending, onSave }: Props) {
     <label>Notas (opcional)<TextArea name="notes" rows={4} maxLength={1200} defaultValue={initial?.notes}
       placeholder={health ? "Clínica, profesional e indicaciones recibidas" : type === "product" ? "Cantidad, frecuencia y cómo le sentó" : "Detalles que querés recordar"} /></label>
     {health && <small>Este registro es personal. Anotá las fechas indicadas por su profesional veterinario.</small>}
-    <button type="submit" className={styles.primary} disabled={pending}><Check size={18} aria-hidden="true" />{pending ? "Guardando…" : "Guardar registro"}</button>
+    <Button type="submit" disabled={pending}><Check size={18} aria-hidden="true" />{pending ? "Guardando…" : "Guardar registro"}</Button>
   </form>;
 }

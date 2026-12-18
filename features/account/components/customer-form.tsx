@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
@@ -28,6 +29,6 @@ export function CustomerForm({ customer, onSave }: { customer: Customer; onSave:
     <label>Teléfono (opcional)<Input type="tel" name="phone" autoComplete="tel" maxLength={30} minLength={8} defaultValue={customer.phone} /></label>
     <label>Localidad (opcional)<Input name="locality" autoComplete="address-level2" maxLength={120} defaultValue={customer.locality} /></label>
     {error && <p role="alert">{error}</p>}
-    <button type="submit" className={styles.primary} disabled={pending}><Check size={18} aria-hidden="true" />{pending ? "Guardando…" : "Guardar mis datos"}</button>
+    <Button type="submit" disabled={pending}><Check size={18} aria-hidden="true" />{pending ? "Guardando…" : "Guardar mis datos"}</Button>
   </form>;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
@@ -97,7 +98,8 @@ export function CatalogBrowser({ categories, listings }: { categories: CatalogCa
 
   function handleFilterChange(event: ChangeEvent<HTMLFormElement>) {
     const data = new FormData(event.currentTarget);
-    updateFilters({ ...filters, categoryIds: data.getAll("categoria").map(String), inStockOnly: data.has("disponible") });
+    const category = data.get("categoria");
+    updateFilters({ ...filters, categoryIds: typeof category === "string" && category !== "todas" ? [category] : [], inStockOnly: data.has("disponible") });
   }
 
   function handleSort(sort: CatalogFilters["sort"]) {
@@ -152,7 +154,7 @@ export function CatalogBrowser({ categories, listings }: { categories: CatalogCa
         <div className={styles.collectionLayout}>
           <aside id="catalog-filters" className={styles.filters} data-open={filtersOpen} aria-label="Filtrar productos">
             <CatalogFiltersPanel categories={categories} filters={filters} counts={view.categoryCounts} availableCount={view.availableCount} onChange={handleFilterChange} />
-            <button type="button" className={styles.viewResults} onClick={handleViewResults}>Ver {view.total} productos</button>
+            <Button type="button" className={styles.viewResults} onClick={handleViewResults}>Ver {view.total} productos</Button>
           </aside>
           <div className={styles.collection}>
             <div className={styles.resultHeading}>
@@ -166,7 +168,7 @@ export function CatalogBrowser({ categories, listings }: { categories: CatalogCa
                 {!filters.categoryIds.length && <input type="hidden" name="categoria" value="todas" />}
                 {filters.inStockOnly && <input type="hidden" name="disponible" value="1" />}
                 <Select label="Ordenar" name="orden" value={filters.sort} options={sortOptions} onValueChange={handleSort} className={styles.sortSelect} />
-                <noscript><button type="submit" className={styles.retry}>Ordenar</button></noscript>
+                <noscript><Button variant="outline" className={styles.retry} type="submit">Ordenar</Button></noscript>
               </form>
             </div>
             {view.products.length ? (

@@ -11,11 +11,7 @@
 .headerBottom { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--dn-space-6); }
 .headerBottom > p { max-inline-size: 60ch; color: var(--dn-text-secondary); }
 .headerActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dn-space-3); }
-.savedPetsLink { min-block-size: 48px; padding: var(--dn-space-3) var(--dn-space-4); border: 1px solid var(--dn-brand-orange); background: var(--dn-brand-orange); color: var(--dn-text-primary); font-size: 14px; }
-.savedPetsLink:hover { border-color: var(--dn-text-primary); }
-.edit { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: var(--dn-space-3); min-inline-size: 48px; min-block-size: 48px; padding: var(--dn-space-3); border: 0; border-block-end: 1px solid var(--dn-brand-teal); background: transparent; color: var(--dn-surface-dark); font: inherit; font-size: 14px; }
 .edit span { display: none; }
-.edit:hover { background: var(--dn-surface-cool); }
 .petSwitch { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--dn-space-4) var(--dn-space-8); padding-block: var(--dn-space-4) var(--dn-space-8); }
 .petSwitch > div { inline-size: min(100%, 320px); }
 .petSwitch > p { font-size: 14px; color: var(--dn-text-secondary); }
@@ -84,8 +80,6 @@
 .package .packageCta svg { inline-size: 20px; color: var(--dn-text-primary); }
 .buy { align-self: end; display: grid; gap: var(--dn-space-2); }
 .buy p { font-size: .875rem; }
-.addCart { display: flex; justify-content: center; align-items: center; gap: var(--dn-space-2); background: var(--dn-brand-orange); color: var(--dn-text-primary); font-size: .9375rem; font-weight: 750; min-block-size: var(--dn-space-12); padding: var(--dn-space-3); border: 1px solid transparent; }
-.addCart:hover { border-color: currentColor; }
 @container feeding-results (min-width: 960px) { .comparison .packages { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .package[data-ready="false"] .packageCta { background: transparent; border-color: var(--dn-brand-teal); padding-inline: 0; }
 .package[data-ready="false"] .packageCta svg { color: var(--dn-brand-orange); }
@@ -137,7 +131,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .petResult { animation: result-arrive 200ms ease-out; }
   .results summary > svg { transition: transform 160ms ease; }
-  .package .packageCta, .edit { transition: background-color 160ms ease, border-color 160ms ease; }
+  .package .packageCta { transition: background-color 160ms ease, border-color 160ms ease; }
   @keyframes result-arrive { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 /* Reflow the identity at enlarged text/zoom instead of squeezing it beside the art. */

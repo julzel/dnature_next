@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { NativeSelect } from "@/components/native-select";
 import Link from "next/link";
@@ -80,9 +81,9 @@ export function OrderTools({ order, pets }: { order: Order; pets: { id: string; 
   return (
     <div className={styles.stack}>
       {!added ? (
-        <button className={styles.primary} onClick={reorder} disabled={pending || !cart.ready}>
+        <Button onClick={reorder} disabled={pending || !cart.ready}>
           Volver a comprar
-        </button>
+        </Button>
       ) : (
         <Link href="/carrito">Revisar mi carrito</Link>
       )}
@@ -118,9 +119,9 @@ export function OrderTools({ order, pets }: { order: Order; pets: { id: string; 
                 Unidades
                 <Input required type="number" name="quantity" min={0} max={item.quantity} />
               </label>
-              <button className={styles.secondary} disabled={pending}>
+              <Button variant="outline" type="submit" disabled={pending}>
                 Guardar asignación
-              </button>
+              </Button>
             </form>
           ))}
         </>

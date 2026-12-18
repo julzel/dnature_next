@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import { allocations } from "@/features/cart/lib/allocations";
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
@@ -8,7 +9,6 @@ import { validateCartAction } from "@/features/cart/actions/validate-cart";
 import { cartFingerprint } from "@/features/checkout/lib/checkout";
 import { mergePackage } from "../lib/package-cart";
 import type { FeedingPackage } from "../lib/result";
-import styles from "./feeding-results.module.css";
 
 export function PackageCart({ pack, petId }: { pack: FeedingPackage; petId:string }) {
   const cart = useCart();
@@ -40,9 +40,9 @@ export function PackageCart({ pack, petId }: { pack: FeedingPackage; petId:strin
   }
   if (added === cartFingerprint(cart.items)) return <p role="status">Paquete agregado. <Link href="/carrito">Ver carrito</Link></p>;
   return <>
-    <button type="button" className={styles.addCart} onClick={handleAdd} disabled={pending} aria-label={`Agregar paquete ${pack.name} al carrito`}>
+    <Button type="button" onClick={handleAdd} disabled={pending} aria-label={`Agregar paquete ${pack.name} al carrito`}>
       <ShoppingBag size={18} aria-hidden="true" /><span role="status">{pending ? "Verificando…" : "Agregar al carrito"}</span>
-    </button>
+    </Button>
     {error && <p role="alert">{error} No se agregó ningún producto. <Link href="/carrito">Revisar carrito</Link></p>}
   </>;
 }

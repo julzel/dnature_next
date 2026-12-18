@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionEyebrow } from "@/components/section-eyebrow";
@@ -10,7 +11,7 @@ export function EmptyCart() {
       <SectionEyebrow label="Tu selección" />
       <h1>Tu carrito está vacío.</h1>
       <p>Explorá las recetas, complementos y deshidratados o contanos sobre tu mascota para que te acompañemos a elegir.</p>
-      <Link href="/productos" className="button button-primary" prefetch={false}>Explorar productos <ArrowRight aria-hidden="true" /></Link>
+      <Button href="/productos" prefetch={false}>Explorar productos <ArrowRight aria-hidden="true" /></Button>
       <Link href="/#experiencia-personalizada" className="text-link">Empezar la visita guiada <ArrowUpRight aria-hidden="true" /></Link>
     </div>
     <ExperienceChoiceImage experience="explore" />

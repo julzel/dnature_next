@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/button";
 import { NativeSelect } from "@/components/native-select";
 import { useEffect, useRef, useState, useTransition, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -170,9 +171,9 @@ export function PaymentStep({
             <>
               <h3>Simulación de autenticación 3D Secure</h3>
               <div className={styles.actions}>
-                <button className={styles.secondary} disabled={pending} onClick={authenticate} value="yes">
+                <Button variant="outline" disabled={pending} onClick={authenticate} value="yes">
                   Aprobar prueba
-                </button>
+                </Button>
                 <button className={styles.link} disabled={pending} onClick={authenticate} value="no">
                   Rechazar
                 </button>
@@ -208,7 +209,7 @@ export function PaymentStep({
               El banco autoriza el monto de la compra. Confirmaremos las existencias antes de hacer el cobro.
             </p>
           )}
-          <button type="button" className={styles.primary} disabled={pending} onClick={submit}>
+          <Button type="button" disabled={pending} onClick={submit}>
             {options.mode === "simulate"
               ? "Simular pago de "
               : options.mode === "live"
@@ -216,7 +217,7 @@ export function PaymentStep({
                 : "Pagar "}
             {formatCatalogPrice(order.totals.total)}
             <CreditCard aria-hidden="true" />
-          </button>
+          </Button>
           <button className={styles.link} type="button" onClick={selectAssistance} disabled={pending}>
             <MessageCircle size={18} aria-hidden="true" /> Coordinar SINPE o transferencia por WhatsApp
           </button>

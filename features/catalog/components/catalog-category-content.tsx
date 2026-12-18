@@ -1,8 +1,8 @@
+import { Button } from "@/components/button";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageHero } from "@/components/page-hero";
-import Link from "next/link";
 import { categoryFromSlug, categoryStyle, filterCatalog, isCategorySlug, prepareCatalog } from "../lib/browse-catalog";
 import { catalogFilterUrl } from "../lib/catalog-filter-url";
 import { getBrowseCatalogProducts } from "../server/catalog";
@@ -49,7 +49,7 @@ export async function CatalogCategoryContent({ params }: { params: Promise<{ slu
       <div className={styles.resultsInner}>
         <div className={styles.resultHeading}>
           <div><h2>Todos los productos</h2><p>{view.total} productos</p></div>
-          <Link className={styles.catalogBrowseLink} href={catalogFilterUrl(filters, prepared.categories)}>Buscar y filtrar {category.label}</Link>
+          <Button href={catalogFilterUrl(filters, prepared.categories)}>Buscar y filtrar {category.label}</Button>
         </div>
         <ul className={styles.productGrid}>
           {view.products.map((product) => <CatalogProductPreview key={product.sku} product={product} categories={prepared.categories} />)}

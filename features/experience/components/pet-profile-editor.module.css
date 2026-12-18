@@ -9,8 +9,3 @@
 .field { display: grid; gap: var(--dn-space-2); }
 .form .notice { margin: 0; padding-inline-start: var(--dn-space-3); border-inline-start: 3px solid var(--dn-brand-orange); font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--dn-space-3); padding-block-start: var(--dn-space-4); border-block-start: 1px solid var(--dn-border-default); }
-.save, .cancel { display: inline-flex; align-items: center; justify-content: center; gap: var(--dn-space-2); min-block-size: 48px; padding: var(--dn-space-3) var(--dn-space-4); border: 1px solid transparent; background: transparent; font-weight: 650; }
-.save { background: var(--dn-brand-orange); color: var(--dn-text-primary); }
-.save svg { flex-shrink: 0; }
-.save:hover { border-color: var(--dn-text-primary); }
-.cancel:hover { background: var(--dn-surface-cool); }

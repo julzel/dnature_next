@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Pencil, Plus, Trash2, Utensils } from "lucide-react";
@@ -47,9 +48,9 @@ export function PetJournal({ pet, onProfile, onRemove, onPlan, onRecord, onErase
         </div>
       </div>
       <WeightHistory weights={weights} />
-      <button className={styles.planLink} type="button" onClick={onPlan}>
+      <Button variant="outline" className={styles.planLink} type="button" onClick={onPlan}>
         <Utensils size={18} aria-hidden="true" />{plan ? "Actualizar su plan" : "Crear su plan"} <ArrowRight size={18} aria-hidden="true" />
-      </button>
+      </Button>
     </aside>
     <div className={styles.log}>
       <div className={styles.tabs} role="group" aria-label={`Información de ${pet.name}`}>
@@ -59,7 +60,7 @@ export function PetJournal({ pet, onProfile, onRemove, onPlan, onRecord, onErase
         {tab === 3 ? <>
           <div className={styles.sectionTitle}>
             <h2>Su alimentación</h2>
-            <button type="button" className={styles.inline} onClick={onPlan} aria-label={plan ? "Recalcular paquetes" : "Empezar la guía"}><ArrowRight size={18} aria-hidden="true" /><span>{plan ? "Recalcular paquetes" : "Empezar la guía"}</span></button>
+            <Button compact className={styles.inline} type="button" onClick={onPlan} aria-label={plan ? "Recalcular paquetes" : "Empezar la guía"}><ArrowRight size={18} aria-hidden="true" /><span>{plan ? "Recalcular paquetes" : "Empezar la guía"}</span></Button>
           </div>
           {plan ? <div className={resultStyles.results}>
             <p className={styles.hint}>Datos del {feedingPlanDate.format(new Date(plan.calculatedAt))}. Si cambió su peso o su salud, actualizá el plan antes de elegir.</p>
@@ -70,7 +71,7 @@ export function PetJournal({ pet, onProfile, onRemove, onPlan, onRecord, onErase
           {next?.due && tab < 2 && <p className={styles.reminder}><CalendarDays size={20} aria-hidden="true" /> Próximo control · {formatDay(next.due)} · {next.title}</p>}
           <div className={styles.sectionTitle}>
             <h2>{sections[tab][0]}</h2>
-            <button className={styles.inline} type="button" onClick={handleNew} aria-label={sections[tab][2]}><Plus size={18} aria-hidden="true" /><span>{sections[tab][2]}</span></button>
+            <Button compact className={styles.inline} type="button" onClick={handleNew} aria-label={sections[tab][2]}><Plus size={18} aria-hidden="true" /><span>{sections[tab][2]}</span></Button>
           </div>
           {!records.length ? <p className={styles.hint}>{sections[tab][1]}</p> :
             <ol className={styles.entries}>{records.map((entry) => <JournalRow key={entry.id} entry={entry} onEdit={handleEdit} onDelete={onErase} />)}</ol>}

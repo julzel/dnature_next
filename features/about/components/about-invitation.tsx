@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionEyebrow } from "@/components/section-eyebrow";
@@ -11,9 +12,9 @@ export function AboutInvitation() {
           <SectionEyebrow label="Sigamos cerca" />
           <h2 id="invitation-title" className={styles.sectionTitle}>Elegir con información<br />también es cuidar.</h2>
           <p>Conocé nuestro enfoque, explorá los productos o contanos qué necesitás. Cada pregunta es un buen comienzo.</p>
-          <Link className={styles.primaryLink} href="/productos">
+          <Button className={styles.primaryLink} href="/productos">
             Explorá nuestros productos <ArrowUpRight size={24} aria-hidden="true" />
-          </Link>
+          </Button>
         </div>
         <div className={styles.nextSteps}>
           <Link href="/alianzas">

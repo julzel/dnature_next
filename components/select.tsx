@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ChangeEvent, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type SelectHTMLAttributes } from "react";
 import { searchableLabel, selectPopupPosition, type SelectOption } from "./select-utils";
+import formControl from "./form-control.module.css";
 import styles from "./select.module.css";
 
 export type { SelectOption } from "./select-utils";
@@ -192,17 +193,17 @@ export function Select<Value extends string>({ label, labelAction, value, option
   return <div ref={rootRef} className={`${styles.field}${className ? ` ${className}` : ""}`} data-disabled={unavailable || undefined} onBlur={handleBlur}>
     {labelAction ? <div className={styles.labelRow}>{fieldLabel}{labelAction}</div> : fieldLabel}
     <div ref={controlRef} className={styles.control}>
-      <select id={`${id}-native`} name={name} form={form} value={value} onChange={handleNativeChange} onInvalid={handleInvalid} required={required} disabled={disabled} tabIndex={enhanced ? -1 : undefined} aria-hidden={enhanced || undefined} className={enhanced ? styles.nativeEnhanced : styles.native} aria-label={ariaLabel} aria-describedby={describedBy} aria-invalid={invalid}>
+      <select id={`${id}-native`} name={name} form={form} value={value} onChange={handleNativeChange} onInvalid={handleInvalid} required={required} disabled={disabled} tabIndex={enhanced ? -1 : undefined} aria-hidden={enhanced || undefined} className={enhanced ? styles.nativeEnhanced : `${styles.native} ${formControl.focusable}`} aria-label={ariaLabel} aria-describedby={describedBy} aria-invalid={invalid}>
         {!options.some((option) => option.value === "") && <option value="" disabled hidden>{placeholder}</option>}
         {allowCustom && value && !options.some((option) => option.value === value) && <option value={value}>{value}</option>}
         {options.map((option) => <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>)}
       </select>
       {!enhanced && <ChevronDown size={18} className={styles.nativeIcon} aria-hidden="true" />}
-      {enhanced && (autocomplete ? <div className={styles.searchControl}>
+      {enhanced && (autocomplete ? <div className={`${styles.searchControl} ${formControl.focusable}`}>
         <Search size={18} aria-hidden="true" className={styles.searchIcon} />
         <input ref={inputRef} id={id} type="text" role="combobox" aria-expanded={visible} aria-controls={visible ? listId : undefined} className={styles.searchInput} value={query ?? selected?.label ?? (allowCustom ? value : "")} onChange={handleInput} onClick={handleInputFocus} onFocus={handleInputFocus} onKeyDown={handleKeyDown} disabled={disabled} autoComplete="off" spellCheck={false} maxLength={maxLength} placeholder={placeholder} aria-autocomplete="list" {...accessible} />
         <button type="button" className={styles.toggle} disabled={disabled} tabIndex={-1} aria-label={`Mostrar opciones de ${label.toLowerCase()}`} onClick={handleToggle}><ChevronDown size={18} className={styles.chevron} data-open={visible} aria-hidden="true" /></button>
-      </div> : <button ref={triggerRef} id={id} type="button" role="combobox" aria-expanded={visible} aria-controls={visible ? listId : undefined} className={styles.trigger} disabled={unavailable} {...accessible} onClick={handleToggle} onKeyDown={handleKeyDown}>
+      </div> : <button ref={triggerRef} id={id} type="button" role="combobox" aria-expanded={visible} aria-controls={visible ? listId : undefined} className={`${styles.trigger} ${formControl.focusable}`} disabled={unavailable} {...accessible} onClick={handleToggle} onKeyDown={handleKeyDown}>
         <span data-placeholder={!selected || undefined}>{selected?.label ?? placeholder}</span><ChevronDown size={18} className={styles.chevron} data-open={visible} aria-hidden="true" />
       </button>)}
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/button";
 import { useEffect, useRef, useState } from "react";
 import { Copy, Download, MessageCircle } from "lucide-react";
 import contact from "@/features/contact/data/contact.json";
@@ -38,13 +39,13 @@ export function OrderReview({ order, onEdit }: { order: OrderDraft; onEdit: () =
       <pre>{order.message}</pre>
     </details>
     {longMessage && <p>Este pedido es largo: copialo o descargalo y compartilo en el chat.</p>}
-    <a className={styles.primaryAction} href={longMessage ? contact.whatsapp.url : order.whatsappUrl} target="_blank" rel="noopener noreferrer">
+    <Button href={longMessage ? contact.whatsapp.url : order.whatsappUrl} target="_blank" rel="noopener noreferrer">
       <MessageCircle size={20} aria-hidden="true" /><span>{longMessage ? "Abrir WhatsApp" : "Enviar pedido por WhatsApp"}<span className="sr-only"> (abre en otra pestaña)</span></span>
-    </a>
+    </Button>
     <div className={styles.secondaryActions}>
-      <button type="button" onClick={handleCopy} disabled={copying} aria-label={copying ? "Copiando pedido…" : "Copiar pedido"}><Copy size={20} aria-hidden="true" /><span>{copying ? "Copiando…" : "Copiar"}</span></button>
-      <button type="button" onClick={handleDownload} aria-label="Descargar pedido"><Download size={20} aria-hidden="true" /><span>Descargar</span></button>
-      <button type="button" className={styles.edit} onClick={onEdit}>Editar datos</button>
+      <Button variant="outline" compact type="button" onClick={handleCopy} disabled={copying} aria-label={copying ? "Copiando pedido…" : "Copiar pedido"}><Copy size={20} aria-hidden="true" /><span>{copying ? "Copiando…" : "Copiar"}</span></Button>
+      <Button variant="outline" compact type="button" onClick={handleDownload} aria-label="Descargar pedido"><Download size={20} aria-hidden="true" /><span>Descargar</span></Button>
+      <Button variant="ghost" type="button" onClick={onEdit}>Editar datos</Button>
     </div>
     {feedback && <p role={feedback.error ? "alert" : "status"}>{feedback.message}</p>}
     <p className={styles.note}>Nuestro equipo confirmará la disponibilidad, la entrega y la forma de pago en el chat. Tu carrito se conserva.</p>

@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useStoredPets } from "@/features/experience/hooks/use-stored-pets";
@@ -50,7 +51,7 @@ export function ImportPets({ pending, onImport }: Props) {
     <label><input type="checkbox" checked={skipPlans} onChange={handleChoice} disabled={pending} /> Guardar solo los perfiles y descartar las respuestas</label>
     {warning && <p role="alert">{warning}</p>}
     <div className={styles.actions}>
-      <button type="button" className={styles.primary} disabled={pending} onClick={handleImport}>{pending ? "Guardando…" : "Guardar en mi cuenta"} <ArrowRight size={18} aria-hidden="true" /></button>
+      <Button type="button" disabled={pending} onClick={handleImport}>{pending ? "Guardando…" : "Guardar en mi cuenta"} <ArrowRight size={18} aria-hidden="true" /></Button>
       <button type="button" className={styles.link} onClick={handleHide} disabled={pending}>Ahora no</button>
     </div>
   </section>;

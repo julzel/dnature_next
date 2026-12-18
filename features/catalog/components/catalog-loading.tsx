@@ -1,5 +1,5 @@
 import Link from "next/link";
-import searchField from "@/components/search-field.module.css";
+import formControl from "@/components/form-control.module.css";
 import { CatalogProductSkeleton } from "./catalog-product-skeleton";
 import styles from "./catalog-page.module.css";
 
@@ -15,7 +15,7 @@ export function CatalogLoading() {
           <div className={styles.tools}>
             <div className={styles.searchForm}>
               <span className={styles.skeletonSearchLabel}>Buscar productos</span>
-              <div className={searchField.field}>
+              <div className={`${formControl.control} ${styles.searchControl}`}>
                 <span className={`${styles.skeletonBlock} ${styles.skeletonSearchText}`} />
               </div>
             </div>

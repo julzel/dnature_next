@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import { useRef, useState } from "react";
 import { Drawer } from "@/components/drawer";
 import { PetProfileEditor } from "@/features/experience/components/pet-profile-editor";
@@ -101,7 +102,7 @@ export function PetFeedingExperience({ pets }: { pets: PetProfile[] }) {
   return <>
     {storageError && <div className={styles.notice}>
       <p role="alert">{storageError}</p>
-      {unsaved.length > 0 && <button type="button" className={styles.secondary} onClick={handleRetrySave}>Volver a intentar guardar</button>}
+      {unsaved.length > 0 && <Button variant="outline" type="button" onClick={handleRetrySave}>Volver a intentar guardar</Button>}
     </div>}
     {!showDashboard ? <div key="workflow" ref={focusWorkspace}>
       <FeedingWorkflow key={JSON.stringify(pets)} pets={pets} savedPlans={currentPlans} onSave={handleSave} onShowPets={handleShowPets}

@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import Link from "next/link";
 import contact from "@/features/contact/data/contact.json";
 import styles from "./product-detail.module.css";
@@ -26,7 +27,7 @@ export function ProductLoading() {
       <noscript><div className={styles.failure}>
         <h1>Consultá este producto</h1>
         <p>Activá JavaScript para ver la ficha interactiva, o contactanos para consultar ingredientes, presentaciones y disponibilidad.</p>
-        <a className={styles.primaryAction} href={contact.whatsapp.url}>Consultar por WhatsApp</a>
+        <Button href={contact.whatsapp.url}>Consultar por WhatsApp</Button>
         <Link href="/productos">Volver al catálogo</Link>
       </div></noscript>
     </div>

@@ -1,8 +1,9 @@
 "use client";
 
-import { Input } from "@/components/input";
+import { Button } from "@/components/button";
+import { QuantityStepper } from "@/components/quantity-stepper";
 import { useEffect, useId, useRef, useState, useTransition, type ChangeEvent, type FormEvent } from "react";
-import { Minus, Plus, ShoppingCart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { validateCartItemAction } from "@/features/cart/actions/validate-cart-item";
 import { getCartItems, removeCartItem, saveValidatedCartItem, useCart } from "@/features/cart/lib/cart-store";
 import { CartStorageError } from "@/features/cart/lib/cart-storage";
@@ -60,8 +61,10 @@ export function CatalogCartQuantity({ parentSku, name, option, onOptionsChange, 
   }
   function handleAdd() { commit(1); }
   function handleRetry() { if (!invalid) commit(Number(value)); }
-  function handleDecrease() { const next = Math.max(0, Number(value) - 1); setDraft({ value: String(next), baseline: quantity }); commit(next); }
-  function handleIncrease() { const next = Number(value) + 1; setDraft({ value: String(next), baseline: quantity }); commit(next); }
+  function handleStep(next: string) {
+    setDraft({ value: next, baseline: quantity });
+    commit(Number(next));
+  }
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const next = event.currentTarget.value;
     cancelTimer(); setDraft({ value: next, baseline: quantity }); setFeedback(null);
@@ -72,18 +75,25 @@ export function CatalogCartQuantity({ parentSku, name, option, onOptionsChange, 
   function handleSubmit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); if (!invalid) commit(Number(value)); }
 
   return <form className={styles.quantityForm} onSubmit={handleSubmit} aria-busy={pending}>
-    {quantity === 0 ? <button type="button" className={styles.add} aria-label={pending ? "Agregando…" : `Agregar al carrito · ${name}`} onClick={handleAdd} disabled={!cart.ready || pending || !option.inStock || option.price === null}><ShoppingCart size={18} strokeWidth={1.5} aria-hidden="true" />{pending ? "Agregando…" : <span>Agregar<span className={styles.desktopLabel}> al carrito</span></span>}</button>
-      : <>
-        <label htmlFor={id} className="sr-only">Cantidad de {name} ({option.name})</label>
-        <div className={styles.stepper}>
-          <button type="button" onClick={handleDecrease} disabled={pending || Boolean(invalidNumber)} aria-label={`Disminuir cantidad de ${name} (${option.name})`}><Minus size={16} aria-hidden="true" /></button>
-          <Input embedded ref={input} id={id} type="number" inputMode="numeric" min="0" step="1" max={maximum} value={value} onChange={handleChange} disabled={pending} aria-invalid={Boolean(invalid)} aria-describedby={invalid ? `${id}-error` : undefined} />
-          <button type="button" onClick={handleIncrease} disabled={pending || Boolean(invalid) || !option.inStock || (maximum !== undefined && Number(value) >= maximum)} aria-label={`Aumentar cantidad de ${name} (${option.name})`}><Plus size={16} aria-hidden="true" /></button>
-        </div>
-      </>}
+    {quantity === 0 ? <Button variant="outline" type="button" aria-label={pending ? "Agregando…" : `Agregar al carrito · ${name}`} onClick={handleAdd} disabled={!cart.ready || pending || !option.inStock || option.price === null}><ShoppingCart size={18} strokeWidth={1.5} aria-hidden="true" />{pending ? "Agregando…" : <span>Agregar<span className={styles.desktopLabel}> al carrito</span></span>}</Button>
+      : <QuantityStepper
+          id={id}
+          inputRef={input}
+          label={`Cantidad de ${name} (${option.name})`}
+          productName={`${name} (${option.name})`}
+          min={0}
+          max={maximum}
+          value={value}
+          disabled={pending}
+          disableDecrease={Boolean(invalidNumber)}
+          disableIncrease={Boolean(invalid) || !option.inStock}
+          errorId={invalid ? `${id}-error` : undefined}
+          onChange={handleChange}
+          onStep={handleStep}
+        />}
     {invalid && quantity > 0 && <p id={`${id}-error`} className={styles.feedback} role="alert">{invalid}</p>}
     {pending && <p className={styles.feedback} role="status">Verificando precio y disponibilidad…</p>}
     {feedback && <p className={feedback.announceOnly ? "sr-only" : styles.feedback} role={feedback.error ? "alert" : "status"}>{feedback.message}</p>}
-    {feedback?.error && quantity > 0 && !invalid && <button className={styles.retry} type="button" onClick={handleRetry} disabled={pending}>Reintentar</button>}
+    {feedback?.error && quantity > 0 && !invalid && <Button variant="outline" type="button" onClick={handleRetry} disabled={pending}>Reintentar</Button>}
   </form>;
 }

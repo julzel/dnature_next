@@ -1,3 +1,4 @@
+import { Button } from "@/components/button";
 import { ArrowRight } from "lucide-react";
 import { OrderTotals } from "@/features/checkout/components/order-totals";
 import { orderTotals } from "@/features/checkout/lib/checkout";
@@ -13,7 +14,7 @@ export function CartSummary({ items, blocked, onContinue }: { items: CartItem[];
     <OrderTotals totals={orderTotals(items, "", "")} deliveryLabel="Por calcular" />
     <p className={styles.note}>El total incluye el 13% de IVA sobre los productos. Calcularemos el envío cuando elijás cómo recibir tu pedido.</p>
     {blocked && <p role="status" className={styles.note}>Actualizá las cantidades pendientes o resolvé el error del carrito para continuar.</p>}
-    <button className={styles.continue} type="button" onClick={onContinue} disabled={blocked}><span>Continuar al pedido</span><ArrowRight size={18} aria-hidden="true" /></button>
+    <Button type="button" onClick={onContinue} disabled={blocked}><span>Continuar al pedido</span><ArrowRight size={18} aria-hidden="true" /></Button>
     <p className={styles.note}>¿Necesitás orientación? <a href={contact.whatsapp.url} target="_blank" rel="noopener noreferrer">Consultá con DNAture<span className="sr-only"> (abre en otra pestaña)</span></a> antes de completar tu pedido.</p>
   </aside>;
 }

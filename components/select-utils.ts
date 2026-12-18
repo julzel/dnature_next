@@ -16,12 +16,13 @@ export function selectPopupPosition(trigger: HTMLElement) {
   const top = viewport?.offsetTop ?? 0;
   const bottom = top + (viewport?.height ?? innerHeight);
   const width = Math.min(rect.width, innerWidth - 16);
-  const below = bottom - rect.bottom - 8;
-  const above = rect.top - top - 8;
+  const gap = 12;
+  const below = bottom - rect.bottom - gap - 8;
+  const above = rect.top - top - gap - 8;
   const openAbove = below < Math.min(240, above);
   return { left: Math.max(8, Math.min(rect.left, innerWidth - width - 8)), width,
-    top: openAbove ? undefined : rect.bottom + 4,
-    bottom: openAbove ? innerHeight - rect.top + 4 : undefined,
+    top: openAbove ? undefined : rect.bottom + gap,
+    bottom: openAbove ? innerHeight - rect.top + gap : undefined,
     maxHeight: Math.max(48, Math.min(320, openAbove ? above : below)),
   };
 }
