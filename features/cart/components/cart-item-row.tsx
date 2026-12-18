@@ -9,10 +9,18 @@ import { quantityError } from "@/features/product/lib/product-quantity";
 import { validateCartItemAction } from "../actions/validate-cart-item";
 import { removeCartItem, saveValidatedCartItem } from "../lib/cart-store";
 import { CartStorageError } from "../lib/cart-storage";
+import { cartEditKey } from "../lib/use-cart-edits";
 import type { CartItem } from "../types/cart";
 import styles from "./cart.module.css";
 
-export function CartItemRow({ item, onEditingChange }: { item: CartItem; onEditingChange: (key: string, editing: boolean) => void }) {
+type CartItemRowProps = {
+  item: CartItem;
+  compact?: boolean;
+  onEditingChange: (key: string, editing: boolean) => void;
+  onNavigate?: () => void;
+};
+
+export function CartItemRow({ item, compact, onEditingChange, onNavigate }: CartItemRowProps) {
   const quantityId = useId();
   const submitting = useRef(false);
   const [quantity, setQuantity] = useState(String(item.quantity));
@@ -27,7 +35,7 @@ export function CartItemRow({ item, onEditingChange }: { item: CartItem; onEditi
     setPriceToConfirm(null);
   }
   const invalid = quantityError(quantity, undefined);
-  const editingKey = `${item.sku}:${item.quantity}:${item.price}`;
+  const editingKey = cartEditKey(item);
   function handleQuantityChange(event: ChangeEvent<HTMLInputElement>) {
     const value = event.currentTarget.value;
     setQuantity(value); setFeedback(null);
@@ -61,18 +69,35 @@ export function CartItemRow({ item, onEditingChange }: { item: CartItem; onEditi
     });
   }
   function handleRemove() {
-    startTransition(async function remove(){
-    try { await removeCartItem(item.sku); onEditingChange(editingKey, false); }
-    catch (error) { setFeedback({ error: true, message: error instanceof CartStorageError ? error.message : "No pudimos quitar el producto. Intentá de nuevo." }); }
+    if (pending || submitting.current) return;
+    submitting.current = true;
+    setFeedback(null);
+    onEditingChange(editingKey, true);
+    startTransition(async function remove() {
+      try {
+        await removeCartItem(item.sku);
+        onEditingChange(editingKey, false);
+      } catch (error) {
+        onEditingChange(editingKey, Boolean(invalid) || Number(quantity) !== item.quantity || priceToConfirm !== null);
+        setFeedback({ error: true, message: error instanceof CartStorageError ? error.message : "No pudimos quitar el producto. Intentá de nuevo." });
+      } finally {
+        submitting.current = false;
+      }
     });
   }
+  const removeButton = (
+    <button className={styles.remove} type="button" onClick={handleRemove} disabled={pending} aria-label={`Quitar ${item.name} del carrito`}>
+      <Trash2 size={16} aria-hidden="true" />
+      <span>Quitar producto</span>
+    </button>
+  );
   return <li className={styles.item}>
-    {item.imageUrl && <Link className={styles.image} href={item.path}><Image src={item.imageUrl} alt={item.name} width={96} height={96} /></Link>}
+    {item.imageUrl && <Link className={styles.image} href={item.path} onNavigate={onNavigate}><Image src={item.imageUrl} alt={item.name} width={96} height={96} /></Link>}
     <div className={styles.itemContent}>
       {item.category && <p className={styles.category}>{item.category}</p>}
-      <h3><Link href={item.path}>{item.name}</Link></h3>
+      <h3><Link href={item.path} onNavigate={onNavigate}>{item.name}</Link></h3>
       <p>Presentación: {item.presentation}<br />Unidad: {formatCatalogPrice(item.price)}</p>
-      <button className={styles.remove} type="button" onClick={handleRemove} disabled={pending} aria-label={`Quitar ${item.name} del carrito`}><Trash2 size={16} aria-hidden="true" /><span>Quitar producto</span></button>
+      {!compact && removeButton}
       {priceToConfirm !== null && <p>Nuevo precio: {formatCatalogPrice(priceToConfirm)}. Actualizá para aceptarlo.</p>}
     </div>
     <div className={styles.itemPurchase}>
@@ -87,6 +112,7 @@ export function CartItemRow({ item, onEditingChange }: { item: CartItem; onEditi
         {(Number(quantity) !== item.quantity || priceToConfirm !== null || feedback?.error) && <button className={styles.update} type="submit" disabled={pending || Boolean(invalid)} aria-label={pending ? "Actualizando…" : "Actualizar"}><RefreshCw size={16} aria-hidden="true" /><span>{pending ? "Actualizando…" : "Actualizar"}</span></button>}
         {pending && <span className={styles.pending} role="status">Actualizando…</span>}
       </form>
+      {compact && removeButton}
     </div>
     <div className={styles.itemFeedback}>
       {invalid && <p id={`${quantityId}-error`} role="alert">{invalid}</p>}

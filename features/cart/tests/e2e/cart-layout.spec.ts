@@ -6,6 +6,61 @@ const items = [
   { sku: "b", parentSku: "b", name: "Complemento de ejemplo", category: "Complementos", presentation: "50 g", quantity: 1, price: 2850, path: "/producto/b", imageUrl },
 ];
 
+test("header cart edits stay on the current page with a pinned link to the full cart", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 500 });
+  await page.goto("/nosotros");
+  await page.evaluate((items) => localStorage.setItem("dnature.cart.v1", JSON.stringify(items)), items);
+  await page.reload();
+  const toggle = page.getByRole("button", { name: "Carrito, 3 productos" });
+  await toggle.click();
+  const drawer = page.getByRole("dialog", { name: "Tu carrito" });
+  await expect(drawer).toContainText("₡10 750");
+  await drawer.press("Escape");
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  const link = drawer.getByRole("link", { name: "Ver carrito" });
+  await expect(link).toBeInViewport();
+  const top = (await link.boundingBox())!.y;
+  const remove = drawer.getByRole("button", { name: /Quitar Complemento/ });
+  await remove.scrollIntoViewIfNeeded();
+  expect((await link.boundingBox())!.y).toBe(top);
+  await remove.click();
+  await expect(drawer).toHaveText(/Subtotal de productos\s*₡7 900/);
+  await expect(page).toHaveURL(/\/nosotros$/);
+  await link.click();
+  await expect(page).toHaveURL(/\/carrito$/);
+  await expect(drawer).toBeHidden();
+  await expect(page.getByRole("heading", { name: "Productos seleccionados (2)" })).toBeVisible();
+});
+
+test("the cart drawer slides right before closing when motion is enabled", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript((items) => localStorage.setItem("dnature.cart.v1", JSON.stringify(items)), items);
+  await page.goto("/nosotros");
+  const toggle = page.getByRole("button", { name: "Carrito, 3 productos" });
+  const drawer = page.getByRole("dialog", { name: "Tu carrito" });
+  await toggle.click();
+  await expect(drawer.getByRole("link", { name: "Ver carrito" })).toBeVisible();
+
+  const slide = await drawer.evaluate(async (element: HTMLDialogElement) => {
+    await Promise.all(element.getAnimations().map((animation) => animation.finished));
+    element.querySelector("button")?.click();
+    const transition = element.getAnimations().find(
+      (animation) => animation instanceof CSSTransition && animation.transitionProperty === "transform",
+    );
+    const duration = transition?.effect?.getComputedTiming().activeDuration;
+    if (!transition || typeof duration !== "number") return null;
+
+    transition.currentTime = duration / 2;
+    return { open: element.open, offset: new DOMMatrix(getComputedStyle(element).transform).m41, duration };
+  });
+  expect(slide?.open).toBe(true);
+  expect(slide?.offset).toBeGreaterThan(0);
+  expect(slide?.duration).toBe(180);
+  await expect(drawer).toBeHidden();
+  await expect(toggle).toBeFocused();
+});
+
 test("responsive cart overview and steps preserve customer input", async ({ page }, testInfo) => {
   await page.addInitScript((items) => localStorage.setItem("dnature.cart.v1", JSON.stringify(items)), items);
   await page.goto("/carrito");

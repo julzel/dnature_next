@@ -45,9 +45,9 @@ test("checkout requires a delivery choice and address, shows tax/shipping, and b
   await expect(page.getByRole("button", { name: "Continuar al pedido" })).toBeDisabled();
   await page.getByRole("spinbutton", { name: "Cantidad" }).fill("2");
   await expect(page.getByRole("button", { name: "Continuar al pedido" })).toBeEnabled();
-  await expect(page.getByRole("link", { name: "Carrito, 2 productos", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Carrito, 2 productos", exact: true })).toBeVisible();
   await page.setViewportSize({ width: 320, height: 800 });
-  await expect(page.getByRole("link", { name: "Carrito, 2 productos", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Carrito, 2 productos", exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(() => { (document.activeElement as HTMLElement)?.blur(); window.scrollTo(0, 0); });
   await page.screenshot({ path: testInfo.outputPath("cart-mobile.png"), fullPage: true });

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { CheckoutForm } from "@/features/checkout/components/checkout-form";
 import { mergeGuestCart, clearCart, useCart } from "../lib/cart-store";
+import { useCartEdits } from "../lib/use-cart-edits";
 import { EmptyCart } from "./empty-cart";
 import { CartItemRow } from "./cart-item-row";
 import { CartProgress, type CartStep } from "./cart-progress";
@@ -36,13 +37,9 @@ export function CartContent({
     });
   }
   const [error, setError] = useState<string | null>(null);
-  const [editing, setEditing] = useState<Record<string, boolean>>({});
+  const { hasEdits, handleItemEditing } = useCartEdits(cart.items);
   const [step, setStep] = useState<CartStep>("cart");
   const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
-  const hasEdits = cart.items.some((item) => editing[`${item.sku}:${item.quantity}:${item.price}`]);
-  function handleItemEditing(key: string, isEditing: boolean) {
-    setEditing((previous) => ({ ...previous, [key]: isEditing }));
-  }
   function handleClear() {
     startTransition(async function empty() {
       try {

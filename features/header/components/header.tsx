@@ -8,8 +8,8 @@ import { SearchDialog } from "./search-dialog";
 import { MobileMenu } from "./mobile-menu";
 import { HeaderLinks } from "./header-links";
 import { ActiveHeaderLinks } from "./active-header-links";
-import { CartLink } from "@/features/cart/components/cart-link";
-import { ActiveCartLink } from "./active-cart-link";
+import { CartDrawer } from "@/features/cart/components/cart-drawer";
+import { ActiveCartDrawer } from "./active-cart-drawer";
 import styles from "./header.module.css";
 
 export function Header({ solid = false }: { solid?: boolean }) {
@@ -104,8 +104,8 @@ export function Header({ solid = false }: { solid?: boolean }) {
               <a href="/mi-dnature" className={styles.actionControl} aria-label="Mi DNAture, mi cuenta" title="Mi DNAture">
                 <UserRound size={22} strokeWidth={1.5} aria-hidden="true" />
               </a>
-              <Suspense fallback={<CartLink className={styles.actionControl} />}>
-                <ActiveCartLink className={styles.actionControl} />
+              <Suspense fallback={<CartDrawer className={styles.actionControl} />}>
+                <ActiveCartDrawer className={styles.actionControl} />
               </Suspense>
               <button
                 ref={searchButton}

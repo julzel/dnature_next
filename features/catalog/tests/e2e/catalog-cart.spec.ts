@@ -24,7 +24,7 @@ test("catalog additions become live steppers, persist and remove at zero", async
   await expect(quantity).toHaveValue("1", { timeout: 20_000 });
   await expect(quantity).toBeFocused();
   await expect.poll(() => storedQuantity(page)).toBe(1);
-  await expect(page.getByRole("link", { name: "Carrito, 1 producto", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Carrito, 1 producto", exact: true })).toBeVisible();
   await page.reload();
   await expect(quantity).toHaveValue("1", { timeout: 45_000 });
   await group.getByRole("button", { name: /Aumentar cantidad/ }).click();
@@ -37,7 +37,7 @@ test("catalog additions become live steppers, persist and remove at zero", async
   await quantity.fill("0");
   await expect(add).toBeVisible();
   await expect.poll(() => storedQuantity(page)).toBe(0);
-  await expect(page.getByRole("link", { name: "Carrito, 0 productos", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Carrito, 0 productos", exact: true })).toBeVisible();
   await page.setViewportSize({ width: 320, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await group.evaluate((element) => element.scrollIntoView({ block: "center" }));

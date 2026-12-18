@@ -21,7 +21,7 @@ for (const width of [320, 1024, 1440]) {
       await page.goto(path);
       if (path === "/") await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Perro", exact: true })).toBeVisible();
       const header = page.getByRole("banner");
-      const cart = header.getByRole("link", { name: /^Carrito,/ });
+      const cart = header.getByRole("button", { name: /^Carrito,/ });
       const search = header.getByRole("button", { name: "Abrir búsqueda", exact: true });
       await page.mouse.move(0, 200);
       expect(await appearance(cart)).toEqual(await appearance(search));
@@ -30,7 +30,7 @@ for (const width of [320, 1024, 1440]) {
       await search.hover();
       expect(await appearance(search)).toEqual(hover);
       expect(hover.radius).toBe("0px");
-      expect(hover.color).toBe("rgb(32, 50, 55)");
+      expect(hover.color).toBe(path === "/" ? "rgb(255, 255, 255)" : "rgb(32, 50, 55)");
       expect(hover.iconWidth).toBe("22px");
       await page.mouse.move(0, 200);
       await page.keyboard.press("Tab");
@@ -67,8 +67,8 @@ for (const width of [320, 1024, 1440]) {
       }
     }
     await page.goto("/carrito");
-    const currentCart = page.getByRole("banner").getByRole("link", { name: /^Carrito,/ });
+    const currentCart = page.getByRole("banner").getByRole("button", { name: /^Carrito,/ });
     await expect(currentCart).toHaveAttribute("aria-current", "page");
-    await expect(currentCart).toHaveCSS("border-bottom-color", "rgb(0, 169, 181)");
+    await expect.poll(() => currentCart.evaluate((button) => getComputedStyle(button, "::after").backgroundColor)).toBe("rgb(0, 169, 181)");
   });
 }

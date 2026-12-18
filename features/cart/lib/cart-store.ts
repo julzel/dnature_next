@@ -185,7 +185,9 @@ export function saveValidatedCartItem(item: CartItem, previousQuantity: number) 
   const old = items.find((i) => i.sku === item.sku);
   if ((old?.quantity ?? 0) !== previousQuantity)
     throw new CartStorageError("El carrito cambió en otra pestaña. Revisá la cantidad e intentá de nuevo.");
-  return save([...items.filter((i) => i.sku !== item.sku), resize(item, old)]);
+  const updated = resize(item, old);
+  if (!old) return save([...items, updated]);
+  return save(items.map((line) => line.sku === item.sku ? updated : line));
 }
 export function removeCartItem(sku: string) {
   return save(getCartItems().filter((i) => i.sku !== sku));
