@@ -3,6 +3,7 @@
 import { Button } from "@/components/button";
 import Link from "next/link";
 import Image from "next/image";
+import { productImageSrc } from "@/features/catalog/lib/product-image-src";
 import { useId, useRef, useState, useTransition, type ChangeEvent, type FormEvent } from "react";
 import { RefreshCw, Trash2 } from "lucide-react";
 import { formatCatalogPrice } from "@/features/catalog/lib/catalog-money";
@@ -95,7 +96,7 @@ export function CartItemRow({ item, compact, onEditingChange, onNavigate }: Cart
       <span>{compact ? "Quitar" : "Quitar producto"}</span>
     </Button>
   );
-  const thumbnail = item.imageUrl && <Image src={item.imageUrl} alt={compact ? "" : item.name} width={96} height={96} />;
+  const thumbnail = item.imageUrl && <Image src={productImageSrc(item.imageUrl)} alt={compact ? "" : item.name} width={96} height={96} />;
   const unitPrice = formatCatalogPrice(item.price);
   const lineTotal = <p className={styles.lineTotal}>
     {compact && <span className="sr-only">Total del producto </span>}

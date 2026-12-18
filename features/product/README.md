@@ -39,7 +39,7 @@ quantity field, add-to-cart action and cart link. Reference facts and native
 presentation controls follow. Selection cautions and the product inquiry link
 appear in the use/care guidance. The inquiry retains the selected presentation,
 quantity and availability through the shared product selection provider.
-Jump links lead to ingredients, the published description, and use/care guidance.
+Keyboard-accessible tabs group the description and profile, ingredients and composition, and use and care guidance. The original section fragments still open the corresponding tab.
 The profile and cautions remain Server Components; only the profile is passed
 into the interactive selector as a rendered slot. The full source dataset never
 enters its client bundle.
@@ -77,3 +77,24 @@ Validation: `features/product/tests/server` covers offers, source-copy parsing,
 paths, missing data, and related membership; `features/product/tests/e2e` covers
 gallery interaction, selection/inquiries, metadata, missing products, and HTML
 in the server response.
+
+## Product photo synchronization
+
+Run `npm run catalog:images` after publishing product photos in Contentful.
+The production prebuild also runs this sync. Keep the WebPs under
+`public/images/products/` and `features/catalog/data/product-images.generated.json`
+together when committing an updated snapshot. The Contentful file revision
+and normalization version identify each cached copy. Bump the prefix in
+`features/catalog/lib/product-image-key.ts` if the processing recipe changes.
+
+Sharp runs only in the sync script. It measures the visible subject against
+a white background and fits it within 1020 × 1020 pixels on a centered
+1200 × 1200 canvas. Check very pale or unusually shaped products visually.
+The site resolves cached copies for display and uses Next.js Image for
+responsive delivery. Saved carts, order data and social metadata keep the
+original Contentful URLs.
+
+If Contentful is unreachable, prebuild uses the checked-in snapshot. New
+or changed photos without a matching WebP display their original until the
+next successful sync and deployment. The standalone sync reports failures
+with a nonzero exit code so it can be retried.

@@ -4,7 +4,7 @@ import type { AvifyProduct } from "../types/avify";
 import type { CatalogProduct } from "../types/catalog";
 import { productReference } from "./product-reference";
 
-function publishedImages(fields: ProductContentFields, assets: Map<string, ContentfulAsset>): ContentfulAsset[] {
+export function publishedImages(fields: ProductContentFields, assets: Map<string, ContentfulAsset>): ContentfulAsset[] {
   if (!Array.isArray(fields.image)) return [];
   const images: ContentfulAsset[] = [];
   const seen = new Set<string>();

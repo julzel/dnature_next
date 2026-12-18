@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { productImageSrc } from "@/features/catalog/lib/product-image-src";
 import Link from "next/link";
 import { ArrowCta } from "@/components/arrow-cta";
 import { categoryStyle, type CatalogCategory, type CatalogListing } from "../lib/browse-catalog";
@@ -14,7 +15,7 @@ export function CatalogProductPreview({ product, categories = [], headingLevel =
       <article className={styles.catalogArticle}>
         <Link href={product.path} prefetch={false} className={styles.previewImage} aria-label={`Ver ${product.name}`}>
           {product.imageUrl
-            ? <Image src={product.imageUrl} alt={product.imageAlt} fill sizes="(max-width: 639px) 40vw, (max-width: 899px) 46vw, (max-width: 1279px) 33vw, 304px" />
+            ? <Image src={productImageSrc(product.imageUrl)} alt={product.imageAlt} fill sizes="(max-width: 639px) 40vw, (max-width: 899px) 46vw, (max-width: 1279px) 33vw, 304px" />
             : <span className={styles.imageFallback} aria-hidden="true">DN</span>}
           {category && <span className={`${styles.productCategory} ${styles.categoryOverlay}`}>{category.label}</span>}
         </Link>
@@ -24,7 +25,7 @@ export function CatalogProductPreview({ product, categories = [], headingLevel =
           {product.offer.inStock && <CatalogCartControl parentSku={product.sku} name={product.name} options={product.options} />}
           {!product.offer.inStock && <p className={styles.availability}>Agotado</p>}
         </div>
-        <ArrowCta className={styles.productCta} href={product.path} prefetch={false} label="Ver más" aria-label={`Ver más sobre ${product.name}`} />
+        <ArrowCta variant="subtle" className={styles.productCta} href={product.path} prefetch={false} label="Ver más" aria-label={`Ver más sobre ${product.name}`} />
       </article>
     </li>
   );

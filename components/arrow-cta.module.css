@@ -21,6 +21,22 @@
   cursor: pointer;
 }
 
+.cta.subtle {
+  justify-content: center;
+  gap: var(--dn-space-1);
+  min-block-size: 44px;
+  padding-block: var(--dn-space-2);
+  border: 0;
+  color: var(--dn-text-secondary);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.cta.subtle svg { color: inherit; }
+.cta.subtle:is(:hover, :focus-visible) .label {
+  text-decoration: underline;
+  text-underline-offset: var(--dn-space-1);
+}
+
 .cta[data-tone="light"] { color: #fff; }
 
 .label {

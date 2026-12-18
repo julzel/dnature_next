@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/button";
 import Link from "next/link";
-import { useId, useRef, useState, useTransition, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useId, useRef, useState, useTransition, type ChangeEvent, type FormEvent } from "react";
 import { ShoppingCart } from "lucide-react";
 import { formatCatalogPrice } from "@/features/catalog/lib/catalog-money";
 import { validateCartItemAction } from "@/features/cart/actions/validate-cart-item";
@@ -13,7 +13,7 @@ import { useProductSelection } from "./product-selection-provider";
 import { maximumQuantity, quantityError } from "../lib/product-quantity";
 import styles from "./product-detail.module.css";
 
-export function ProductOptions({ parentSku, profile }: { parentSku: string; profile?: ReactNode }) {
+export function ProductOptions({ parentSku }: { parentSku: string }) {
   const groupId = useId();
   const { currentOptions, setCurrentOptions, sku, setSku, quantity, setQuantity, selected } = useProductSelection();
   const [feedback, setFeedback] = useState<{ error: boolean; message: string } | null>(null);
@@ -24,7 +24,6 @@ export function ProductOptions({ parentSku, profile }: { parentSku: string; prof
   const maximum = maximumQuantity(selected?.quantityAvailable ?? null);
   const invalidQuantity = quantityError(quantity, maximum);
   const canAdd = available && selected?.price != null && !invalidQuantity && !pending && cart.ready && !cart.error;
-  const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
 
   function handleOptionChange(event: ChangeEvent<HTMLInputElement>) { setSku(event.currentTarget.value); setFeedback(null); }
   function handleQuantityChange(value: string) { setQuantity(value); setFeedback(null); }
@@ -67,10 +66,6 @@ export function ProductOptions({ parentSku, profile }: { parentSku: string; prof
     </div>
     {feedback && <p className={styles.cartFeedback} role={feedback.error ? "alert" : "status"}>{feedback.message}</p>}
     {cart.error && <p className={styles.fieldError} role="alert">{cart.error} <Link href="/carrito">Revisar carrito</Link></p>}
-    {count > 0 && <div className={styles.supportLinks}>
-      <Link href="/carrito">Ver carrito <span>({count})</span></Link>
-    </div>}
-    {profile}
     {currentOptions.length > 1 && <fieldset className={styles.presentations} disabled={pending}>
       <legend>Presentación</legend>
       {currentOptions.map((option) => <label key={option.sku} className={styles.presentation} data-available={option.inStock}>

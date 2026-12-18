@@ -14,6 +14,13 @@ test("product details have crawlable content and presentation-specific inquiries
   await radios.first().check();
   await expect(radios.first()).toBeChecked();
   const sku = await radios.first().inputValue();
+  const tabs = page.getByRole("tablist", { name: "Información del producto" });
+  const description = tabs.getByRole("tab", { name: "Descripción" });
+  const care = tabs.getByRole("tab", { name: "Uso y cuidados" });
+  await expect(description).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel")).toHaveCount(1);
+  await description.press("End");
+  await expect(care).toBeFocused();
   const guidance = page.locator("#uso-y-cuidados");
   const inquiry = guidance.getByRole("link", { name: /Tenés dudas sobre este producto/ });
   await expect(guidance.getByRole("heading", { name: "Antes de elegir", level: 3 })).toBeVisible();
@@ -30,15 +37,18 @@ test("product details have crawlable content and presentation-specific inquiries
   }
   const related = page.getByRole("region", { name: /Explorá otros productos/ });
   expect(await related.locator('a[href^="/producto/"]').count()).toBeGreaterThan(0);
-  const profile = page.getByRole("region", { name: "Perfil de referencia del producto", exact: true });
-  await expect(profile).toContainText("Perros");
-  await expect(profile).toContainText("Avanzada");
   await expect(page.getByText("Supervisá su consumo.", { exact: true })).toBeVisible();
   await expect(page.getByText("Riesgo de atragantamiento indicado:")).toContainText("alto");
   expect(await page.locator('#product-precautions-title').evaluate((element) => Boolean(element.compareDocumentPosition(document.querySelector('a[href^="https://wa.me/"][href*="text="]')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-  await page.getByRole("navigation", { name: "Información del producto" }).getByRole("link", { name: "Ingredientes y composición", exact: true }).click();
+  await care.press("Home");
+  const profile = page.getByRole("region", { name: "Perfil de referencia del producto", exact: true });
+  await expect(profile).toContainText("Perros");
+  await expect(profile).toContainText("Avanzada");
+  await tabs.getByRole("tab", { name: "Ingredientes y composición" }).click();
   await expect(page).toHaveURL(/#ingredientes$/);
-  await expect(page.getByRole("heading", { name: "Ingredientes", exact: true })).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "Ingredientes", exact: true })).toBeVisible();
+  await expect(page.getByRole("tabpanel")).toHaveCount(1);
+  await care.click();
   await page.getByText("Sobre la información del producto", { exact: true }).click();
   await expect(page.getByText(/El perfil y las precauciones provienen/)).toBeVisible();
   await page.setViewportSize({ width: 320, height: 760 });
@@ -67,6 +77,7 @@ test("presentation controls support the keyboard and 200 percent text at a narro
       .map((element) => ({ element, size: parseFloat(getComputedStyle(element).fontSize) }));
     for (const { element, size } of text) element.style.fontSize = `${size * 2}px`;
   });
+  await page.getByRole("tab", { name: "Uso y cuidados" }).click();
   const overflow = await page.evaluate(() => ({
     width: document.documentElement.scrollWidth,
     viewport: innerWidth,
