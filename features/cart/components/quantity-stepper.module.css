@@ -1,0 +1,39 @@
+.stepper {
+  display: flex;
+  border: 1px solid var(--dn-border-default);
+  border-radius: 8px;
+  overflow: clip;
+}
+
+.stepper button, .stepper input {
+  min-block-size: 44px;
+  border: 0;
+  border-radius: 0;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  background: var(--dn-surface-muted);
+  color: var(--dn-surface-dark);
+}
+
+.stepper input {
+  inline-size: max(40px, 3ch);
+  min-inline-size: 0;
+  padding: var(--dn-space-1);
+  background: var(--dn-surface-base);
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+}
+
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.stepper button:enabled:hover { background: var(--dn-border-default); }
+.stepper button:disabled { color: var(--dn-text-secondary); cursor: not-allowed; }
+.stepper :focus-visible { outline-offset: -3px; }

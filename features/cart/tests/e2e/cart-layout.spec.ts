@@ -19,6 +19,15 @@ test("header cart edits stay on the current page with a pinned link to the full 
   await expect(toggle).toBeFocused();
   await toggle.click();
   const link = drawer.getByRole("link", { name: "Ver carrito" });
+  const firstItem = drawer.getByRole("listitem").filter({ hasText: items[0].name });
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 500 });
+    const name = (await firstItem.getByRole("heading").boundingBox())!;
+    const quantity = (await firstItem.getByRole("spinbutton").boundingBox())!;
+    expect(name.y + name.height).toBeLessThan(quantity.y);
+    await expect(link).toBeInViewport();
+  }
+  await page.setViewportSize({ width: 360, height: 500 });
   await expect(link).toBeInViewport();
   const top = (await link.boundingBox())!.y;
   const remove = drawer.getByRole("button", { name: /Quitar Complemento/ });

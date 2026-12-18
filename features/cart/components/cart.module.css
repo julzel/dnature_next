@@ -27,16 +27,10 @@
 .itemPurchase { grid-column: 2; display: grid; gap: var(--dn-space-3); align-content: start; justify-items: start; }
 .lineTotal { font-weight: 750; font-variant-numeric: tabular-nums; }
 .itemActions { display: grid; gap: var(--dn-space-2); justify-items: start; }
-.stepper { display: flex; border: 1px solid var(--dn-border-control); }
-.stepper button { display: grid; place-items: center; inline-size: 44px; min-block-size: 44px; border: 0; border-radius: 0; background: transparent; color: var(--dn-surface-dark); cursor: pointer; }
-.stepper input { inline-size: 40px; min-inline-size: 0; min-block-size: 44px; padding: var(--dn-space-1); border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; font-weight: 650; text-align: center; appearance: textfield; }
-.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
-.stepper button:hover { background: var(--dn-surface-muted); }
-.stepper button:disabled { color: var(--dn-text-secondary); cursor: not-allowed; }
 .remove, .update, .links button { display: inline-flex; align-items: center; justify-self: start; gap: var(--dn-space-2); min-block-size: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--dn-text-secondary); font: 650 13px/1.5 var(--font-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .remove svg { flex-shrink: 0; }
 .remove span, .update span { display: none; }
-.remove { min-inline-size: 44px; }
+.remove { min-inline-size: 44px; font-weight: 800; text-decoration: none; }
 .remove:disabled, .update:disabled { cursor: not-allowed; }
 .itemFeedback { grid-column: 1 / -1; font-size: 13px; line-height: 1.6; }
 .itemFeedback:empty { display: none; }
@@ -72,30 +66,58 @@
 }
 .itemContent .category { color: var(--dn-text-secondary); font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
 
-.previewItems { margin: 0; padding: 0; list-style: none; }
-.previewItems .item {
-  grid-template-columns: var(--dn-space-16) minmax(0, 1fr);
+.item.previewItem {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
   gap: var(--dn-space-3);
-  padding-block: var(--dn-space-4);
+  padding: var(--dn-space-4) 0;
   border-block-start: 0;
+  border-block-end: 1px solid var(--dn-border-default);
 }
-.previewItems .item + .item { border-block-start: 1px solid var(--dn-border-default); }
-.previewItems .image img { min-block-size: 0; }
-.previewItems .itemContent { gap: var(--dn-space-1); }
-.previewItems .itemContent h3 { font-size: 16px; }
-.previewItems .itemPurchase {
+.previewItem .image {
+  inline-size: clamp(var(--dn-space-16), 18vw, var(--dn-space-20));
+}
+.previewItem .image img { min-block-size: 0; }
+.previewItem .itemContent { gap: var(--dn-space-1); }
+.previewItem .itemContent h3 { font-size: 1.125rem; line-height: 1.3; letter-spacing: -.02em; }
+.previewItem .category { font-size: .75rem; letter-spacing: normal; text-transform: none; }
+.previewItem .itemMeta {
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.previewItem .itemPurchase {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  align-items: start;
+  gap: var(--dn-space-2);
 }
-.previewItems .lineTotal { order: 1; margin-inline-start: auto; }
-.previewItems .itemActions { justify-items: start; }
-.previewItems .remove { justify-content: center; }
-.previewItems .remove svg { display: block; }
-.previewItems .update { min-inline-size: 44px; }
-.previewItems .stepper input { font-size: 16px; }
+.previewItem .lineTotal {
+  display: grid;
+  align-content: center;
+  min-block-size: 46px;
+  margin-inline-start: auto;
+  font-size: 1.125rem;
+  color: var(--dn-surface-dark);
+}
+.previewItem .itemActions { justify-items: start; }
+.previewItem .remove,
+.previewItem .update {
+  justify-content: center;
+  min-inline-size: 44px;
+  padding-inline: var(--dn-space-2);
+}
+.previewItem .remove:not(:disabled):hover,
+.previewItem .update:not(:disabled):hover {
+  background: var(--dn-surface-muted);
+  color: var(--dn-surface-dark);
+}
+.previewItem .remove svg { display: block; }
+
+@container cart-preview (max-width: 16rem) {
+  .item.previewItem { grid-template-columns: minmax(0, 1fr); }
+  .item.previewItem .itemContent { grid-column: 1 / -1; }
+}
 
 .empty { display: grid; gap: var(--dn-space-6); align-items: center; }
 .empty .intro { justify-items: start; }

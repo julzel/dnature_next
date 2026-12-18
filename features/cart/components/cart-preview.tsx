@@ -6,7 +6,6 @@ import { ExperienceChoiceImage } from "@/features/experience/components/experien
 import { useCart } from "../lib/cart-store";
 import { useCartEdits } from "../lib/use-cart-edits";
 import { CartItemRow } from "./cart-item-row";
-import cartStyles from "./cart.module.css";
 import styles from "./cart-drawer.module.css";
 
 export default function CartPreview({ onClose }: { onClose: () => void }) {
@@ -37,7 +36,7 @@ export default function CartPreview({ onClose }: { onClose: () => void }) {
           </div>
         )}
         {items.length > 0 && (
-          <ul className={cartStyles.previewItems}>
+          <ul className={styles.items} role="list">
             {items.map((item) => (
               <CartItemRow key={item.sku} item={item} compact onEditingChange={handleItemEditing} onNavigate={onClose} />
             ))}
