@@ -44,14 +44,24 @@ uses a route handler and server-side session checks.
   vaccines, visits, treatments, weights, milestones and products given. A
   cart addition never counts as consumption. Records have no clinic sync,
   file attachments, automatic medical advice or outbound reminders.
+- Signed-in visits to `/mi-dnature`, `/mi-dnature/mis-mascotas` and
+  `/mis-mascotas` use the same household. Each pet owns its optional details.
+  The latest weight comes from its journal. A birthday determines age when
+  known, otherwise the profile can hold an age in years. Saving a profile or
+  continuing a guide step does not require access to the pricing catalog.
+- Older households gain profile details from saved proposals on read. The
+  next revision-checked write persists this upgrade in the existing JSON.
+  Answers never saved to a plan, journal or draft cannot be recovered.
 - A guest's browser keeps profiles and saved proposals locally. Import is
-  explicit and replaces guest IDs with account IDs. The server rebuilds
-  quotes from answers. The browser clears the local profile copy after success.
+  explicit and replaces guest IDs with account IDs. Matching questionnaire drafts
+  and saved answers transfer even when the customer skips package pricing.
+  The server builds quotes from validated profile data. The browser clears the local profile copy after success.
   The browser cart remains shared across sessions on the device.
 - Server actions check session ownership, validate mutations and compare
   revisions to prevent stale writes. Each account has one household with
-  up to 24 pets and 1,000 journal entries per pet. Edited species, breed or
-  birthday invalidates that pet's proposal. Customer name and phone are
+  up to 24 pets and 1,000 journal entries per pet. Changes to pricing or portion
+  inputs invalidate the affected proposal. A name or meal count change
+  keeps the existing estimate. Customer name and phone are
   editable again at checkout.
 
 ## Checks

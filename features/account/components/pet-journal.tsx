@@ -5,8 +5,10 @@ import { ArrowRight, CalendarDays, Pencil, Plus, Trash2, Utensils } from "lucide
 import { PetSpeciesImage } from "@/components/pet-species-image";
 import { getBreedArtwork } from "@/features/experience/data/pet-breeds";
 import { PetFeedingResult } from "@/features/feeding/components/pet-feeding-result";
-import { answersFromPlans, feedingPlanDate } from "@/features/feeding/lib/saved-feeding-plans";
-import { ageLabel, formatDay, today, type JournalEntry, type Kind, type Pet } from "../model";
+import { feedingPlanDate } from "@/features/feeding/lib/saved-feeding-plans";
+import { answerLabel } from "@/features/feeding/data/questions";
+import { profileAnswers, ageLabel, formatDay, today, type JournalEntry, type Kind, type Pet } from "../model";
+import { PetOverview } from "./pet-overview";
 import { JournalRow } from "./journal-row";
 import { WeightHistory } from "./weight-history";
 import styles from "./account.module.css";
@@ -16,22 +18,22 @@ type Props = {
   pet: Pet; onProfile: () => void; onRemove: () => void; onPlan: () => void;
   onRecord: (kind: Kind, entry?: JournalEntry) => void; onErase: (entry: JournalEntry) => void;
 };
-const tabs = ["Su historia", "Salud", "Productos", "Alimentación"];
-const sections = [
-  ["Diario de vida", "Anotá su primer paseo, su peso o un momento que querás recordar.", "Agregar registro"],
-  ["Vacunas y expediente", "Guardá sus vacunas, consultas, tratamientos y próximos controles.", "Registrar atención"],
-  ["Lo que ha probado", "Anotá qué le diste y cómo le sentó. Los artículos del carrito solo se registran si vos los elegís.", "Registrar producto"],
-];
+const tabs = ["Perfil", "Su historia", "Salud", "Productos", "Alimentación"] as const;
+const sections = {
+  "Su historia": ["Diario de vida", "Anotá su primer paseo, su peso o un momento que querás recordar.", "Agregar registro"],
+  Salud: ["Vacunas y expediente", "Guardá sus vacunas, consultas, tratamientos y próximos controles.", "Registrar atención"],
+  Productos: ["Lo que ha probado", "Anotá qué le diste y cómo le sentó. Los artículos del carrito solo se registran si vos los elegís.", "Registrar producto"],
+};
 
 export function PetJournal({ pet, onProfile, onRemove, onPlan, onRecord, onErase }: Props) {
-  const [tab, setTab] = useState(0);
+  const [tab, setTab] = useState<typeof tabs[number]>("Perfil");
   const plan = pet.plan;
   const weights = pet.entries.filter((item) => item.kind === "weight");
-  const lastWeight = weights[0]?.title ?? (plan?.pet.species === "dog" ? plan.pet.weight : null);
-  const records = pet.entries.filter((item) => tab === 0 || (tab === 1 ? ["medical", "vaccine"].includes(item.kind) : item.kind === "product"));
+  const lastWeight = weights[0]?.title;
+  const records = pet.entries.filter((item) => tab === "Su historia" || (tab === "Salud" ? ["medical", "vaccine"].includes(item.kind) : item.kind === "product"));
   const next = pet.entries.filter((item) => item.due && item.due >= today()).sort((a, b) => a.due!.localeCompare(b.due!))[0];
-  function handleTab(event: MouseEvent<HTMLButtonElement>) { setTab(Number(event.currentTarget.value)); }
-  function handleNew() { onRecord(tab === 1 ? "vaccine" : tab === 2 ? "product" : "milestone"); }
+  function handleTab(event: MouseEvent<HTMLButtonElement>) { setTab(tabs[Number(event.currentTarget.value)]); }
+  function handleNew() { onRecord(tab === "Salud" ? "vaccine" : tab === "Productos" ? "product" : "milestone"); }
   function handleEdit(entry: JournalEntry) { onRecord(entry.kind, entry); }
 
   return <div className={styles.journal}>
@@ -41,7 +43,8 @@ export function PetJournal({ pet, onProfile, onRemove, onPlan, onRecord, onErase
         <h2>{pet.name}</h2>
         <p>{pet.species === "cat" ? "Gato" : "Perro"} · {pet.breed}</p>
         {pet.birthday && <p>{ageLabel(pet.birthday)} · <time dateTime={pet.birthday}>{formatDay(pet.birthday)}</time></p>}
-        {lastWeight && <p><strong>{lastWeight} kg</strong> · {weights.length ? "Último registro" : "Peso del plan"}</p>}
+        {!pet.birthday && pet.details.age !== undefined && <p>{answerLabel("age", String(pet.details.age))}</p>}
+        {lastWeight && <p><strong>{lastWeight} kg</strong> · Último registro</p>}
         <div className={styles.tools}>
           <button className={styles.link} type="button" onClick={onProfile} aria-label={`Editar perfil de ${pet.name}`}><Pencil size={16} aria-hidden="true" /><span>Editar perfil</span></button>
           <button className="icon-button" type="button" onClick={onRemove} aria-label={`Eliminar a ${pet.name}`}><Trash2 size={17} aria-hidden="true" /></button>
@@ -54,28 +57,28 @@ export function PetJournal({ pet, onProfile, onRemove, onPlan, onRecord, onErase
     </aside>
     <div className={styles.log}>
       <div className={styles.tabs} role="group" aria-label={`Información de ${pet.name}`}>
-        {tabs.map((label, index) => <button type="button" value={index} key={label} aria-pressed={tab === index} onClick={handleTab}>{label}</button>)}
+        {tabs.map((label, index) => <button type="button" value={index} key={label} aria-pressed={tab === label} onClick={handleTab}>{label}</button>)}
       </div>
       <div className={styles.reveal} key={tab}>
-        {tab === 3 ? <>
+        {tab === "Perfil" ? <PetOverview pet={pet} upcoming={next} /> : tab === "Alimentación" ? <>
           <div className={styles.sectionTitle}>
             <h2>Su alimentación</h2>
             <Button compact className={styles.inline} type="button" onClick={onPlan} aria-label={plan ? "Recalcular paquetes" : "Empezar la guía"}><ArrowRight size={18} aria-hidden="true" /><span>{plan ? "Recalcular paquetes" : "Empezar la guía"}</span></Button>
           </div>
           {plan ? <div className={resultStyles.results}>
             <p className={styles.hint}>Datos del {feedingPlanDate.format(new Date(plan.calculatedAt))}. Si cambió su peso o su salud, actualizá el plan antes de elegir.</p>
-            <PetFeedingResult result={plan.result} days={plan.days} pet={pet} answers={answersFromPlans([plan])}
+            <PetFeedingResult result={plan.result} days={plan.days} pet={pet} answers={profileAnswers(pet)}
               savedDate={feedingPlanDate.format(new Date(plan.calculatedAt))} />
           </div> : <p className={styles.hint}>{pet.species === "dog" ? "Contanos sobre su actividad y su salud para estimar una porción y comparar opciones." : "Nuestro equipo te orienta para elegir la alimentación de tu gato."}</p>}
         </> : <>
-          {next?.due && tab < 2 && <p className={styles.reminder}><CalendarDays size={20} aria-hidden="true" /> Próximo control · {formatDay(next.due)} · {next.title}</p>}
+          {next?.due && tab !== "Productos" && <p className={styles.reminder}><CalendarDays size={20} aria-hidden="true" /> Próximo control · {formatDay(next.due)} · {next.title}</p>}
           <div className={styles.sectionTitle}>
             <h2>{sections[tab][0]}</h2>
             <Button compact className={styles.inline} type="button" onClick={handleNew} aria-label={sections[tab][2]}><Plus size={18} aria-hidden="true" /><span>{sections[tab][2]}</span></Button>
           </div>
           {!records.length ? <p className={styles.hint}>{sections[tab][1]}</p> :
             <ol className={styles.entries}>{records.map((entry) => <JournalRow key={entry.id} entry={entry} onEdit={handleEdit} onDelete={onErase} />)}</ol>}
-          {tab === 2 && <Link href="/productos" className={styles.browse}>Explorar productos <ArrowRight size={18} aria-hidden="true" /></Link>}
+          {tab === "Productos" && <Link href="/productos" className={styles.browse}>Explorar productos <ArrowRight size={18} aria-hidden="true" /></Link>}
         </>}
       </div>
     </div>

@@ -31,12 +31,15 @@ export function buildProductDetail(product: CatalogProduct, catalog: readonly Ca
   const listing = prepareCatalog([product]).listings[0];
   const categories = prepared.categories.filter((category) => listing.categoryIds.includes(category.id));
   const description: ProductCopyBlock[] = [];
+  const permits: ProductCopyBlock[] = [];
   const composition: ProductCopyBlock[] = [];
   for (const block of descriptionBlocks(product.editorial.fields.description)) {
     if (block.type === "table") {
       const previous = description.at(-1);
       if (previous?.type === "text" && /^(información nutricional|análisis|composición)/i.test(previous.text)) composition.push(description.pop()!);
       composition.push(block);
+    } else if (/^n[úu]mero de permiso\s*:\s*\S/i.test(block.text)) {
+      permits.push(block);
     } else description.push(block);
   }
   const first = description[0];
@@ -50,6 +53,7 @@ export function buildProductDetail(product: CatalogProduct, catalog: readonly Ca
     }),
     categories,
     description,
+    permits,
     composition,
     introduction: first?.type === "text" && first.text.length <= 220 ? first.text : null,
     ingredients: listing.ingredients,

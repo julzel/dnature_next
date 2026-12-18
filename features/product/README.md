@@ -34,12 +34,12 @@ review before new medical or nutritional claims are approved.
 
 The local `docs/SEO-GEO/catalog-products.md` source now supplies a clearly labeled
 reference profile: product type, species, life stages, sizes, chewing level, and
-selection cautions. Price stays immediately below the title, followed by the
+selection cautions. The description tab also shows the catalog objectives when available. Price stays immediately below the title, followed by the
 quantity field, add-to-cart action and cart link. Reference facts and native
 presentation controls follow. Selection cautions and the product inquiry link
 appear in the use/care guidance. The inquiry retains the selected presentation,
 quantity and availability through the shared product selection provider.
-Keyboard-accessible tabs group the description and profile, ingredients and composition, and use and care guidance. The original section fragments still open the corresponding tab.
+Keyboard-accessible tabs group the description and objectives, ingredients and composition, and use and care guidance with the product profile. The original section fragments still open the corresponding tab.
 The profile and cautions remain Server Components; only the profile is passed
 into the interactive selector as a rendered slot. The full source dataset never
 enters its client bundle.
@@ -47,7 +47,7 @@ enters its client bundle.
 `features/catalog/data/product-reference-bindings.json` links 87 inspected parent
 SKUs to exact source rows/names. No runtime title similarity is used. The generated
 reference retains all 141 source rows and the document/workbook hashes, but omits
-doses, frequency, health-benefit and breed claims, private comments, and source
+doses, frequency, breed lists, private comments, and source
 notes (only the explicit incomplete-diet qualification is retained). A source
 `No` for supervision or `Baja` for choking never becomes a safety
 assurance. A missing allergy field never means allergen-free. The profile is

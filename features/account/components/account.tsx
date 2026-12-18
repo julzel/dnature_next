@@ -1,5 +1,5 @@
 import { commerceConfig,staff } from "@/features/orders/server/config";
-import { GuidedFeeding } from "@/features/feeding/components/guided-feeding";
+import type { ReactNode } from "react";
 import { currentCustomer } from "../server/session";
 import { readHousehold } from "../server/household";
 import { Access } from "./access";
@@ -7,7 +7,7 @@ import { Dashboard } from "./dashboard";
 import { SessionGuard } from "./session-guard";
 import styles from "./account.module.css";
 
-export async function Account({ guide = false }: { guide?: boolean }) {
+export async function Account({ children }: { children?: ReactNode }) {
   let customer, data;
   try {
     customer = await currentCustomer();
@@ -21,6 +21,6 @@ export async function Account({ guide = false }: { guide?: boolean }) {
       </div>
     </div>;
   }
-  if (!customer || !data) return guide ? <GuidedFeeding /> : <Access />;
+  if (!customer || !data) return children ?? <Access />;
   return <><SessionGuard /><Dashboard commerce={commerceConfig().enabled} staff={staff(customer.id)} key={customer.id} customer={customer} initial={data} /></>;
 }

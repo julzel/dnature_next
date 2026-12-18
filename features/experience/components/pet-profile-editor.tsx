@@ -1,7 +1,9 @@
 import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import { useId, useState, type ChangeEvent, type FormEvent } from "react";
-import { today } from "@/features/account/model";
+import { parseDetails, today } from "@/features/account/model";
+import { ProfileFields } from "@/features/account/components/profile-fields";
+import type { PetDetails } from "@/features/feeding/lib/intake";
 import { Check } from "lucide-react";
 import { PetSpeciesImage } from "@/components/pet-species-image";
 import { getBreedArtwork, type PetSpecies } from "../data/pet-breeds";
@@ -13,7 +15,7 @@ import styles from "./pet-profile-editor.module.css";
 const speciesOptions = [{ id: "dog", label: "Perro" }, { id: "cat", label: "Gato" }] as const;
 
 export function PetProfileEditor({ pet, hasPlan, onSave, onCancel, account }: {
-  account?: { birthday: string | null; pending: boolean; save: (profile: Omit<PetProfile, "id"> & { birthday: string | null }) => void };
+  account?: { details: PetDetails; birthday: string | null; pending: boolean; save: (profile: Omit<PetProfile, "id"> & { birthday: string | null; details: PetDetails }) => void };
   pet: PetProfile | undefined;
   hasPlan: boolean;
   onSave?: (pet: PetProfile) => void;
@@ -23,10 +25,12 @@ export function PetProfileEditor({ pet, hasPlan, onSave, onCancel, account }: {
   const [name, setName] = useState(pet?.name ?? "");
   const [species, setSpecies] = useState<PetSpecies | "">(pet?.species ?? "");
   const [breed, setBreed] = useState(pet?.breed ?? "");
+  const [birthday, setBirthday] = useState(account?.birthday ?? "");
   const [error, setError] = useState("");
   const [breedError, setBreedError] = useState("");
   const changingIdentity = pet && (pet.species !== species || (breed && pet.breed !== breed));
 
+  function handleBirthday(event: ChangeEvent<HTMLInputElement>) { setBirthday(event.currentTarget.value); }
   function handleName(event: ChangeEvent<HTMLInputElement>) { setName(event.currentTarget.value); setError(""); }
 
   function handleSpecies(event: ChangeEvent<HTMLInputElement>) {
@@ -53,8 +57,15 @@ export function PetProfileEditor({ pet, hasPlan, onSave, onCancel, account }: {
       return;
     }
     if (account) {
-      const birthday = new FormData(event.currentTarget).get("birthday");
-      account.save({ name: trimmedName, species, breed: breed.trim(), birthday: birthday ? String(birthday) : null });
+      const form = new FormData(event.currentTarget);
+      const values = Object.fromEntries(form) as Record<string, string>;
+      if (account.details.meals === undefined && values.meals === "") delete values.meals;
+      const details = parseDetails(values);
+      if (!details.success) {
+        setError("Revisá los datos de la mascota antes de guardar.");
+        return;
+      }
+      account.save({ name: trimmedName, species, breed: breed.trim(), birthday: birthday || null, details: details.data });
       return;
     }
     let profile: PetProfile;
@@ -95,12 +106,14 @@ export function PetProfileEditor({ pet, hasPlan, onSave, onCancel, account }: {
       <label htmlFor={`${id}-name`}>Nombre de tu mascota</label>
       <Input id={`${id}-name`} name="petName" value={name} onChange={handleName} maxLength={60} autoComplete="off" required />
     </div>
-    {species && <BreedCombobox key={species} species={species} value={breed} onChange={handleBreed} error={breedError} />}
+    {species && <BreedCombobox key={`breed-${species}`} species={species} value={breed} onChange={handleBreed} error={breedError} />}
     {account && <div className={styles.field}>
       <label htmlFor={`${id}-birth`}>Fecha de nacimiento (opcional)</label>
-      <Input type="date" id={`${id}-birth`} name="birthday" min="1900-01-01" max={today()} defaultValue={account.birthday ?? ""} />
+      <Input type="date" id={`${id}-birth`} name="birthday" min="1900-01-01" max={today()} value={birthday} onChange={handleBirthday} />
     </div>}
-    {hasPlan && account && <p className={styles.notice}>Si cambiás la especie, la raza o la fecha de nacimiento, tendrás que actualizar su plan.</p>}
+    {account && species && <ProfileFields key={`details-${species}`} species={species} hasBirthday={!!birthday}
+      initial={pet?.species === species ? account.details : { weight: account.details.weight }} />}
+    {hasPlan && account && <p className={styles.notice}>Si cambiás datos que afectan la porción o los productos, tendrás que volver a calcular su plan.</p>}
     {hasPlan && !account && changingIdentity && <p className={styles.notice}>La especie o la raza cambiaron. Al guardar, podrás completar los datos de alimentación para obtener una nueva propuesta.</p>}
     {error && <p className={styles.notice} role="alert">{error}</p>}
     <div className={styles.actions}>

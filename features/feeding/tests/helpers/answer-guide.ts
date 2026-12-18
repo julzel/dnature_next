@@ -8,7 +8,8 @@ export async function choose(page: Page, name: string, value: string) {
   await page.getByRole("option", { name: label!, exact: true }).click();
 }
 export async function essentials(page: Page, id = "pet-1", weight = "20") {
-  await page.getByLabel("Edad en años", { exact: true }).fill("3");
+  const age = page.getByLabel("Edad en años", { exact: true });
+  if (await age.isEditable()) await age.fill("3");
   await page.getByLabel("Peso actual en kg").fill(weight);
   await choose(page, `${id}.lifeStage`, "adult");
   await choose(page, `${id}.neutered`, "yes");

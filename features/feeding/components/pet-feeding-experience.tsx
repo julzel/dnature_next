@@ -2,7 +2,7 @@ import { Button } from "@/components/button";
 import { useRef, useState } from "react";
 import { Drawer } from "@/components/drawer";
 import { PetProfileEditor } from "@/features/experience/components/pet-profile-editor";
-import type { PetProfile } from "@/features/experience/data/pet-profiles";
+import { MAX_PETS, type PetProfile } from "@/features/experience/data/pet-profiles";
 import { readFeedingPlans, saveFeedingPlans, type SavedFeedingPlan } from "../lib/saved-feeding-plans";
 import { FeedingWorkflow } from "./feeding-workflow";
 import { SavedPetPlans } from "./saved-pet-plans";
@@ -79,6 +79,12 @@ export function PetFeedingExperience({ pets }: { pets: PetProfile[] }) {
     const petId = addedPet.current;
     if (petId) {
       addedPet.current = null;
+      if (!showDashboard) {
+        const form = workspace.current?.querySelector("form");
+        form?.focus({ preventScroll: true });
+        form?.scrollIntoView({ block: "center" });
+        return;
+      }
       const row = document.getElementById(`saved-pet-${petId}`);
       row?.focus({ preventScroll: true });
       row?.scrollIntoView({ block: "nearest", behavior: "instant" });
@@ -106,16 +112,16 @@ export function PetFeedingExperience({ pets }: { pets: PetProfile[] }) {
     </div>}
     {!showDashboard ? <div key="workflow" ref={focusWorkspace}>
       <FeedingWorkflow key={JSON.stringify(pets)} pets={pets} savedPlans={currentPlans} onSave={handleSave} onShowPets={handleShowPets}
-        fromDashboard={false} />
+        onAddPet={pets.length < MAX_PETS ? handleAddPet : undefined} fromDashboard={false} />
     </div> : <div key="dashboard" ref={focusWorkspace}>
       <p className="sr-only" role="status">{notice}</p>
       <SavedPetPlans pets={pets} plans={currentPlans} onAdd={handleAddPet} onEditProfile={handleEditProfile} onEditFeeding={handleEditFeeding} />
+    </div>}
       <Drawer open={drawerOpen} title={title} eyebrow="Mis mascotas" onClose={handleDrawerClosed}>
         {editor?.type === "profile" && <PetProfileEditor pet={editor.pet}
           hasPlan={currentPlans.some(({ pet }) => pet.id === editor.pet?.id)} onSave={handleProfileSave} onCancel={handleRequestClose} />}
         {editor?.type === "feeding" && <FeedingWorkflow pets={[editor.pet]} savedPlans={currentPlans}
           onSave={handleFeedingSave} onShowPets={handleRequestClose} fromDashboard />}
       </Drawer>
-    </div>}
   </>;
 }

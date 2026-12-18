@@ -16,7 +16,7 @@ test("product details have crawlable content and presentation-specific inquiries
   const sku = await radios.first().inputValue();
   const tabs = page.getByRole("tablist", { name: "Información del producto" });
   const description = tabs.getByRole("tab", { name: "Descripción" });
-  const care = tabs.getByRole("tab", { name: "Uso y cuidados" });
+  const care = tabs.getByRole("tab", { name: "Usos y cuidados" });
   await expect(description).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tabpanel")).toHaveCount(1);
   await description.press("End");
@@ -40,13 +40,14 @@ test("product details have crawlable content and presentation-specific inquiries
   await expect(page.getByText("Supervisá su consumo.", { exact: true })).toBeVisible();
   await expect(page.getByText("Riesgo de atragantamiento indicado:")).toContainText("alto");
   expect(await page.locator('#product-precautions-title').evaluate((element) => Boolean(element.compareDocumentPosition(document.querySelector('a[href^="https://wa.me/"][href*="text="]')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-  await care.press("Home");
   const profile = page.getByRole("region", { name: "Perfil de referencia del producto", exact: true });
   await expect(profile).toContainText("Perros");
   await expect(profile).toContainText("Avanzada");
+  await care.press("Home");
+  await expect(profile).toBeHidden();
   await tabs.getByRole("tab", { name: "Ingredientes y composición" }).click();
   await expect(page).toHaveURL(/#ingredientes$/);
-  await expect(page.getByRole("heading", { name: "Ingredientes", exact: true })).toBeVisible();
+  await expect(page.getByRole("tabpanel", { name: "Ingredientes y composición" }).locator("p").first()).toBeVisible();
   await expect(page.getByRole("tabpanel")).toHaveCount(1);
   await care.click();
   await page.getByText("Sobre la información del producto", { exact: true }).click();
@@ -77,7 +78,7 @@ test("presentation controls support the keyboard and 200 percent text at a narro
       .map((element) => ({ element, size: parseFloat(getComputedStyle(element).fontSize) }));
     for (const { element, size } of text) element.style.fontSize = `${size * 2}px`;
   });
-  await page.getByRole("tab", { name: "Uso y cuidados" }).click();
+  await page.getByRole("tab", { name: "Usos y cuidados" }).click();
   const overflow = await page.evaluate(() => ({
     width: document.documentElement.scrollWidth,
     viewport: innerWidth,
@@ -110,7 +111,7 @@ test("the server response contains product HTML, metadata, and related links for
   const html = await response.text();
   expect(html).toContain("Oreja de res sin pelo deshidratada | DNAture");
   expect(html).toMatch(/<h1[^>]*>Oreja de res sin pelo deshidratada<\/h1>/);
-  expect(html).toMatch(/<h2[^>]*>Ingredientes<\/h2>/);
+  expect(html).toMatch(/id="ingredientes"[^>]*role="tabpanel"/);
   expect(html).toContain("Perfil orientativo del catálogo");
   expect(html).toContain("Supervisá su consumo");
   expect(html).not.toContain("Cantidad recomendada");

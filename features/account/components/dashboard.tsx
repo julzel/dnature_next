@@ -13,11 +13,11 @@ import { PetProfileEditor } from "@/features/experience/components/pet-profile-e
 import { MAX_PETS } from "@/features/experience/data/pet-profiles";
 import { FeedingWorkflow } from "@/features/feeding/components/feeding-workflow";
 import { FeedingResults } from "@/features/feeding/components/feeding-results";
-import { answersFromPlans } from "@/features/feeding/lib/saved-feeding-plans";
+import type { FeedingAnswers, FeedingKey } from "@/features/feeding/data/questions";
 import type { QuoteRequest } from "@/features/feeding/lib/intake";
 import feeding from "@/features/feeding/components/feeding.module.css";
 import { submitAuth } from "../auth-client";
-import { ageInMonths, petIdentity, type Household, type Customer, type Command, type Kind, type JournalEntry } from "../model";
+import { parseDetails, profileAnswers, profileDetails, petIdentity, type Household, type Customer, type Command, type Kind, type JournalEntry } from "../model";
 import { saveChange } from "../server/actions";
 import { CustomerForm } from "./customer-form";
 import { PetJournal } from "./pet-journal";
@@ -68,6 +68,7 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
   }
   function handleGuide() { navigate("guide"); }
   function handleReturn() { navigate("home"); }
+  function handleAddAnother() { setView("home"); handleNew(); }
 
   async function change(command: Command, message: string) {
     if (pending) return false;
@@ -104,8 +105,18 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
     if (panel === "erase" && entry) void change({ type: "erase", id: pet.id, entryId: entry.id }, "Registro eliminado.");
     if (panel === "remove") void change({ type: "remove", id: pet.id }, "Perfil eliminado.");
   }
-  async function handleQuote(request: QuoteRequest) {
-    if (await change({ type: "plan", request }, "")) navigate("result");
+  async function handleProgress(values: FeedingAnswers, keys: readonly FeedingKey[]) {
+    const parsed = parseDetails(values, `${pet.id}.`, keys);
+    if (!parsed.success) {
+      setError("Revisá los datos del perfil antes de continuar.");
+      return false;
+    }
+    const current = profileDetails(pet);
+    if (keys.every(key => parsed.data[key] === undefined || parsed.data[key] === current[key])) return true;
+    return change({ type: "details", id: pet.id, details: parsed.data }, "Datos del perfil guardados.");
+  }
+  async function handleQuote(days: QuoteRequest["days"]) {
+    if (await change({ type: "plan", id: pet.id, days }, "")) navigate("result");
   }
   async function handleLogout() {
     if (pending) return;
@@ -120,20 +131,15 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
 
   if (view !== "home" && pet) {
     const plans = pet.plan ? [pet.plan] : [];
-    const answers = answersFromPlans(plans);
-    if (pet.birthday && pet.species === "dog") {
-      const years = ageInMonths(pet.birthday) / 12;
-      if (years <= 30) answers[`${pet.id}.age`] = String(+years.toFixed(2));
-    }
-    const weight = pet.entries.find((entry) => entry.kind === "weight");
-    if (weight && (!pet.plan || weight.date >= pet.plan.calculatedAt.slice(0, 10))) answers[`${pet.id}.weight`] = weight.title;
+    const answers = profileAnswers(pet);
     return <div className={feeding.page}>
       <button className={styles.link} type="button" onClick={handleReturn} disabled={pending}><ArrowLeft size={18} aria-hidden="true" /> Mi manada</button>
       {view === "result" && pet.plan ?
-        <FeedingResults plans={plans} freshIds={[pet.id]} pets={[petIdentity(pet)]} answers={answersFromPlans(plans)} headingRef={heading}
+        <FeedingResults plans={plans} freshIds={[pet.id]} pets={[petIdentity(pet)]} answers={answers} headingRef={heading}
           onEdit={handleGuide} onEditAllergies={handleGuide} onShowPets={handleReturn} /> :
-        <FeedingWorkflow pets={[petIdentity(pet)]} savedPlans={plans} account={{ initial: { ...answers, days: String(pet.plan?.days ?? 28) }, quote: handleQuote }}
-          onShowPets={handleReturn} fromDashboard={false} />}
+        <FeedingWorkflow pets={[petIdentity(pet)]} savedPlans={plans} account={{ initial: { ...answers, days: String(pet.plan?.days ?? 28) }, derivedAge: !!pet.birthday, save: handleProgress, quote: handleQuote }}
+          onAddPet={pets.length < MAX_PETS ? handleAddAnother : undefined} onShowPets={handleReturn} fromDashboard={false} />}
+      {notice && <p role="status">{notice}</p>}
       {error && <p className={feeding.notice} role="alert">{error}</p>}
     </div>;
   }
@@ -181,7 +187,7 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
     <Drawer open={!!panel} onClose={handleClose} eyebrow="Mi DNAture" title={panel ? titles[panel] : "Mi DNAture"}>
       {panel === "customer" && <CustomerForm customer={user} onSave={handleSavedCustomer} />}
       {(panel === "new" || panel === "profile") && <PetProfileEditor pet={panel === "new" ? undefined : petIdentity(pet)} hasPlan={panel === "profile" && !!pet?.plan}
-        account={{ birthday: panel === "new" ? null : pet.birthday, pending, save: handleSavePet }} onCancel={handleClose} />}
+        account={{ birthday: panel === "new" ? null : pet.birthday, details: panel === "new" ? {} : profileDetails(pet), pending, save: handleSavePet }} onCancel={handleClose} />}
       {panel === "record" && <JournalForm pet={pet} pending={pending} initial={entry} kind={kind} onSave={handleSaveEntry} />}
       {(panel === "erase" || panel === "remove") && <>
         <p>{panel === "erase" ? `Vas a borrar «${entry?.title}» de su historia.` : "Se eliminarán su perfil, su propuesta y todos sus registros."} Esta acción no se puede deshacer.</p>

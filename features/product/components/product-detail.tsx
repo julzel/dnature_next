@@ -1,7 +1,7 @@
 import { ProductTabSection } from "./product-tab-section";
 import { ProductTabs } from "./product-tabs";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, PawPrint } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { SectionEyebrow } from "@/components/section-eyebrow";
@@ -42,23 +42,20 @@ export function ProductDetail({ product }: { product: ProductDetailData }) {
       </div>
       <ProductTabs tabs={[
         { id: "detalles", label: "Descripción", content: (
-          <ProductTabSection titleId="product-information-title" eyebrow="En detalle" title="Conocé el producto">
+          <ProductTabSection>
             {product.description.length ? <ProductDescription blocks={product.description} /> : <p>Consultanos para conocer más sobre este producto.</p>}
-            {product.reference && <section aria-labelledby="product-suitability-title">
-              <h3 id="product-suitability-title">¿Para quién está indicado?</h3>
-              <ProductProfile reference={product.reference} />
+            {(product.reference?.objectives || product.reference?.specificObjectives) && <section aria-labelledby="product-objectives">
+              <h3 id="product-objectives">Objetivos</h3>
+              <ul className={styles.objectives} role="list">
+                {product.reference.objectives && <li><PawPrint size={16} aria-hidden="true" />{product.reference.objectives}</li>}
+                {product.reference.specificObjectives && <li><PawPrint size={16} aria-hidden="true" />{product.reference.specificObjectives}</li>}
+              </ul>
             </section>}
-            <details className={styles.sourceDetails}>
-              <summary>Identificación del producto</summary>
-              <dl className={styles.facts}>
-                <div><dt>SKU del producto</dt><dd>{product.sku}</dd></div>
-                {product.categories.length > 0 && <div><dt>Categorías</dt><dd>{product.categories.map((item, index) => <span key={item.id}>{index > 0 && " · "}<Link href={categoryPath(item)} prefetch={false}>{item.label}</Link></span>)}</dd></div>}
-              </dl>
-            </details>
+            {product.permits.length > 0 && <ProductDescription blocks={product.permits} />}
           </ProductTabSection>
         ) },
         { id: "ingredientes", label: "Ingredientes y composición", content: (
-          <ProductTabSection titleId="product-ingredients-title" eyebrow="Composición" title="Ingredientes">
+          <ProductTabSection>
             <p>{product.ingredients || "Consultanos para confirmar la lista de ingredientes de esta presentación."}</p>
             {product.composition.length > 0 && <div className={styles.composition}>
               <h3>Composición publicada</h3>
@@ -66,8 +63,9 @@ export function ProductDetail({ product }: { product: ProductDetailData }) {
             </div>}
           </ProductTabSection>
         ) },
-        { id: "uso-y-cuidados", label: "Uso y cuidados", content: (
-          <ProductTabSection titleId="product-guidance-title" eyebrow="Uso y cuidados" title="Elegir con información también es cuidar.">
+        { id: "uso-y-cuidados", label: "Usos y cuidados", content: (
+          <ProductTabSection>
+            {product.reference && <ProductProfile reference={product.reference} />}
             {product.reference && <ProductPrecautions reference={product.reference} />}
             <ProductInquiryLink name={product.name} url={canonicalUrl(product.path)} />
             <dl className={styles.usageFacts}>

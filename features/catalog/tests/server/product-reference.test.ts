@@ -37,7 +37,10 @@ test("the import retains useful cautions without publishing source doses or safe
   assert.equal(senior.chokingRisk, null);
   assert.equal(source.rows.find((row) => row.row === 100)!.reference.complementary, true);
   assert.equal(source.rows.find((row) => row.row === 38)!.reference.kind, "Base alimenticia");
-  assert.doesNotMatch(JSON.stringify(source), /1g por cada 10kg|arandanos|Sophia|Alimentación completa y balanceada|Border Collie/);
+  const bazo = source.rows.find(row => row.row === 7)?.reference;
+  assert.equal(bazo?.objectives, "Aporte de hierro y proteínas");
+  assert.match(bazo?.specificObjectives ?? "", /Razas activas o de trabajo/);
+  assert.doesNotMatch(JSON.stringify(source), /1g por cada 10kg|arandanos|Sophia|Border Collie/);
 });
 
 test("malformed source rows fail explicitly instead of losing restrictions", () => {

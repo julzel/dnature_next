@@ -14,6 +14,7 @@ export type ProductDetail = {
   images: ProductImage[];
   categories: CatalogCategory[];
   description: ProductCopyBlock[];
+  permits: ProductCopyBlock[];
   introduction: string | null;
   composition: ProductCopyBlock[];
   ingredients: string;

@@ -164,3 +164,22 @@ test("shared selects validate required answers and searchable pet switching hand
   await expect(page.getByLabel("Peso actual en kg")).toHaveValue("");
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("add another pet from review without losing the first pet's answers", async ({ page }) => {
+  await seed(page);
+  await page.getByRole("button", { name: "Conozcámoslos mejor" }).click();
+  await answer(page);
+  await expect(page.getByText("600 g", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Agregar otra mascota" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Gato", { exact: true }).check();
+  await dialog.getByLabel("Nombre de tu mascota").fill("Milo");
+  await dialog.getByRole("combobox", { name: "Raza" }).focus();
+  await page.getByRole("option", { name: /Mestizo/ }).first().click();
+  await dialog.getByRole("button", { name: "Guardar perfil" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole("heading", { name: "Un camino para Milo" })).toBeVisible();
+  await page.getByRole("button", { name: "Revisar sus datos" }).click();
+  await page.getByRole("tab", { name: /Luna/ }).click();
+  await expect(page.getByRole("article", { name: "Información de Luna" })).toContainText("20 kg");
+});

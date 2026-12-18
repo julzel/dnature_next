@@ -2,6 +2,8 @@
 export type ProductReference = {
   sourceRow: number;
   kind: string;
+  objectives: string | null;
+  specificObjectives: string | null;
   species: ("dog" | "cat")[];
   lifeStages: string[];
   sizes: string[];

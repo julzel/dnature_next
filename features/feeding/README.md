@@ -7,8 +7,10 @@ moves through Datos esenciales, Su día a día, and Últimos detalles beside a
 sticky profile. Users can switch pets, review/edit the complete profiles, and
 then request the daily portion and four independently priced alternatives.
 Guest answers and the current step persist per tab, bound to each pet identity.
-Signed-in customers start from an individual profile and can reuse recorded
-age and weight. The server stores their completed proposal with their pet.
+Signed-in customers start from the saved profile. Each submitted step
+updates the pet even before a quote is requested. The server resolves the
+selected pet by ID and calculates from its profile and latest journal weight.
+The proposal stores the inputs used at calculation time.
 Meals per day are optional: a blank answer returns no per-meal breakdown. Cats have a direct review
 path without being assigned a dog's formula.
 

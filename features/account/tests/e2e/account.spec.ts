@@ -2,7 +2,8 @@ import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { PET_STORAGE_KEY } from "@/features/experience/data/pet-storage";
 import { completePet } from "@/features/experience/tests/helpers/complete-pet";
-import { answer } from "@/features/feeding/tests/helpers/answer-guide";
+import { DRAFT_KEY } from "@/features/feeding/lib/intake";
+import { answer, choose } from "@/features/feeding/tests/helpers/answer-guide";
 
 async function createAccount(page: Page) {
   const email = `${randomUUID()}@example.test`;
@@ -102,6 +103,7 @@ test("a customer's profile, journal and feeding plan survive sign-out and stay p
   await button("Ver mis mascotas").click();
   const secondTab = await page.context().newPage();
   await secondTab.goto("/mi-dnature");
+  await secondTab.getByRole("button", { name: "Su historia" }).click();
   await expect(secondTab.getByText("Le gustó")).toBeVisible();
   await button("Cerrar sesión").click();
   await expect(page.getByLabel("Correo electrónico")).toBeVisible();
@@ -118,6 +120,7 @@ test("a customer's profile, journal and feeding plan survive sign-out and stay p
   await other.getByLabel("Correo electrónico").fill(email);
   await other.getByLabel("Contraseña", { exact: true }).fill("Clave de prueba 2026");
   await other.getByRole("button", { name: "Iniciar sesión" }).click();
+  await other.getByRole("button", { name: "Su historia" }).click();
   await expect(other.getByText("Le gustó")).toBeVisible();
   await other.getByRole("button", { name: "Mi perfil" }).click();
   await expect(other.getByLabel("Localidad")).toHaveValue("San José");
@@ -155,6 +158,9 @@ test("guest profiles transfer only after confirmation, preserving the shared car
   await dialog.getByLabel("Fecha de nacimiento").fill("2022-03-10");
   await button("Guardar perfil").click();
   await expect(dialog).toBeHidden();
+  await expect(button("Perfil")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { name: "Perfil de Sol" })).toBeVisible();
+  await button("Su historia").click();
   await button("Agregar registro").click();
   await dialog.getByLabel("Tipo de registro").selectOption("weight");
   await dialog.getByLabel("Peso en kg").fill("20");
@@ -182,4 +188,46 @@ test("guest profiles transfer only after confirmation, preserving the shared car
   await select.selectOption({ index: 1 });
   await button("Guardar registro").click();
   await expect(page.getByRole("link", { name: "Ver producto", exact: true })).toHaveAttribute("href", /^\/producto\//);
+});
+
+test("Perfil imports partial answers and shares edits with the journal and guide before a quote", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto("/mi-dnature");
+  await page.evaluate(({ storage, draft }) => {
+    const pet = { id: "pet-1", name: "Lía", species: "dog", breed: "Beagle" };
+    localStorage.setItem(storage, JSON.stringify({ version: 1, pets: [pet] }));
+    sessionStorage.setItem(draft, JSON.stringify({
+      "pet-1._identity": JSON.stringify(pet), "pet-1.age": "5", "pet-1.health": "condition",
+      "pet-1.weight": "11", _step: "1",
+    }));
+  }, { storage: PET_STORAGE_KEY, draft: DRAFT_KEY });
+  await createAccount(page);
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  const dialog = page.getByRole("dialog");
+  await button("Guardar en mi cuenta").click();
+  await expect(page.getByText("Tiene una condición o tratamiento", { exact: true })).toBeVisible();
+  await button("Editar perfil de Lía").click();
+  await expect(dialog.getByLabel("Edad en años", { exact: true })).toHaveValue("5");
+  await dialog.getByLabel("Peso actual en kg").fill("12.5");
+  await choose(page, "activity", "calm");
+  await choose(page, "allergyStatus", "yes");
+  await button("Guardar perfil").click();
+  await expect(dialog).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole("figure")).toContainText("+1.5 kg");
+  await expect(page.getByText("Tranquila", { exact: true })).toBeVisible();
+  await button("Crear su plan").click();
+  const age = page.getByLabel("Edad en años", { exact: true });
+  const id = (await age.getAttribute("name"))!.split(".")[0];
+  await expect(page.getByLabel("Peso actual en kg")).toHaveValue("12.5");
+  await age.fill("6");
+  await choose(page, id + ".lifeStage", "adult");
+  await choose(page, id + ".neutered", "yes");
+  await button("Continuar").click();
+  await expect(page.locator(`select[name="${id}.activity"]`)).toHaveValue("calm");
+  await page.goto("/mis-mascotas");
+  await expect(page.locator("dd").filter({ hasText: "6 años" })).toBeVisible();
+  await expect(page.getByText("Tiene una condición o tratamiento", { exact: true })).toBeVisible();
+  await expect(button("Crear su plan")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

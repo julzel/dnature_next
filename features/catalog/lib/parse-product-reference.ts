@@ -12,7 +12,7 @@ function meaningful(value: string): string | null {
   return /^(sin dato|n\/a)$/i.test(value) ? null : value;
 }
 
-/** Import only descriptive fields. Doses, benefits, breed claims and private comments stay in the source. */
+/** Import only descriptive fields. Doses, breed lists and private comments stay in the source. */
 export function parseProductReference(markdown: string): CatalogReferenceRow[] {
   markdown = markdown.replace(/\r\n/g, "\n");
   const rows: CatalogReferenceRow[] = [];
@@ -52,6 +52,8 @@ export function parseProductReference(markdown: string): CatalogReferenceRow[] {
     const complementary = /no es una dieta completa/i.test(field("NOTA"));
     const reference: ProductReference = {
       sourceRow: row,
+      objectives: meaningful(field("Objetivos")),
+      specificObjectives: meaningful(field("Objetivos especificos para la raza")),
       kind: complementary ? "Complemento alimenticio" : kind,
       species,
       lifeStages: validate(field("Etapa").split("-").map((value) => value.trim()), ["Cachorro", "Adulto", "Senior"], "life stage"),

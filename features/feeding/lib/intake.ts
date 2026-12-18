@@ -12,6 +12,16 @@ const dogSchema = z.object({
   behavior: z.enum(["unknown", "calm", "anxious", "training", "destructive", "energetic", "other"]),
   brachycephaly: z.enum(["yes", "no", "unknown"]), meals: z.number().int().min(1).max(4).nullable().default(null),
 }).strict();
+// Profiles can be filled in gradually. Only a quote requires a complete intake.
+export const petDetailsSchema = dogSchema
+  .omit({ id: true, name: true, species: true, breed: true })
+  .extend({
+    meals: dogSchema.shape.meals.removeDefault(),
+    weight: z.number().min(.01).max(200).multipleOf(.01),
+  })
+  .partial();
+export type PetDetails = z.infer<typeof petDetailsSchema>;
+
 export const feedingPetSchema = z.discriminatedUnion("species", [dogSchema, z.object({ id: z.string().trim().min(1).max(100), name: z.string().trim().min(1).max(60), species: z.literal("cat"), breed: z.string().trim().min(1).max(100) }).strict()]);
 export const quoteRequestSchema = z.object({
   days: z.union([z.literal(14), z.literal(28)]),
