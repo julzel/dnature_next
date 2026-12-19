@@ -1,5 +1,21 @@
 # Preguntas frecuentes
 
+## Customer guide proposal
+
+The [Spanish review and full index](organizacion.md) groups the current FAQ by
+customer task. [The ordered map](data/customer-guide.json) references existing
+question IDs. Each task opens its `answer_id` directly. Optional `details` belong
+to that task, while `related` and `paths` reuse answers from elsewhere. Only
+identical answers with matching sources and links may use `duplicate_of`.
+
+`findGuideAnswer` in [the draft lookup](lib/customer-guide.ts) resolves a known
+question, label or alternate phrase. An unknown phrase returns `undefined`.
+Neither the FAQ page nor the interactive demo imports the draft. Run
+`node --import tsx --test features/faq/tests/server/customer-guide.test.ts`
+to check coverage, destinations and phrase collisions after edits.
+
+## Public FAQ
+
 The public FAQ contains 70 questions in seven topics. The December 2026
 review of `Preguntas frecuentes.pdf` revised 56 existing entries and added
 five. Entries marked `faq_pdf_revision` reflect this review. A null

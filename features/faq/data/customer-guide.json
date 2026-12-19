@@ -1,0 +1,377 @@
+{
+  "locale": "es-CR",
+  "topics": [
+    {
+      "id": "elegir",
+      "label": "Elegir la comida",
+      "tasks": [
+        {
+          "label": "¿Con cuál receta empiezo?",
+          "answer_id": "complete-vs-mezclas",
+          "details": [
+            { "answer_id": "dietas-balanceadas-completas", "label": "¿Es una dieta completa?" },
+            { "answer_id": "alimentacion-diaria", "label": "¿Puede comerla todos los días?" }
+          ],
+          "related": ["gatos-pueden-comer", "alergias-intolerancias", "saber-cuanto-necesita"],
+          "aliases": ["qué compro por primera vez", "cuál es la diferencia entre Complete y WILD"]
+        },
+        {
+          "label": "¿Cuál receta es para mi gato?",
+          "answer_id": "gatos-pueden-comer",
+          "details": [
+            { "answer_id": "diferencia-perros-gatos", "label": "¿Por qué los perros y los gatos comen distinto?" }
+          ],
+          "related": ["transicion-gato-concentrado", "suplementos-para-gatos"],
+          "aliases": ["tienen para gatos", "comida para gatos", "mi gato puede comer lo mismo que mi perro"]
+        },
+        {
+          "label": "¿Qué puede comer mi cachorro o gatito?",
+          "answer_id": "cachorros-y-gatitos",
+          "details": [
+            { "answer_id": "edad-peso-dieta-cruda", "label": "¿Desde qué edad puede comer crudo mi perro?" }
+          ],
+          "related": ["frecuencia-perros-gatos"]
+        },
+        {
+          "label": "¿Y si mi mascota ya es mayor?",
+          "answer_id": "mascotas-senior",
+          "related": ["factores-de-la-racion", "planes-personalizados"],
+          "aliases": ["perro viejito", "gato mayor", "senior"]
+        },
+        {
+          "label": "¿Qué ingredientes trae cada receta?",
+          "answer_id": "ingredientes-de-las-dietas",
+          "details": [
+            { "answer_id": "contienen-huesos", "label": "¿Trae huesos?", "aliases": ["huesos"] },
+            { "answer_id": "contienen-visceras", "label": "¿Trae órganos?", "aliases": ["vísceras", "órganos"] }
+          ],
+          "related": ["alergias-intolerancias", "cocinar-dieta"]
+        },
+        {
+          "label": "¿Qué proteínas puedo elegir?",
+          "answer_id": "proteinas-disponibles",
+          "details": [
+            { "answer_id": "elegir-proteina", "label": "¿Puedo escoger la proteína de la receta?" }
+          ],
+          "related": ["alergias-intolerancias", "rotar-proteinas"]
+        },
+        {
+          "label": "¿En qué se diferencia del concentrado?",
+          "answer_id": "natural-vs-concentrado",
+          "details": [
+            { "answer_id": "que-es-alimentacion-natural", "label": "¿Qué es la alimentación natural?" },
+            { "answer_id": "natural-vs-barf", "label": "¿Es lo mismo que BARF?", "aliases": ["BARF", "qué es BARF"] }
+          ],
+          "related": ["costo-vs-concentrado", "como-hacer-transicion"]
+        }
+      ]
+    },
+    {
+      "id": "porciones",
+      "label": "Porciones y horarios",
+      "tasks": [
+        {
+          "label": "¿Cuánto le doy al día?",
+          "answer_id": "saber-cuanto-necesita",
+          "details": [
+            { "answer_id": "calculo-racion", "label": "¿Cómo calculan la ración de mi perro?" }
+          ],
+          "related": ["cantidad-diaria", "costo-alimentacion", "presentaciones-pequenas"],
+          "aliases": ["porción", "cuánto le doy", "cuánto le doy a mi perro", "cuánto le doy a mi gato", "cuántos gramos al día"]
+        },
+        {
+          "label": "¿Cuánto le sirvo en cada comida?",
+          "answer_id": "cantidad-diaria",
+          "related": ["frecuencia-perros-gatos", "descongelar-correctamente"],
+          "aliases": ["cómo divido la porción", "por comida o por día", "cuánto le pongo en el plato"]
+        },
+        {
+          "label": "¿Cuántas veces al día le doy de comer?",
+          "answer_id": "frecuencia-perros-gatos",
+          "related": ["cantidad-diaria", "cachorros-y-gatitos"],
+          "aliases": ["cuántas veces al día", "cuántas comidas", "cada cuánto le doy de comer"]
+        },
+        {
+          "label": "¿Cuándo tengo que ajustar la porción?",
+          "answer_id": "factores-de-la-racion",
+          "details": [
+            { "answer_id": "sobrepeso", "label": "¿Y si tiene sobrepeso?", "aliases": ["sobrepeso"] },
+            { "answer_id": "mascotas-esterilizadas", "label": "¿Qué cambia después de esterilizar?", "aliases": ["lo castraron", "está esterilizada"] }
+          ],
+          "related": ["planes-personalizados"]
+        }
+      ]
+    },
+    {
+      "id": "comprar",
+      "label": "Comprar y pagar",
+      "tasks": [
+        {
+          "label": "¿Cuánto me va a costar la comida?",
+          "answer_id": "costo-alimentacion",
+          "details": [
+            { "answer_id": "costo-vs-concentrado", "label": "¿Por qué puede costar más que el concentrado?" },
+            { "answer_id": "descuentos-cantidad", "label": "¿Hay descuentos por cantidad?", "aliases": ["descuentos"] }
+          ],
+          "related": ["saber-cuanto-necesita", "costo-envio"],
+          "aliases": ["cuánto cuesta", "precio de la comida", "presupuesto"]
+        },
+        {
+          "label": "¿En qué tamaños viene?",
+          "answer_id": "presentaciones-pequenas",
+          "related": ["saber-cuanto-necesita", "duracion-refrigeracion"],
+          "aliases": ["paquetes pequeños", "presentaciones", "tamaño del paquete"]
+        },
+        {
+          "label": "¿Cómo hago mi pedido?",
+          "answer_id": "hacer-pedido",
+          "details": [
+            { "answer_id": "anticipacion-pedido", "label": "¿Con cuánta anticipación tengo que pedir?", "aliases": ["hasta qué hora puedo pedir"] }
+          ],
+          "related": ["zonas-entrega", "retiro-de-pedido", "metodos-de-pago"],
+          "aliases": ["cómo compro", "dónde hago el pedido"]
+        },
+        {
+          "label": "¿Cómo pago?",
+          "answer_id": "metodos-de-pago",
+          "aliases": ["pago", "cómo puedo pagar", "aceptan tarjeta", "puedo pagar por SINPE"]
+        },
+        {
+          "label": "¿Puedo cambiar mi pedido?",
+          "answer_id": "cambios-pedido",
+          "related": ["no-estoy-en-casa"],
+          "aliases": ["me equivoqué en el pedido", "quiero cambiar mi pedido"]
+        },
+        {
+          "label": "¿Puedo programar el próximo pedido?",
+          "answer_id": "pedidos-recurrentes",
+          "related": ["anticipacion-pedido"],
+          "aliases": ["pedidos recurrentes", "quiero pedir todos los meses"]
+        }
+      ]
+    },
+    {
+      "id": "entrega",
+      "label": "Envío y retiro",
+      "tasks": [
+        {
+          "label": "¿Llegan a mi zona?",
+          "answer_id": "zonas-entrega",
+          "details": [
+            { "answer_id": "entregas-domicilio", "label": "¿Cómo coordino la entrega a domicilio?" }
+          ],
+          "related": ["costo-envio", "dias-entrega", "retiro-de-pedido"],
+          "aliases": ["hacen envíos", "entregan a domicilio", "cobertura"]
+        },
+        {
+          "label": "¿Cuánto cuesta el envío?",
+          "answer_id": "costo-envio",
+          "related": ["zonas-entrega", "retiro-de-pedido"],
+          "aliases": ["costo de envío", "cuánto cobran por llevarlo"]
+        },
+        {
+          "label": "¿Qué día me entregan?",
+          "answer_id": "dias-entrega",
+          "related": ["anticipacion-pedido", "no-estoy-en-casa", "almacenar-comida"],
+          "aliases": ["cuándo llega mi pedido", "días de entrega"]
+        },
+        {
+          "label": "¿Puedo recogerlo o mandar a alguien?",
+          "answer_id": "retiro-de-pedido",
+          "related": ["anticipacion-pedido", "almacenar-comida"],
+          "aliases": ["retiro en el local", "puedo enviar un repartidor"]
+        },
+        {
+          "label": "¿Y si no voy a estar en casa?",
+          "answer_id": "no-estoy-en-casa",
+          "related": ["cambios-pedido"],
+          "aliases": ["no puedo recibir el pedido", "puede recibirlo un vecino"]
+        }
+      ]
+    },
+    {
+      "id": "preparar",
+      "label": "Guardar, descongelar y servir",
+      "tasks": [
+        {
+          "label": "Me llegó el pedido. ¿Dónde lo guardo?",
+          "answer_id": "almacenar-comida",
+          "related": ["descongelar-correctamente", "comida-danada"],
+          "aliases": ["cómo guardo la comida", "refri o congelador", "ya me llegó el pedido"]
+        },
+        {
+          "label": "¿Cómo lo descongelo y cuánto tarda?",
+          "answer_id": "descongelar-correctamente",
+          "related": ["duracion-refrigeracion", "cantidad-diaria"],
+          "aliases": ["cómo descongelo", "cuánto tarda en descongelar", "cuándo lo saco del congelador"]
+        },
+        {
+          "label": "¿Cuánto dura en la refri?",
+          "answer_id": "duracion-refrigeracion",
+          "details": [
+            { "answer_id": "tiempo-descongelada", "label": "¿Cuánto dura en el congelador?", "aliases": ["cuánto dura congelada"] }
+          ],
+          "related": ["volver-a-congelar", "comida-danada"],
+          "aliases": ["cuánto dura descongelada", "cuánto dura en el refrigerador"]
+        },
+        {
+          "label": "¿Puedo volver a congelarlo?",
+          "answer_id": "volver-a-congelar",
+          "related": ["duracion-refrigeracion", "comida-danada"],
+          "aliases": ["puedo recongelar", "lo puedo congelar otra vez"]
+        },
+        {
+          "label": "¿Cómo sé si la comida se dañó?",
+          "answer_id": "comida-danada",
+          "related": ["duracion-refrigeracion"],
+          "aliases": ["huele raro", "cambió de color", "el empaque llegó roto"]
+        },
+        {
+          "label": "¿Puedo calentar la comida?",
+          "answer_id": "calentar-comida",
+          "related": ["cocinar-dieta", "descongelar-correctamente"],
+          "aliases": ["se la doy fría", "puedo entibiarla"]
+        },
+        {
+          "label": "¿Puedo cocinar esta receta?",
+          "answer_id": "cocinar-dieta",
+          "details": [
+            { "answer_id": "balance-dieta-cocinada", "label": "¿Qué pasa con los nutrientes al cocinar?" }
+          ],
+          "related": ["contienen-huesos", "calentar-comida"],
+          "aliases": ["cocinar", "puedo cocinar la comida"]
+        }
+      ]
+    },
+    {
+      "id": "cambio",
+      "label": "Cambiar de alimento",
+      "tasks": [
+        {
+          "label": "¿Cómo paso del concentrado a DNAture?",
+          "answer_id": "como-hacer-transicion",
+          "details": [
+            { "answer_id": "cambio-de-un-dia-para-otro", "label": "¿Puedo hacer el cambio de golpe?" }
+          ],
+          "related": ["transicion-gato-concentrado", "cantidad-diaria", "tiempo-de-adaptacion"],
+          "aliases": ["cómo hago el cambio", "cómo empiezo la transición", "primer plato"]
+        },
+        {
+          "label": "¿Cómo hago el cambio con mi gato?",
+          "answer_id": "transicion-gato-concentrado",
+          "related": ["gato-no-quiere-comer", "ayuno-en-gatos"],
+          "aliases": ["mi gato solo come concentrado", "transición para gatos"]
+        },
+        {
+          "label": "¿Puedo combinarlo con concentrado?",
+          "answer_id": "combinar-con-concentrado",
+          "related": ["como-hacer-transicion", "factores-de-la-racion"],
+          "aliases": ["puedo mezclar las dos comidas", "puedo mezclar con croquetas"]
+        },
+        {
+          "label": "¿Cuánto tarda en acostumbrarse?",
+          "answer_id": "tiempo-de-adaptacion",
+          "related": ["problemas-digestivos", "gato-no-quiere-comer"],
+          "aliases": ["cuánto dura la transición", "cuánto tarda en adaptarse"]
+        },
+        {
+          "label": "Mi gato rechaza la comida nueva. ¿Qué hago?",
+          "answer_id": "gato-no-quiere-comer",
+          "related": ["ayuno-en-gatos", "transicion-gato-concentrado"],
+          "aliases": ["mi gato rechaza la comida nueva", "mi gata rechaza la comida nueva", "mi gato no quiere comer la comida nueva", "mi gato no acepta la receta"]
+        },
+        {
+          "label": "¿Puedo alternar proteínas?",
+          "answer_id": "rotar-proteinas",
+          "related": ["proteinas-disponibles", "alergias-intolerancias"],
+          "aliases": ["puedo cambiar de proteína", "puedo variar los sabores"]
+        }
+      ]
+    },
+    {
+      "id": "salud",
+      "label": "Salud y asesoría",
+      "tasks": [
+        {
+          "label": "Mi gato dejó de comer. ¿Qué hago?",
+          "answer_id": "ayuno-en-gatos",
+          "related": ["gato-no-quiere-comer"],
+          "aliases": ["mi gato dejó de comer", "mi gata dejó de comer", "mi gato no quiere comer", "mi gato no come nada", "mi gato come mucho menos"]
+        },
+        {
+          "label": "¿Qué hago si tiene problemas digestivos?",
+          "answer_id": "problemas-digestivos",
+          "related": ["tiempo-de-adaptacion", "necesidades-especificas"],
+          "aliases": ["tiene diarrea", "está vomitando", "problemas de digestión"]
+        },
+        {
+          "label": "¿Cómo elijo si tiene alergias?",
+          "answer_id": "alergias-intolerancias",
+          "details": [
+            { "answer_id": "adaptar-alergias", "label": "¿Pueden adaptar la comida si mi perro tiene alergias de piel?" },
+            { "answer_id": "piel-y-pelaje", "label": "¿Cómo influye la alimentación en la piel y el pelo?", "aliases": ["piel y pelaje"] }
+          ],
+          "related": ["ingredientes-de-las-dietas", "necesidades-especificas"],
+          "aliases": ["alergias", "intolerancia alimentaria", "solo tolera una proteína"]
+        },
+        {
+          "label": "¿Y si mi perro tiene cristales en la orina?",
+          "answer_id": "cristales-estruvita",
+          "aliases": ["cristales de estruvita", "estruvita"]
+        },
+        {
+          "label": "Mi perro come tierra. ¿Qué hago?",
+          "answer_id": "come-tierra",
+          "aliases": ["mi perro come tierra"]
+        },
+        {
+          "label": "¿Necesita suplementos?",
+          "answer_id": "agregar-suplementos",
+          "details": [
+            { "answer_id": "suplementos-para-gatos", "label": "¿Mi gato necesita suplementos?", "aliases": ["suplementos para gatos"] },
+            { "answer_id": "espirulina", "label": "¿Puedo darle espirulina a mi perro?", "aliases": ["espirulina"] }
+          ],
+          "related": ["suplementos-articulaciones", "dietas-balanceadas-completas"]
+        },
+        {
+          "label": "¿Hay suplementos para las articulaciones?",
+          "answer_id": "suplementos-articulaciones",
+          "details": [
+            { "answer_id": "mejillon-labio-verde", "label": "¿Qué es el mejillón de labio verde?", "aliases": ["mejillón de labio verde"] }
+          ],
+          "aliases": ["suplementos para las articulaciones", "problemas articulares"]
+        },
+        {
+          "label": "¿Puedo pedir un plan personalizado?",
+          "answer_id": "planes-personalizados",
+          "details": [
+            { "answer_id": "necesidades-especificas", "label": "¿Preparan recetas a la medida?" },
+            { "answer_id": "costo-asesoria", "label": "¿Cuánto cuesta la asesoría?", "aliases": ["costo de la asesoría"] }
+          ],
+          "aliases": ["asesoría nutricional", "quiero un plan para mi mascota"]
+        }
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "label": "Es mi primera compra",
+      "answers": ["complete-vs-mezclas", "saber-cuanto-necesita", "costo-alimentacion", "hacer-pedido", "almacenar-comida", "descongelar-correctamente", "como-hacer-transicion", "cantidad-diaria"]
+    },
+    {
+      "label": "Ya recibí el pedido",
+      "answers": ["almacenar-comida", "descongelar-correctamente", "duracion-refrigeracion", "cantidad-diaria", "calentar-comida"]
+    },
+    {
+      "label": "Tengo un gato",
+      "answers": ["gatos-pueden-comer", "diferencia-perros-gatos", "saber-cuanto-necesita", "frecuencia-perros-gatos", "transicion-gato-concentrado", "gato-no-quiere-comer", "ayuno-en-gatos", "suplementos-para-gatos"]
+    },
+    {
+      "label": "Algo salió mal",
+      "answers": ["ayuno-en-gatos", "problemas-digestivos", "cristales-estruvita", "comida-danada", "volver-a-congelar", "no-estoy-en-casa", "cambios-pedido"]
+    }
+  ],
+  "duplicate_of": {
+    "cocinar-dietas-conservacion": "cocinar-dieta"
+  }
+}
