@@ -373,7 +373,7 @@ export function CheckoutForm({
             deliveryLabel={fields.zone === "outside" ? "Por cotizar" : "Elegí cómo recibirlo"}
           />
           <p className={styles.note}>
-            El IVA del 13% se suma al subtotal de productos.{" "}
+            El IVA del 13% se calcula después de aplicar los descuentos.{" "}
             {fields.fulfillment === "delivery" && fields.zone === "outside"
               ? "El total no incluye el envío fuera de la GAM; lo cotizaremos por WhatsApp."
               : "El envío se muestra por separado."}{" "}

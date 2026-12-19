@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "locale": "es-CR",
   "source_record": "features/faq/data/development-faq.json",
-  "editorial_note": "Based on the remote development FAQ. Selected answers were revised using the DNAture welcome guide, with physical PDF page evidence and exclusions recorded in docs/nutrition/DNAture_Welcome_Reference.json. Other answers, questions, topics and existing links were retained. The transition answer also links to its dedicated guide. Product labels and current availability still require confirmation; the guide is not independent clinical validation.",
+  "editorial_note": "Adapted from the development FAQ, the DNAture welcome guide and Preguntas frecuentes.pdf. See features/faq/README.md for source scope and editorial decisions.",
   "topics": [
     {
       "id": "alimentacion-natural",
@@ -27,12 +27,12 @@
     {
       "id": "pedidos-entregas",
       "label": "Pedidos y entregas",
-      "description": "Compra asistida, zonas, costo, cambios y recepción."
+      "description": "Pedidos, retiro en el local, zonas, costos y horarios de entrega."
     },
     {
       "id": "precios-planes",
       "label": "Precios y planes",
-      "description": "Costo estimado, presentaciones, asesoría y cálculo de ración."
+      "description": "Precios, métodos de pago, presentaciones, asesoría y cálculo de ración."
     },
     {
       "id": "gatos",
@@ -48,12 +48,17 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Es una forma de alimentar con ingredientes reales y seleccionados, dentro de una receta que debe considerar la especie, etapa de vida, tamaño, actividad y condición corporal de cada mascota.",
+          "text": "La alimentación natural usa ingredientes reales y seleccionados. La receta debe tener en cuenta la especie, raza, edad, tamaño, actividad, condición corporal y estado reproductivo de tu mascota, así como sus enfermedades, sensibilidades y preferencias.",
           "items": []
         },
         {
           "type": "paragraph",
           "text": "Que un alimento sea “natural” no garantiza por sí solo que sea completo. También importan la formulación, la inocuidad, la cantidad y que el producto sea adecuado para el animal que lo recibe.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Si preparás la comida en casa, pedí a un profesional en nutrición veterinaria que formule la receta y defina las cantidades y la frecuencia de las comidas.",
           "items": []
         }
       ],
@@ -63,7 +68,41 @@
       "sources": [],
       "links": [],
       "source_question_id": "que-es-alimentacion-natural",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
+    },
+    {
+      "id": "edad-peso-dieta-cruda",
+      "topic_id": "alimentacion-natural",
+      "question": "¿A partir de qué edad o peso pueden comer dieta natural cruda los perros?",
+      "answer_blocks": [
+        {
+          "type": "paragraph",
+          "text": "La edad y el peso por sí solos no bastan para elegir una dieta cruda. Consultá con tu veterinario antes de ofrecerla. Si es cachorro, verificá que la receta esté formulada para el crecimiento.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Los alimentos crudos pueden contener microorganismos dañinos para animales y personas. Los CDC desaconsejan las dietas crudas para mascotas.",
+          "items": []
+        }
+      ],
+      "search_terms": [
+        "cachorro",
+        "edad mínima"
+      ],
+      "sources": [
+        {
+          "label": "WSAVA: dietas crudas para mascotas",
+          "url": "https://wsava.org/wp-content/uploads/2021/04/Raw-Meat-Based-Diets-for-Pets_WSAVA-Global-Nutrition-Toolkit.pdf"
+        },
+        {
+          "label": "CDC: seguridad de los alimentos para mascotas",
+          "url": "https://www.cdc.gov/healthy-pets/about/pet-food-safety.html"
+        }
+      ],
+      "links": [],
+      "source_question_id": null,
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "natural-vs-barf",
@@ -77,7 +116,7 @@
         },
         {
           "type": "paragraph",
-          "text": "En cualquier modalidad, una mezcla de ingredientes no se vuelve completa automáticamente. Debe estar formulada para la especie y etapa de vida correspondientes.",
+          "text": "En cualquier modalidad, una mezcla de ingredientes no se vuelve completa automáticamente. Debe estar formulada para la especie y etapa de vida correspondientes. Ajustá la cantidad y la frecuencia según el peso, la actividad y la salud de tu mascota.",
           "items": []
         },
         {
@@ -106,7 +145,7 @@
       ],
       "links": [],
       "source_question_id": "natural-vs-barf",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "dietas-balanceadas-completas",
@@ -115,7 +154,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "La guía de DNAture presenta Complete como una base alimentaria completa y distingue una versión formulada para gatos. Consultá la etiqueta o ficha de cada receta para confirmar su declaración nutricional, especie y etapa de vida.",
+          "text": "La guía de DNAture presenta Complete como una base alimentaria completa y balanceada y distingue una versión formulada para gatos. Consultá la etiqueta o ficha de cada receta para confirmar su declaración nutricional, especie y etapa de vida.",
           "items": []
         },
         {
@@ -135,7 +174,7 @@
       ],
       "links": [],
       "source_question_id": "dietas-balanceadas-completas",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "natural-vs-concentrado",
@@ -144,7 +183,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Se diferencian principalmente en ingredientes, humedad, procesamiento, presentación y conservación. El concentrado suele ser seco y estable a temperatura ambiente; muchas dietas naturales tienen mayor humedad y requieren refrigeración o congelación.",
+          "text": "Se diferencian principalmente en ingredientes, humedad, procesamiento, presentación y conservación. El concentrado, también llamado pellet o croqueta, suele ser seco y estable a temperatura ambiente; muchas dietas naturales tienen mayor humedad y requieren refrigeración o congelación.",
           "items": []
         },
         {
@@ -159,7 +198,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "natural-vs-concentrado",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "alimentacion-diaria",
@@ -168,7 +207,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Sí, cuando el producto está formulado como dieta completa para su especie y etapa de vida y la ración se ajusta a sus necesidades. Los productos complementarios, suplementos y mezclas complementarias no sustituyen por sí solos una dieta completa.",
+          "text": "Sí, cuando el producto está formulado como dieta completa para su especie y etapa de vida y la ración se ajusta a sus necesidades y sensibilidades alimentarias. Los productos complementarios, suplementos y mezclas complementarias no sustituyen por sí solos una dieta completa.",
           "items": []
         }
       ],
@@ -178,7 +217,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "alimentacion-diaria",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "combinar-con-concentrado",
@@ -187,7 +226,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "La combinación y las cantidades dependen de la dieta completa, la tolerancia y las necesidades de tu mascota. Consultá con su veterinario antes de modificar la alimentación, especialmente si existe una enfermedad, alergia o dieta terapéutica.",
+          "text": "Podés combinarlos si tu mascota los tolera y las porciones se ajustan a su plan. Revisá con su veterinario el aporte total de calorías, vitaminas y minerales para evitar excesos, especialmente si tiene una alergia, una enfermedad o una dieta terapéutica.",
           "items": []
         }
       ],
@@ -197,7 +236,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "combinar-con-concentrado",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "cambio-de-un-dia-para-otro",
@@ -206,7 +245,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Preferimos una transición progresiva. Un cambio repentino puede causar rechazo o molestias digestivas, aunque cada mascota responde de manera distinta.",
+          "text": "Te recomendamos hacer el cambio poco a poco para que la microbiota intestinal se adapte a la nueva comida. Un cambio brusco puede provocar vómitos o diarrea.",
           "items": []
         }
       ],
@@ -216,7 +255,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "cambio-de-un-dia-para-otro",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "como-hacer-transicion",
@@ -226,6 +265,11 @@
         {
           "type": "paragraph",
           "text": "Empezá con una pequeña cantidad de una receta adecuada para tu mascota, junto a su comida habitual. Observá el apetito, las heces y su actividad. Si la acepta y la tolera bien, aumentá gradualmente la nueva comida y reducí la anterior según su plan.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Por ejemplo, dividí el plato en cuatro partes. Empezá con una parte de comida nueva y tres de la habitual. Si la tolera bien, pasá a mitad y mitad, luego a tres partes de comida nueva y finalmente al plato completo.",
           "items": []
         },
         {
@@ -245,7 +289,7 @@
         }
       ],
       "source_question_id": "como-hacer-transicion",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "tiempo-de-adaptacion",
@@ -254,7 +298,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Varía según su dieta anterior, apetito, sensibilidad digestiva y estado de salud. Algunas se adaptan en pocos días y otras necesitan una transición más lenta.",
+          "text": "Varía según su dieta anterior, apetito, sensibilidad digestiva y estado de salud. Algunas se adaptan en pocos días y otras necesitan una transición más lenta. Si ya comía una dieta natural cruda o cocida, el cambio puede tomar menos tiempo.",
           "items": []
         },
         {
@@ -269,7 +313,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "tiempo-de-adaptacion",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "cantidad-diaria",
@@ -288,7 +332,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Revisá las indicaciones del producto y consultá con tu veterinario para definir y ajustar una porción apropiada.",
+          "text": "Revisá las indicaciones del producto. Tu veterinario nutricionista o el equipo de DNAture puede orientarte sobre la porción y la frecuencia de las comidas.",
           "items": []
         }
       ],
@@ -298,7 +342,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "cantidad-diaria",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "factores-de-la-racion",
@@ -312,7 +356,7 @@
         },
         {
           "type": "paragraph",
-          "text": "También hay que contar la energía y los nutrientes de los complementos dentro del total diario; no son una cantidad extra que pueda sumarse sin ajustar la alimentación.",
+          "text": "Incluí las calorías y nutrientes de los complementos, snacks y deshidratados en el total diario. Ajustá la ración para tener en cuenta esos aportes.",
           "items": []
         }
       ],
@@ -322,7 +366,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "factores-de-la-racion",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "cachorros-y-gatitos",
@@ -333,6 +377,11 @@
           "type": "paragraph",
           "text": "Sí, siempre que la receta indique que es adecuada para crecimiento y para la especie correspondiente. Cachorros y gatitos tienen necesidades distintas a las de un adulto; no se debe asumir que cualquier mezcla natural es apropiada.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Consultá cómo ajustar la cantidad y la frecuencia durante el crecimiento. Los cachorros y gatitos suelen necesitar comidas más frecuentes.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -341,7 +390,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "cachorros-y-gatitos",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "mascotas-senior",
@@ -352,6 +401,11 @@
           "type": "paragraph",
           "text": "Sí, pero la elección y la porción deben considerar su condición corporal, actividad, dentición y cualquier diagnóstico. Un animal senior con una condición médica necesita recomendación veterinaria individual.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Preguntá a su veterinario si conviene repartir la ración en más comidas o elegir una receta cocida.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -360,7 +414,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "mascotas-senior",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "ingredientes-de-las-dietas",
@@ -376,6 +430,11 @@
           "type": "paragraph",
           "text": "Como ejemplo, la guía describe WILD Ancestor con pollo, caballo, sardinas y órganos como corazón, hígado y riñón. WILD Spirit incluye pollo con huesos, pulmón, hígado, trucha y tripa verde, entre otros ingredientes. Estas listas no se aplican a todas las recetas: confirmá siempre la composición del producto que vas a elegir.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "En el catálogo podés revisar también los ingredientes de cada receta Complete. Si necesitás más detalles, consultanos.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -389,7 +448,7 @@
         }
       ],
       "source_question_id": "ingredientes-de-las-dietas",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "proteinas-disponibles",
@@ -398,7 +457,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Las proteínas y presentaciones disponibles pueden variar. Explorá el catálogo y consultanos para confirmar la disponibilidad actual.",
+          "text": "Según la receta, podés encontrar pollo, res, ternero, cordero, búfalo, trucha o caballo. Revisá el catálogo y consultanos para confirmar las proteínas y presentaciones disponibles.",
           "items": []
         }
       ],
@@ -413,7 +472,7 @@
         }
       ],
       "source_question_id": "proteinas-disponibles",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "elegir-proteina",
@@ -424,6 +483,11 @@
           "type": "paragraph",
           "text": "Podés elegir entre las opciones disponibles y compatibles con el producto. Si la elección responde a una alergia o enfermedad, hacela con orientación veterinaria y no solo por preferencia.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Contanos qué sabores prefiere tu mascota y qué ingredientes debe evitar para ayudarte a elegir.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -432,7 +496,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "elegir-proteina",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "alergias-intolerancias",
@@ -450,6 +514,11 @@
           "items": []
         },
         {
+          "type": "paragraph",
+          "text": "Si tu mascota solo tolera una proteína, consultanos por las opciones monoproteicas y compartí las indicaciones de su veterinario.",
+          "items": []
+        },
+        {
           "type": "note",
           "text": "DNAture no sustituye una dieta de eliminación ni un tratamiento veterinario. Confirmá también el riesgo de trazas cuando sea relevante.",
           "items": []
@@ -461,7 +530,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "alergias-intolerancias",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "necesidades-especificas",
@@ -470,12 +539,12 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Sí, contamos con asesoría nutricional personalizada para valorar una dieta adaptada a cada caso, usando materias primas de DNAture o ingredientes seleccionados por el tutor.",
+          "text": "Podemos ayudarte a conseguir las proteínas, órganos, suplementos y complementos que indicó tu veterinario nutricionista para armar el plato en casa. No preparamos mezclas molidas ni procesadas a medida.",
           "items": []
         },
         {
           "type": "paragraph",
-          "text": "Si existe una condición diagnosticada, una dieta terapéutica o una restricción clínica, el plan requiere evaluación y seguimiento con su médico veterinario. Consultanos para revisar el caso antes de confirmar una preparación especial.",
+          "text": "Ofrecemos asesoría personalizada con ingredientes de DNAture o elegidos por vos. Si hay una condición médica o una dieta terapéutica, el plan requiere evaluación y seguimiento veterinario.",
           "items": []
         }
       ],
@@ -485,7 +554,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "necesidades-especificas",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "complete-vs-mezclas",
@@ -494,7 +563,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Complete se presenta en nuestra guía como la base de la alimentación. Los complementos se incorporan a esa base y los suplementos aportan nutrientes concentrados para necesidades específicas; ninguno debe sustituirla por su cuenta.",
+          "text": "Complete es la base de la alimentación. Según la receta, combina una o dos fuentes de proteína con un suplemento en pequeña cantidad para cubrir las necesidades de macro y micronutrientes. Los complementos se incorporan a esa base y los suplementos aportan nutrientes concentrados para necesidades específicas; ninguno debe sustituirla por su cuenta.",
           "items": []
         },
         {
@@ -514,7 +583,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "complete-vs-mezclas",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "contienen-huesos",
@@ -528,7 +597,7 @@
         },
         {
           "type": "paragraph",
-          "text": "No agregués huesos por tu cuenta para intentar “balancear” una dieta.",
+          "text": "No agregués huesos por tu cuenta para intentar “balancear” una dieta. Podrías alterar la proporción de calcio y fósforo.",
           "items": []
         }
       ],
@@ -538,7 +607,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "contienen-huesos",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "contienen-visceras",
@@ -549,6 +618,11 @@
           "type": "paragraph",
           "text": "Algunas recetas sí los incluyen. La guía describe hígado y riñón en WILD Ancestor, y pulmón, testículos de toro e hígado en WILD Spirit. La composición puede variar según la receta; revisá la lista del producto o consultanos para confirmar.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "En Complete, el hígado aporta cobre y otros micronutrientes. Revisá la composición de la receta que elegiste.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -558,7 +632,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "contienen-visceras",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "agregar-suplementos",
@@ -568,6 +642,11 @@
         {
           "type": "paragraph",
           "text": "Antes de agregar un suplemento, revisá con tu veterinario la dieta completa de tu mascota y la indicación del producto. Un suplemento no siempre es necesario y su uso debe ajustarse a cada caso.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Consultanos por opciones para distintas etapas de vida, como Senior para mascotas mayores o calostro bovino para algunos cachorros.",
           "items": []
         },
         {
@@ -587,7 +666,7 @@
       ],
       "links": [],
       "source_question_id": "agregar-suplementos",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "cocinar-dieta",
@@ -601,7 +680,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Seguí las indicaciones de preparación del producto y consultá con tu veterinario antes de cocinar o modificar una receta. Si necesitás una opción cocida, consultanos por la disponibilidad actual.",
+          "text": "No cocinés dietas ni complementos con huesos porque pueden fragmentarse. Seguí la etiqueta y consultá con tu veterinario antes de modificar una receta. Si necesitás una dieta cocida, consultanos por las opciones disponibles.",
           "items": []
         }
       ],
@@ -611,7 +690,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "cocinar-dieta",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "balance-dieta-cocinada",
@@ -620,7 +699,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "No debe asumirse. El resultado depende de la formulación original, temperatura, tiempo y pérdida de humedad. Si necesitás una opción cocinada, consultá cuáles productos están diseñados para ese uso.",
+          "text": "No necesariamente. El calor intenso o prolongado puede afectar los nutrientes de la receta y de los suplementos añadidos. El resultado depende de la formulación original, temperatura, tiempo y pérdida de humedad. Si necesitás una opción cocinada, consultá cuáles productos están diseñados para ese uso.",
           "items": []
         }
       ],
@@ -630,7 +709,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "balance-dieta-cocinada",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "rotar-proteinas",
@@ -687,7 +766,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Después de la esterilización pueden cambiar el apetito y el gasto energético. La opción adecuada depende de la especie, edad, actividad y condición corporal; suele ser necesario revisar la porción y monitorear el peso.",
+          "text": "Después de la esterilización pueden cambiar el apetito y el gasto energético. La opción adecuada depende de la especie, edad, actividad y condición corporal; suele ser necesario revisar las calorías y la porción y monitorear el peso.",
           "items": []
         }
       ],
@@ -697,7 +776,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "mascotas-esterilizadas",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "cristales-estruvita",
@@ -711,7 +790,12 @@
         },
         {
           "type": "note",
-          "text": "Compartí la indicación de su médico veterinario con el equipo antes de comprar. Si hay dificultad para orinar, dolor o ausencia de orina, buscá atención urgente.",
+          "text": "Pedí a tu veterinario nutricionista que revise las recetas y te indique qué ingredientes necesita tu perro. Compartí esas indicaciones con nuestro equipo antes de comprar.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Si orina con frecuencia inusual, tiene dolor, hay sangre en la orina o le cuesta o no logra orinar, buscá atención veterinaria urgente.",
           "items": []
         }
       ],
@@ -721,7 +805,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "cristales-estruvita",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "problemas-digestivos",
@@ -730,7 +814,12 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "No existe una única dieta para todos los problemas digestivos. La duración, gravedad y causa de los síntomas determinan el manejo. Consultá al veterinario si hay vómitos repetidos, sangre, dolor, deshidratación, decaimiento o síntomas persistentes.",
+          "text": "No existe una única dieta para todos los problemas digestivos. La duración, gravedad y causa de los síntomas determinan el manejo. Consultá al veterinario si hay vómitos repetidos, diarrea, cambios de color en las heces, sangre, falta de apetito, dolor, deshidratación, decaimiento o síntomas persistentes.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Si tiene una enfermedad gastrointestinal crónica, compartí la lista de ingredientes o dietas que recomendó su veterinario nutricionista. Podemos ayudarte a identificar productos compatibles.",
           "items": []
         }
       ],
@@ -740,7 +829,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "problemas-digestivos",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "adaptar-alergias",
@@ -749,7 +838,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Si tu mascota tiene alergias, consultá primero con su veterinario. Con la lista de ingredientes que debe evitar, podés consultarnos la composición de las recetas disponibles.",
+          "text": "Primero consultá con su veterinario para identificar la causa de la alergia de piel. Si confirma una sensibilidad alimentaria, compartinos la lista de ingredientes que debe evitar para revisar las recetas disponibles.",
           "items": []
         }
       ],
@@ -759,7 +848,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "adaptar-alergias",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "suplementos-articulaciones",
@@ -770,6 +859,11 @@
           "type": "paragraph",
           "text": "El suplemento depende del diagnóstico, medicamentos, dieta y peso. Antes de elegir glucosamina, condroitina, omega-3, mejillón de labio verde u otro producto, consultá dosis, calidad y posibles interacciones con su veterinario.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "El equipo de DNAture puede ayudarte a revisar los suplementos y deshidratados disponibles según esa indicación.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -778,7 +872,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "suplementos-articulaciones",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "mejillon-labio-verde",
@@ -794,6 +888,11 @@
           "type": "note",
           "text": "Consultá antes de usarlo si existen alergias a mariscos, tratamientos médicos o una condición crónica.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Si hay dolor, dificultad para caminar o movilidad limitada, buscá atención veterinaria antes de probar un suplemento.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -802,7 +901,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "mejillon-labio-verde",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "espirulina",
@@ -813,6 +912,11 @@
           "type": "paragraph",
           "text": "No todas las mascotas la necesitan. La seguridad depende de la calidad del producto, dosis, dieta total y estado de salud. Evitá suplementos de origen incierto y consultá al veterinario antes de incorporarla de forma regular.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Complete ya incluye una pequeña cantidad de espirulina. Revisá la composición de tu receta antes de agregar más.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -821,7 +925,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "espirulina",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "come-tierra",
@@ -830,7 +934,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Puede ser una conducta ocasional, pero también relacionarse con aburrimiento, malestar gastrointestinal, parásitos, anemia, deficiencias o ingestión de sustancias peligrosas. Evitá el acceso y comentáselo a su veterinario si se repite.",
+          "text": "Puede ser una conducta ocasional, pero también relacionarse con aburrimiento, malestar gastrointestinal, parásitos, anemia, pica, deficiencias o ingestión de sustancias peligrosas. Evitá el acceso y comentáselo a su veterinario si se repite.",
           "items": []
         },
         {
@@ -845,7 +949,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "come-tierra",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "piel-y-pelaje",
@@ -854,7 +958,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Una alimentación completa aporta nutrientes necesarios para piel y pelaje, pero el formato “natural” no garantiza por sí solo una mejoría. Picazón, caída excesiva, lesiones u olor pueden tener causas dermatológicas, parasitarias, hormonales o alérgicas que requieren evaluación.",
+          "text": "Una alimentación completa aporta nutrientes necesarios para piel y pelaje, pero el formato “natural” no garantiza por sí solo una mejoría. Picazón, caída excesiva, lesiones, hiperpigmentación u olor pueden tener causas dermatológicas, parasitarias, hormonales o alérgicas que requieren evaluación veterinaria.",
           "items": []
         }
       ],
@@ -864,7 +968,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "piel-y-pelaje",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "almacenar-comida",
@@ -880,6 +984,11 @@
           "type": "paragraph",
           "text": "Seguí las indicaciones del envase y respetá las condiciones de frío del producto. Para alimentos crudos, separalos de otros alimentos y lavá las manos, utensilios y superficies que entren en contacto con ellos.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Descongelá solo las porciones que vas a usar. Evitá que niños, personas mayores o personas inmunocomprometidas manipulen alimentos crudos.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -893,7 +1002,7 @@
       ],
       "links": [],
       "source_question_id": "almacenar-comida",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "tiempo-descongelada",
@@ -909,6 +1018,11 @@
           "type": "note",
           "text": "Este plazo no significa que puedan permanecer fuera del refrigerador y no se aplica automáticamente a deshidratados u otros productos. Revisá la etiqueta de tu presentación; si indica algo diferente o se interrumpió la cadena de frío, consultanos antes de servirla.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Para los productos crudos que abarca la guía, DNAture indica hasta 90 días de conservación en el congelador. Respetá la temperatura y la fecha de vencimiento del envase.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -917,7 +1031,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "tiempo-descongelada",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "descongelar-correctamente",
@@ -995,6 +1109,11 @@
           "type": "paragraph",
           "text": "Para otras recetas, seguí las indicaciones de su etiqueta y consultanos antes de calentar o modificar el producto.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Si la etiqueta permite atemperar el alimento, hacelo solo con la porción que vas a servir y sin cocinarla.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -1003,7 +1122,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "calentar-comida",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "cocinar-dietas-conservacion",
@@ -1017,7 +1136,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Seguí las indicaciones de preparación del producto y consultá con tu veterinario antes de cocinar o modificar una receta. Si necesitás una opción cocida, consultanos por la disponibilidad actual.",
+          "text": "No cocinés dietas ni complementos con huesos porque pueden fragmentarse. Seguí la etiqueta y consultá con tu veterinario antes de modificar una receta. Si necesitás una dieta cocida, consultanos por las opciones disponibles.",
           "items": []
         }
       ],
@@ -1027,7 +1146,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "cocinar-dietas-conservacion",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "duracion-refrigeracion",
@@ -1043,6 +1162,11 @@
           "type": "note",
           "text": "Este plazo no significa que puedan permanecer fuera del refrigerador y no se aplica automáticamente a deshidratados u otros productos. Revisá la etiqueta de tu presentación; si indica algo diferente o se interrumpió la cadena de frío, consultanos antes de servirla.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Nunca descongelés a temperatura ambiente ni con calor. Guardá los deshidratados de DNAture fuera del refrigerador según las instrucciones del envase.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -1051,7 +1175,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "duracion-refrigeracion",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "comida-danada",
@@ -1060,7 +1184,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Si el envase está dañado o el alimento presenta un cambio que te preocupa, no lo ofrezcás. Consultanos con los datos del producto, lote y fecha de compra.",
+          "text": "Si el envase está dañado o el alimento presenta un cambio de color, olor o textura que te preocupa, no lo ofrezcás. Consultanos con los datos del producto, lote y fecha de compra.",
           "items": []
         },
         {
@@ -1075,7 +1199,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "comida-danada",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "hacer-pedido",
@@ -1083,9 +1207,13 @@
       "question": "¿Cómo hago mi pedido?",
       "answer_blocks": [
         {
-          "type": "paragraph",
-          "text": "Explorá los productos disponibles y contactanos para confirmar cómo realizar tu pedido, la disponibilidad, el monto y las condiciones de entrega.",
-          "items": []
+          "type": "ordered-list",
+          "text": "",
+          "items": [
+            "Elegí los productos y presentaciones en el catálogo.",
+            "Contactanos por WhatsApp para confirmar disponibilidad, monto y condiciones de entrega o retiro.",
+            "Cuando recibás la confirmación, revisá los productos, el total y el costo de envío antes de la entrega."
+          ]
         }
       ],
       "search_terms": [
@@ -1099,7 +1227,7 @@
         }
       ],
       "source_question_id": "hacer-pedido",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "saber-cuanto-necesita",
@@ -1115,15 +1243,25 @@
           "type": "paragraph",
           "text": "En perros de alto rendimiento, hembras gestantes o lactantes, cachorros menores de dos meses o animales en recuperación, la calculadora puede no ser suficiente: hace falta una evaluación individual. Para cualquier mascota, revisá también la receta y la orientación de su veterinario.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Para gatos, escribinos por WhatsApp con la edad, el peso y la actividad de tu gato para que podamos orientarte sobre su ración diaria.",
+          "items": []
         }
       ],
       "search_terms": [
         "saber cuanto necesita"
       ],
       "sources": [],
-      "links": [],
+      "links": [
+        {
+          "label": "Calcular la porción diaria de mi perro",
+          "url": "/calcular-porcion"
+        }
+      ],
       "source_question_id": "saber-cuanto-necesita",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "entregas-domicilio",
@@ -1132,7 +1270,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Consultanos tu ubicación para confirmar si hay entrega a domicilio disponible y cuáles son las condiciones de conservación y recepción.",
+          "text": "Sí, según tu ubicación. Compartila por WhatsApp para confirmar cobertura, costo, días de entrega en tu localidad y condiciones de recepción y conservación.",
           "items": []
         }
       ],
@@ -1142,7 +1280,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "entregas-domicilio",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "dias-entrega",
@@ -1164,13 +1302,39 @@
       "editorial_status": "source_wording"
     },
     {
+      "id": "retiro-de-pedido",
+      "topic_id": "pedidos-entregas",
+      "question": "¿Puedo recoger mi pedido personalmente o enviar a un repartidor?",
+      "answer_blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sí. Hacé el pedido por WhatsApp y esperá a que te confirmemos que está listo y empacado. Podés retirarlo en el local o enviar a un repartidor.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Elegí moto o carro según el peso, volumen y cantidad de paquetes. Pedile al repartidor que entre al local para recibirlos.",
+          "items": []
+        }
+      ],
+      "search_terms": [
+        "retiro",
+        "recoger en tienda",
+        "recolección"
+      ],
+      "sources": [],
+      "links": [],
+      "source_question_id": null,
+      "editorial_status": "faq_pdf_revision"
+    },
+    {
       "id": "zonas-entrega",
       "topic_id": "pedidos-entregas",
       "question": "¿A qué zonas realizan entregas?",
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "La cobertura puede variar. Compartí tu distrito con nuestro equipo para confirmar si hay entrega disponible en tu zona.",
+          "text": "La cobertura puede variar. Enviá tu ubicación por WhatsApp para confirmar si llegamos a tu zona, en qué fechas y a qué costo.",
           "items": []
         }
       ],
@@ -1180,7 +1344,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "zonas-entrega",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "costo-envio",
@@ -1189,7 +1353,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "El costo y la disponibilidad de entrega dependen de la zona y las condiciones vigentes. Consultanos para confirmar el monto antes de realizar el pedido.",
+          "text": "El envío suele costar entre ₡3.000 y ₡6.000, según la zona. Compartinos tu ubicación para confirmar el monto y las fechas disponibles antes de hacer el pedido.",
           "items": []
         }
       ],
@@ -1199,7 +1363,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "costo-envio",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "anticipacion-pedido",
@@ -1208,7 +1372,12 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Hacelo con la mayor anticipación posible, especialmente si necesitás una fecha concreta. El tiempo depende de existencias, preparación y ruta; nuestro equipo confirmará cuándo puede estar listo.",
+          "text": "Para retirar en el local o enviar a un repartidor, hacé el pedido con al menos 2 horas de anticipación. Para entrega a domicilio, pedilo a más tardar a las 3:30 p. m. del día anterior a la ruta de tu zona.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "La fecha depende de las existencias, la preparación y la ruta. Esperá la confirmación del equipo.",
           "items": []
         }
       ],
@@ -1218,7 +1387,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "anticipacion-pedido",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "pedidos-recurrentes",
@@ -1229,6 +1398,11 @@
           "type": "paragraph",
           "text": "Consultanos si es posible coordinar pedidos recurrentes y cómo se confirma cada entrega según la disponibilidad.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Si algún producto se agota, te avisaremos por WhatsApp para que podás elegir una alternativa similar.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -1237,7 +1411,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "pedidos-recurrentes",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "cambios-pedido",
@@ -1246,7 +1420,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Escribinos cuanto antes con la referencia de la solicitud. Confirmaremos si todavía puede modificarse según su estado de preparación o despacho.",
+          "text": "Escribinos cuanto antes con la referencia del pedido, el producto y la presentación que querés cambiar. Te confirmaremos si el cambio es posible según las existencias y el estado de preparación o despacho.",
           "items": []
         }
       ],
@@ -1256,7 +1430,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "cambios-pedido",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "no-estoy-en-casa",
@@ -1267,6 +1441,11 @@
           "type": "paragraph",
           "text": "Contactá al equipo en cuanto sepás que no podrás recibir tu pedido. Te ayudaremos a confirmar las opciones disponibles para la entrega y el manejo del producto.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Si puede recibirlo una persona de confianza, como un vecino o alguien de seguridad, envianos su nombre completo antes de la entrega.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -1275,7 +1454,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "no-estoy-en-casa",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "costo-alimentacion",
@@ -1284,7 +1463,12 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "El costo depende de la ración, la receta y la presentación. Revisá los precios disponibles en el catálogo y consultanos el monto final y las condiciones de entrega.",
+          "text": "El costo depende de la ración, la receta, la presentación y los complementos o suplementos que agregués. Revisá los precios disponibles en el catálogo y consultanos el monto final y las condiciones de entrega.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Contanos tu presupuesto y las necesidades de tu mascota para que nuestra asesora de ventas te ayude a comparar planes.",
           "items": []
         }
       ],
@@ -1299,7 +1483,7 @@
         }
       ],
       "source_question_id": "costo-alimentacion",
-      "editorial_status": "adapted"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "costo-vs-concentrado",
@@ -1329,6 +1513,11 @@
           "type": "paragraph",
           "text": "Sí. Nuestra guía describe presentaciones de Complete de 200 g, 500 g y 1 kg. Las opciones dependen de la receta y de la disponibilidad actual; revisá el catálogo o consultanos para confirmar la que necesitás.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "La dieta blanda de carne de caballo viene en 500 g. Es una base que requiere otros ingredientes para completar la alimentación.",
+          "items": []
         }
       ],
       "search_terms": [
@@ -1337,7 +1526,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "presentaciones-pequenas",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "descuentos-cantidad",
@@ -1396,15 +1585,25 @@
           "type": "paragraph",
           "text": "La guía no fija una tarifa para la atención individual. Antes de agendar, consultá al equipo para confirmar qué incluye, quién la brinda y cuál es su costo.",
           "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "En Alianzas podés consultar los profesionales recomendados. Con sus indicaciones, podemos ayudarte a revisar las recetas Complete y los complementos disponibles.",
+          "items": []
         }
       ],
       "search_terms": [
         "costo asesoria"
       ],
       "sources": [],
-      "links": [],
+      "links": [
+        {
+          "label": "Conocer las alianzas de DNAture",
+          "url": "/alianzas"
+        }
+      ],
       "source_question_id": "costo-asesoria",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "calculo-racion",
@@ -1413,12 +1612,17 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "La guía toma en cuenta peso, edad, actividad y necesidades nutricionales del perro para estimar su ración diaria. Esa cantidad se expresa en gramos para todo el día, no por comida, y debe ajustarse a la receta y al animal.",
+          "text": "La guía toma en cuenta peso, condición corporal, estado reproductivo, edad, actividad y necesidades nutricionales del perro para estimar su ración diaria. Esa cantidad se expresa en gramos para todo el día, no por comida, y debe ajustarse a la receta y al animal.",
           "items": []
         },
         {
           "type": "paragraph",
           "text": "La calculadora es una orientación inicial. La guía señala que alto rendimiento, gestación o lactancia, cachorros menores de dos meses y recuperación de enfermedades o cirugías requieren una valoración nutricional individual.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Para gatos, escribinos por WhatsApp con la edad, el peso y la actividad de tu gato para que podamos orientarte sobre su ración diaria.",
           "items": []
         }
       ],
@@ -1426,9 +1630,40 @@
         "calculo racion"
       ],
       "sources": [],
-      "links": [],
+      "links": [
+        {
+          "label": "Calcular la porción diaria de mi perro",
+          "url": "/calcular-porcion"
+        }
+      ],
       "source_question_id": "calculo-racion",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
+    },
+    {
+      "id": "metodos-de-pago",
+      "topic_id": "precios-planes",
+      "question": "¿Cuáles métodos de pago aceptan?",
+      "answer_blocks": [
+        {
+          "type": "paragraph",
+          "text": "Aceptamos efectivo, transferencia bancaria, SINPE Móvil y tarjetas de débito o crédito.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Podés pagar con tarjeta en el local o pedirnos un enlace de pago por WhatsApp para pagar en línea.",
+          "items": []
+        }
+      ],
+      "search_terms": [
+        "sinpe móvil",
+        "pagar",
+        "link de pago"
+      ],
+      "sources": [],
+      "links": [],
+      "source_question_id": null,
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "gatos-pueden-comer",
@@ -1437,7 +1672,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Sí. Nuestra guía menciona una versión de Complete formulada especialmente para gatos. Elegí únicamente productos cuya ficha indique que son adecuados para gatos y para su etapa de vida; no usés automáticamente una receta para perros.",
+          "text": "Sí. Elegí Complete para gatos y evitá las recetas Complete formuladas para perros. También hay complementos, deshidratados y suplementos aptos para gatos. Confirmá la especie y etapa de vida en la ficha y respetá la ración diaria.",
           "items": []
         }
       ],
@@ -1447,7 +1682,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "gatos-pueden-comer",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "diferencia-perros-gatos",
@@ -1479,6 +1714,31 @@
       "editorial_status": "source_wording"
     },
     {
+      "id": "frecuencia-perros-gatos",
+      "topic_id": "gatos",
+      "question": "¿Los perros y los gatos necesitan comer con la misma frecuencia?",
+      "answer_blocks": [
+        {
+          "type": "paragraph",
+          "text": "No necesariamente. Los gatos suelen preferir comidas pequeñas y frecuentes. Muchos perros adultos toleran comidas más grandes y espaciadas.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Repartí la ración diaria según la edad, salud y hábitos de tu mascota. Consultá con su veterinario para ajustar la frecuencia, especialmente durante el crecimiento.",
+          "items": []
+        }
+      ],
+      "search_terms": [
+        "veces al día",
+        "horarios"
+      ],
+      "sources": [],
+      "links": [],
+      "source_question_id": null,
+      "editorial_status": "faq_pdf_revision"
+    },
+    {
       "id": "suplementos-para-gatos",
       "topic_id": "gatos",
       "question": "¿Los gatos necesitan suplementos diferentes?",
@@ -1486,6 +1746,11 @@
         {
           "type": "paragraph",
           "text": "Sus necesidades nutricionales sí son diferentes, pero una dieta completa para gatos no debería requerir suplementos adicionales para “completarla”. Cualquier suplemento extra debe considerar la dieta total y la indicación veterinaria.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Podemos orientarte sobre cuáles suplementos son aptos para gatos y revisar las opciones según la indicación veterinaria.",
           "items": []
         }
       ],
@@ -1495,7 +1760,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "suplementos-para-gatos",
-      "editorial_status": "source_wording"
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "transicion-gato-concentrado",
@@ -1512,7 +1777,7 @@
           "text": "",
           "items": [
             "Mantené un lugar fijo y tranquilo para comer y usá el comedero con el que ya está familiarizado.",
-            "Ofrecé pequeñas cantidades del nuevo alimento junto a su comida habitual.",
+            "Ofrecé pequeñas cantidades del nuevo alimento junto a su comida habitual. Por ejemplo, empezá con un cuarto del plato de comida nueva y aumentá a la mitad, luego a tres cuartos y finalmente al plato completo solo si lo acepta y lo tolera.",
             "Observá cuánto come, sus heces, actividad y comportamiento. No aumentés la cantidad si hay rechazo; avanzá más despacio."
           ]
         },
@@ -1528,7 +1793,37 @@
       "sources": [],
       "links": [],
       "source_question_id": "transicion-gato-concentrado",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
+    },
+    {
+      "id": "ayuno-en-gatos",
+      "topic_id": "gatos",
+      "question": "¿Por qué no debo usar el ayuno para cambiar la dieta de mi gato?",
+      "answer_blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nunca dejés a tu gato sin comer para obligarlo a aceptar un alimento. La falta de alimento puede provocar lipidosis hepática, una acumulación peligrosa de grasa en el hígado, especialmente en gatos con sobrepeso.",
+          "items": []
+        },
+        {
+          "type": "paragraph",
+          "text": "Si deja de comer o come mucho menos de lo habitual, consultá cuanto antes con su veterinario.",
+          "items": []
+        }
+      ],
+      "search_terms": [
+        "lipidosis hepática",
+        "gato no come"
+      ],
+      "sources": [
+        {
+          "label": "Universidad de Cornell: lipidosis hepática felina",
+          "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hepatic-lipidosis"
+        }
+      ],
+      "links": [],
+      "source_question_id": null,
+      "editorial_status": "faq_pdf_revision"
     },
     {
       "id": "gato-no-quiere-comer",
@@ -1537,7 +1832,7 @@
       "answer_blocks": [
         {
           "type": "paragraph",
-          "text": "Probá una transición más gradual, porciones pequeñas, un plato limpio y un ambiente tranquilo. No lo forcés ni retirés toda alternativa de forma abrupta.",
+          "text": "Probá una transición más gradual, porciones pequeñas, un plato limpio y un ambiente tranquilo. No lo forcés ni retirés toda alternativa de forma abrupta. Dale espacio para acercarse al plato sin ruidos, personas extrañas ni otros animales alrededor.",
           "items": []
         },
         {
@@ -1547,7 +1842,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Si rechaza también otros alimentos, pierde peso, vomita o cambia su comportamiento, consultá al veterinario; la falta de apetito en gatos no debe prolongarse.",
+          "text": "Si rechaza también otros alimentos, pierde peso, vomita, tiene diarrea o cambia su comportamiento, consultá al veterinario; la falta de apetito en gatos no debe prolongarse.",
           "items": []
         }
       ],
@@ -1557,7 +1852,7 @@
       "sources": [],
       "links": [],
       "source_question_id": "gato-no-quiere-comer",
-      "editorial_status": "document_supported_revision"
+      "editorial_status": "faq_pdf_revision"
     }
   ],
   "answer_reference": "docs/nutrition/DNAture_Welcome_Reference.json"

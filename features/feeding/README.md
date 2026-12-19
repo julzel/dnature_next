@@ -38,28 +38,63 @@ and is maintained with the sales application.
 - Real presentations, current price and finite inventory determine quantities.
   Rotation uses consecutive days. The source conservation planner checks mixture
   containers over the serving calendar; buying enough grams alone is insufficient.
-- Four alternatives are compared before order discounts. Family pooling is not
-  applied because these are independent, unselected pet quotes. No combined
-  family availability or order total is promised.
+- Each alternative shows the price for that package as a standalone order.
+  The family planner combines selected packages before applying one volume
+  discount. Avoid summing the independent estimates to price a family order.
+
+## Family purchases
+
+For two or more eligible profiles, choose one tier for each included dog and
+one common duration. `POST /api/feeding/quote` accepts either the existing
+`{ days, pets }` preview or `{ days, selections: [{ pet, choice }, ...] }`.
+Selections are distinct, use the public intake guard and support only the four
+standard packages. No caller can supply prices, discounts or manual overrides.
+
+The engine recalculates portions and serving calendars together, pools compatible
+products and checks the whole purchase against stock. It compares a valid
+standalone basket on the same order after discounts so crossing a threshold
+does not silently raise the price. The savings figure compares gross merchandise
+before the order discount and IVA. The checkout validates all current products
+and prices again. Shared containers are household units. Only units for one pet
+get an individual cart assignment.
 
 ## Adaptation and improvements
 
-The npm manifest pins the tarball under `vendor/`. Update the shared source,
-pack a new version, put it in `vendor/`, and run `npm install ./vendor/<tarball>`
-to refresh the manifest and lockfile. The package includes the nutrition catalog,
-corrections and purchasing rules. The container optimizer tests live with the
-shared engine.
+The npm manifest pins a versioned tarball under `vendor/`. Each release uses the
+sales workspace package version for its calculation revision. After bumping that
+version in `dnature_website`, run `npm pack --workspace @dnature/feeding-engine --pack-destination ../dnature_next/vendor`
+there. In this repository run `npm install ./vendor/dnature-feeding-engine-<version>.tgz`
+and `npm run engine:check`. Replace the previous tarball and commit the new one
+with both npm manifests. The prebuild check compares the installed revision and
+lockfile, plus the sales workspace version when both repositories are present.
+With sales dependencies installed, the check also compiles that source in memory
+and compares the actual rules and catalog to catch changes without a version bump.
 
-The server adapter uses **published products and inspected parent SKU
-bindings** from this site's catalog. Source rows and exact source names must
-match. Prices and inventory always come from this site's current commerce
-snapshot and shared `productOptions` policy, never the reference workbook.
-Contentful publication controls parent visibility: the live API labels every parent
-`inactive` even when it sells active variants. The adapter translates that parent
-flag for the engine while retaining child status, positive prices and stock from
-the same `productOptions` rules used by checkout. Unknown inventory stays
-unavailable. The full internal source and rule evidence
-remain server-side; a small result projection contains customer-facing lines.
+Quote responses and saved plans carry `engineVersion` separately from the API
+format version. Older plans still supply profile answers. A new quote recalculates
+their packages when the revision is missing or differs.
+
+The versioned engine exports `onlineBindings` and `createOnlineCatalogSnapshot`.
+Both channels require the same published parent SKU, reviewed Avify name,
+workbook row and presentation. Online quotes use global Avify identities, prices
+and statuses, with stock from the approved warehouse (1815). Only active,
+positively priced offers with sufficient finite stock after reservations qualify.
+An unpublished product cannot complete a package. Assisted sales can deliberately
+select a wider assortment and identify those products separately.
+
+Run `npm run catalog:audit` to compare the live providers and all source rows, or
+`npm run --silent catalog:audit -- --json` for machine-readable output.
+The command is read-only. Missing or changed bound identities fail validation.
+See [pending editorial entries](../../docs/catalog-publication.md) for the two
+priority products. Their checked-in test data simulates publication without
+changing CMS state.
+
+Both quote shapes include `catalogRevision`, `inventoryAt`, `calculatedAt` and
+`assortment`. Referrals that skip commerce have no inventory time. Structured
+`commercialIssues` accompany the existing messages. Package additions repeat
+the quote with its validated answers before checking merged cart quantities.
+Any change in price, purchases or portions requires another confirmation.
+A quotation does not reserve stock.
 
 `POST /api/feeding/quote` validates every input, rejects client prices/overrides,
 limits payload size, loads one fresh catalog snapshot, and returns `no-store`.
@@ -116,6 +151,17 @@ provides assessment tools and starting points; it does not validate this brand's
 specific gram percentages or package compositions.
 
 ## Verification
+
+Run `npm run test:services` to replay the December 18 catalog snapshot.
+The matrix covers ten weights, two periods and four packages. It checks both
+online quote paths, cart validation and checkout totals. In this fixture,
+50 of 80 packages are ready with the published assortment. Simulating both
+priority publications raises that count to 59 without changing the original
+50 subtotals. These counts describe the fixture and may change with live stock.
+
+With live read credentials configured, run
+`DNATURE_LIVE_CATALOG=1 npm run test -- features/feeding/tests/e2e/feeding-results.spec.ts --workers=1 --project=chromium --project=mobile-chromium`
+to check the saved-plan refresh and cart flow. The test stops at the cart.
 
 Server tests cover the source's golden portion cases, invalid input, special-case
 review, SKU binding, real-price adaptation, stock failure, four packages, preserved

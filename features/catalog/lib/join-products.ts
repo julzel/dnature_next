@@ -1,3 +1,4 @@
+import { verifiedOnlineRow } from "@dnature/feeding-engine/catalog";
 import { IntegrationError } from "@/lib/server/integration-error";
 import type { ContentfulAsset, ContentfulEntry, ProductContentFields } from "@/features/content/types/contentful";
 import type { AvifyProduct } from "../types/avify";
@@ -48,10 +49,12 @@ export function joinProducts(
     const source = productReference(commerce.sku);
     // Editorial exclusions apply to listings, detail pages, related products and sitemap alike.
     if (source && source.status !== "Descripción comercial") continue;
+    const approved = verifiedOnlineRow(commerce);
+    const onlineVerified = !!source && approved?.row === source.row;
     catalog.push({
       sku: commerce.sku,
-      commerce,
-      ...(source ? { reference: source.reference } : {}),
+      commerce: { ...commerce, onlineVerified, verifiedPresentation: approved?.presentation },
+      ...(onlineVerified ? { reference: source.reference } : {}),
       editorial: { id: entry.sys.id, fields: entry.fields, images: publishedImages(entry.fields, assets) },
     });
   }

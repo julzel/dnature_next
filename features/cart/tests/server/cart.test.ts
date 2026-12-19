@@ -7,7 +7,7 @@ import { maximumQuantity, quantityError } from "@/features/product/lib/product-q
 import { buildProductDetail } from "@/features/product/lib/product-detail";
 
 function product(): CatalogProduct {
-  return { sku: "parent", commerce: { id: "parent", sku: "parent", name: "Nombre comercial", status: "inactive", price: 2000, salePrice: null, qty: 20, slug: null, type: "variable", description: null, categories: [], children: [{ id: "child", sku: "child", name: "200 g", status: "active", price: 1500, salePrice: 1200, qty: 4 }] }, editorial: { id: "entry", fields: { productName: "Nombre publicado", urlSlug: "producto-publicado" }, images: [] } };
+  return { sku: "parent", commerce: { id: "parent", sku: "parent", name: "Nombre comercial", status: "active", price: 2000, salePrice: null, qty: 20, slug: null, type: "variable", description: null, categories: [], children: [{ id: "child", sku: "child", name: "200 g", status: "active", price: 1500, salePrice: 1200, qty: 4 }] }, editorial: { id: "entry", fields: { productName: "Nombre publicado", urlSlug: "producto-publicado" }, images: [] } };
 }
 const request = { parentSku: "parent", sku: "child", quantity: 2, expectedPrice: 1200 };
 

@@ -39,3 +39,13 @@ export function reviewReason(pet: FeedingPet): string | null {
   if (pet.allergyStatus === "unknown") return "Marcaste «No lo sé» en alergias o restricciones alimentarias. Antes de estimar su porción y recomendar paquetes, revisemos qué ingredientes puede comer.";
   return null;
 }
+
+export const householdQuoteSchema = z.object({
+  days: z.union([z.literal(14), z.literal(28)]),
+  selections: z.array(z.object({
+    pet: dogSchema.refine((pet) => !reviewReason(pet), "Este perfil requiere revisión individual."),
+    choice: z.enum(["base", "functional", "chewing", "premium"]),
+  }).strict()).min(2).max(24),
+}).strict().refine(({ selections }) => new Set(selections.map(({ pet }) => pet.id)).size === selections.length,
+  "Elegí un solo paquete por mascota.");
+export type HouseholdRequest = z.infer<typeof householdQuoteSchema>;

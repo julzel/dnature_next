@@ -69,7 +69,7 @@ export function SavedPetPlanRow({ pet, plan, onEditProfile, onEditFeeding }: {
       </details>}
       {plan && grams && <details className={styles.details}>
         <summary>Ver paquetes guardados <ChevronDown size={18} aria-hidden="true" /></summary>
-        <FeedingPackageSection result={plan.result} days={plan.days} savedDate={feedingPlanDate.format(new Date(plan.calculatedAt))} />
+        <FeedingPackageSection plan={plan} savedDate={feedingPlanDate.format(new Date(plan.calculatedAt))} />
       </details>}
       {result?.review && <a className={styles.textLink} href="/alianzas">Conocer profesionales aliados <ArrowUpRight size={16} aria-hidden="true" /></a>}
     </article>

@@ -96,3 +96,13 @@ test("cart fingerprints ignore row order but invalidate summaries when price, qu
   assert.notEqual(cartFingerprint([a]), cartFingerprint([{ ...a, quantity: 2 }]));
   assert.notEqual(cartFingerprint([a]), cartFingerprint([{ ...a, price: 1000 }]));
 });
+
+test("sales volume thresholds apply once to merchandise before IVA, never to delivery", () => {
+  for (const [subtotal, rate] of [[60000, 0], [60001, .03], [100000, .03], [100001, .05], [150000, .05], [150001, .07]]) {
+    const result = orderTotals([{ price: 30000, quantity: 1 }, { price: subtotal - 30000, quantity: 1 }], "delivery", "gam");
+    const net = Math.round(subtotal * (1 - rate));
+    assert.equal(result.discount ?? 0, subtotal - net);
+    assert.equal(result.iva, Math.round(net * .13));
+    assert.equal(result.total, net + result.iva + 3500);
+  }
+});

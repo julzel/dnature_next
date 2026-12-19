@@ -17,7 +17,7 @@ import type { FeedingAnswers, FeedingKey } from "@/features/feeding/data/questio
 import type { QuoteRequest } from "@/features/feeding/lib/intake";
 import feeding from "@/features/feeding/components/feeding.module.css";
 import { submitAuth } from "../auth-client";
-import { parseDetails, profileAnswers, profileDetails, petIdentity, type Household, type Customer, type Command, type Kind, type JournalEntry } from "../model";
+import { parseDetails, quotePet, profileAnswers, profileDetails, petIdentity, type Household, type Customer, type Command, type Kind, type JournalEntry } from "../model";
 import { saveChange } from "../server/actions";
 import { CustomerForm } from "./customer-form";
 import { PetJournal } from "./pet-journal";
@@ -129,13 +129,18 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
     setError(message);
   }
 
+  const householdPlans = pets.flatMap(member => {
+    if (!member.plan) return [];
+    const current = quotePet(member);
+    return current.success ? [{ ...member.plan, pet: current.data }] : [];
+  });
   if (view !== "home" && pet) {
     const plans = pet.plan ? [pet.plan] : [];
     const answers = profileAnswers(pet);
     return <div className={feeding.page}>
       <button className={styles.link} type="button" onClick={handleReturn} disabled={pending}><ArrowLeft size={18} aria-hidden="true" /> Mi manada</button>
       {view === "result" && pet.plan ?
-        <FeedingResults plans={plans} freshIds={[pet.id]} pets={[petIdentity(pet)]} answers={answers} headingRef={heading}
+        <FeedingResults plans={plans} householdPlans={householdPlans} freshIds={[pet.id]} pets={[petIdentity(pet)]} answers={answers} headingRef={heading}
           onEdit={handleGuide} onEditAllergies={handleGuide} onShowPets={handleReturn} /> :
         <FeedingWorkflow pets={[petIdentity(pet)]} savedPlans={plans} account={{ initial: { ...answers, days: String(pet.plan?.days ?? 28) }, derivedAge: !!pet.birthday, save: handleProgress, quote: handleQuote }}
           onAddPet={pets.length < MAX_PETS ? handleAddAnother : undefined} onShowPets={handleReturn} fromDashboard={false} />}
@@ -181,7 +186,7 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
           {pets.length < MAX_PETS && <Button compact className={styles.inline} type="button" onClick={handleNew} disabled={pending} aria-label="Agregar mascota"><Plus size={18} aria-hidden="true" /><span>Agregar mascota</span></Button>}
         </div>
         {commerce&&<div className={commerceStyles.nav}><Link href={"/mi-dnature/pedidos?pet="+encodeURIComponent(pet.id)}>Productos comprados para {pet.name}</Link></div>}
-        <PetJournal key={pet.id} pet={pet} onProfile={handleProfile} onRemove={handleRemove} onRecord={handleRecord} onErase={handleErase} onPlan={handleGuide} />
+        <PetJournal key={pet.id} pet={pet} householdPlans={householdPlans} onProfile={handleProfile} onRemove={handleRemove} onRecord={handleRecord} onErase={handleErase} onPlan={handleGuide} />
       </>}
     </div>
     <Drawer open={!!panel} onClose={handleClose} eyebrow="Mi DNAture" title={panel ? titles[panel] : "Mi DNAture"}>

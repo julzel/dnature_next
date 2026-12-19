@@ -20,7 +20,7 @@ test("catalog and detail use the same canonical editorial slug, with a safe SKU 
   assert.equal(productPath({ sku: "a", slug: "  corazon-de-res  " }), "/producto/corazon-de-res");
 });
 
-test("variant offers honor active status, sale prices, parent fallback, and real stock", () => {
+test("variant offers honor active status, sale prices, missing variant prices, and real stock", () => {
   const item = product("a");
   item.commerce.children = [
     { id: "s", sku: "s", name: "Pequeña", price: 1000, salePrice: 800, qty: 0, status: "active" },
@@ -30,7 +30,7 @@ test("variant offers honor active status, sale prices, parent fallback, and real
   const detail = buildProductDetail(item, [item]);
   assert.deepEqual(detail.options, [
     { sku: "s", name: "Pequeña", price: 800, inStock: false, quantityAvailable: 0 },
-    { sku: "l", name: "Grande", price: 2500, inStock: true, quantityAvailable: 5 },
+    { sku: "l", name: "Grande", price: null, inStock: false, quantityAvailable: 5 },
   ]);
   item.commerce.children.forEach((option) => { option.status = "inactive"; });
   assert.deepEqual(buildProductDetail(item, [item]).options, []);

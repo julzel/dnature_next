@@ -1,3 +1,4 @@
+import { engineVersion } from "@dnature/feeding-engine/version";
 import type { FeedingPackage, QuoteResponse } from "../../lib/result";
 
 const mix = { sku: "complete-1kg", name: "Complete de res", presentation: "1 kg", href: "/producto/complete-de-res", quantity: 17, price: 2500, role: "Mezcla completa", note: "Repartir según su porción diaria. Conservar en refrigeración según las indicaciones del producto." };
@@ -19,7 +20,7 @@ export const previewPackages: FeedingPackage[] = [
 });
 
 export const previewQuote: QuoteResponse = {
-  version: "guided-feeding-v1", days: 28, calculatedAt: "2026-11-16T18:00:00.000Z",
+  assortment:"online", inventoryAt:"2026-11-16T18:00:00.000Z", catalogRevision:"test", version: "guided-feeding-v1", engineVersion, days: 28, calculatedAt: "2026-11-16T18:00:00.000Z",
   pets: [
     { id: "pet-1", name: "Luna", dailyGrams: 600, rawDailyGrams: 596, meals: 2, review: null, packages: previewPackages },
     { id: "pet-2", name: "Toby", dailyGrams: 150, rawDailyGrams: 150, meals: null, review: null, packages: previewPackages.map((pack) => ({ ...pack, mixDailyGrams: pack.complementDailyGrams ? 120 : 150, complementDailyGrams: pack.complementDailyGrams ? 30 : 0 })) },

@@ -12,7 +12,7 @@ export type CheckoutFields = {
   notes: string;
 };
 export type CheckoutErrors = Partial<Record<keyof CheckoutFields, string>>;
-export type OrderTotals = { subtotal: number; iva: number; delivery: number | null; total: number };
+export type OrderTotals = { subtotal: number; discount?: number; iva: number; delivery: number | null; total: number };
 export type OrderDraft = {
   reference: string;
   createdAt: string;

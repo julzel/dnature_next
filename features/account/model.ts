@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { MAX_PETS, type PetProfile } from "@/features/experience/data/pet-profiles";
 import { feedingGroups, type FeedingAnswers, type FeedingKey } from "@/features/feeding/data/questions";
-import { petDetailsSchema, quoteRequestSchema, type PetDetails } from "@/features/feeding/lib/intake";
+import { feedingPetSchema, petDetailsSchema, quoteRequestSchema, type PetDetails } from "@/features/feeding/lib/intake";
 import { planSchema } from "@/features/feeding/lib/saved-feeding-plans";
 
 const localDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Costa_Rica" });
@@ -98,6 +98,11 @@ export function profileDetails(pet: Pet): PetDetails {
   const weight = pet.entries.find(item => item.kind === "weight");
   if (weight) details.weight = Number(weight.title);
   return details;
+}
+
+export function quotePet(pet: Pet) {
+  const identity = petIdentity(pet);
+  return feedingPetSchema.safeParse(pet.species === "dog" ? { ...identity, ...profileDetails(pet) } : identity);
 }
 
 export function profileAnswers(pet: Pet): FeedingAnswers {

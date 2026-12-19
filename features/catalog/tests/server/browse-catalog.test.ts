@@ -8,7 +8,7 @@ function product(sku: string, name: string, category: string, qty = 2): CatalogP
   return {
     sku,
     commerce: {
-      id: sku, sku, name, status: "inactive", price: 2500, salePrice: null, qty,
+      id: sku, sku, name, status: "active", price: 2500, salePrice: null, qty,
       slug: null, type: "simple", description: null,
       categories: [{ id: category, label: category, parentId: null }], children: [],
     },
@@ -90,13 +90,13 @@ test("searches accent-insensitive words in any order across names, ingredients, 
   assert.ok(!JSON.stringify(listings).includes("Descripción secreta"));
 });
 
-test("prepares ingredient copy as plain text and uses the same fallback pricing as product offers", () => {
+test("prepares ingredient copy as plain text and preserves a missing variant price", () => {
   const item = product("test", "Receta", "Recetas completas");
   item.editorial.fields.ingredientes = "<p>Hígado &amp; arroz</p> <script>tracking()</script> &lt;b&gt;Cúrcuma&lt;/b&gt;&#32;";
   item.commerce.children = [{ id: "v", sku: "v", name: "Grande", status: "active", price: null, salePrice: null, qty: 0 }];
   const { listings } = prepareCatalog([item]);
   assert.equal(listings[0].ingredients, "Hígado & arroz Cúrcuma");
-  assert.deepEqual(listings[0].options, [{ sku: "v", name: "Grande", price: 2500, inStock: false, quantityAvailable: 0 }]);
+  assert.deepEqual(listings[0].options, [{ sku: "v", name: "Grande", price: null, inStock: false, quantityAvailable: 0 }]);
   assert.equal(listings[0].offer.inStock, false);
 });
 

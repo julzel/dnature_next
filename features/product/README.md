@@ -44,7 +44,7 @@ The profile and cautions remain Server Components; only the profile is passed
 into the interactive selector as a rendered slot. The full source dataset never
 enters its client bundle.
 
-`features/catalog/data/product-reference-bindings.json` links 87 inspected parent
+The shared `@dnature/feeding-engine/catalog` export `onlineBindings` links reviewed parent
 SKUs to exact source rows/names. No runtime title similarity is used. The generated
 reference retains all 141 source rows and the document/workbook hashes, but omits
 doses, frequency, breed lists, private comments, and source

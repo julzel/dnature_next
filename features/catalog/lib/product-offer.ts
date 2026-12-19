@@ -1,38 +1,20 @@
-import type { AvifyProduct, AvifyVariant } from "../types/avify";
+import { onlineOffer } from "@dnature/feeding-engine/avify";
+import type { AvifyProduct } from "../types/avify";
 import type { ProductOption } from "../types/product-option";
 
 export type ProductOffer = { price: number | null; inStock: boolean; fromPrice: boolean };
 
-function currentPrice(product: AvifyVariant): number | null {
-  const value = product.salePrice !== null && product.salePrice > 0 ? product.salePrice : product.price;
-  return value !== null && value > 0 ? value : null;
-}
-
 export function productOffer(product: AvifyProduct): ProductOffer {
-  if (product.children.length === 0) {
-    return { price: currentPrice(product), inStock: product.qty !== null && product.qty > 0, fromPrice: false };
-  }
-
-  const active = product.children.filter((variant) => variant.status === "active");
-  const stocked = active.filter((variant) => variant.qty !== null && variant.qty > 0);
-  const prices = (stocked.length ? stocked : active)
-    .map((variant) => currentPrice(variant) ?? currentPrice(product))
-    .filter((price): price is number => price !== null);
-  return {
-    price: prices.length ? Math.min(...prices) : null,
-    inStock: stocked.length > 0,
-    fromPrice: true,
-  };
+  const options = productOptions(product);
+  const stocked = options.filter(option => option.inStock);
+  const prices = (stocked.length ? stocked : options).flatMap(option => option.price === null ? [] : [option.price]);
+  return { price: prices.length ? Math.min(...prices) : null, inStock: stocked.length > 0, fromPrice: !!product.children.length };
 }
 
-/** The same purchasable presentations for catalog, detail, and server validation. */
+/** Price, availability and quantity must always describe the same physical SKU. */
 export function productOptions(product: AvifyProduct): ProductOption[] {
-  if (!product.children.length) {
-    const offer = productOffer(product);
-    return [{ sku: product.sku, name: "Presentación única", price: offer.price, inStock: offer.inStock, quantityAvailable: product.qty }];
-  }
-  return product.children.filter((variant) => variant.status === "active").map((variant) => {
-    const offer = productOffer({ ...product, children: [variant] });
-    return { sku: variant.sku, name: variant.name, price: offer.price, inStock: offer.inStock, quantityAvailable: variant.qty };
-  });
+  if (product.onlineVerified === false || product.status !== "active") return [];
+  const variants = product.children.length ? product.children : [product];
+  return variants.filter(variant => variant.status === "active" && variant.name.trim() && variant.sku.trim())
+    .map(variant => ({ sku: variant.sku, name: product.children.length ? variant.name : product.verifiedPresentation || "Presentación única", ...onlineOffer(variant) }));
 }

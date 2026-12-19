@@ -2,6 +2,11 @@ import contact from "@/features/contact/data/contact.json";
 import { formatCatalogPrice } from "@/features/catalog/lib/catalog-money";
 import type { FeedingPackage, FeedingResult } from "./result";
 
+export function dailyBreakdown({ mixDailyGrams, complementDailyGrams }: Pick<FeedingPackage, "mixDailyGrams" | "complementDailyGrams">) {
+  const mix = `${mixDailyGrams} g de mezcla`;
+  return complementDailyGrams > 0 ? `${mix} + ${complementDailyGrams} g de complemento` : mix;
+}
+
 const introductions: Record<string, { label: string; description: string }> = {
   base: { label: "La base de su rutina", description: "Una propuesta sencilla para empezar con su alimentación diaria." },
   functional: { label: "Un poco más en su día", description: "Su base de alimentación, con suplementos, probióticos y snacks." },
@@ -25,6 +30,7 @@ export function packageWhatsAppUrl(pack: FeedingPackage, pet: FeedingResult, day
     `Período: ${days} días. Porción estimada: ${pet.dailyGrams} g al día.`,
     ...pack.lines.map((line) => `${line.quantity} × ${line.name} · ${line.presentation} (${line.sku}): ${formatCatalogPrice(line.price * line.quantity)}`),
     `Productos${pack.ready ? "" : " cotizados (parcial)"}: ${formatCatalogPrice(pack.subtotal)}`,
+    ...(pack.discount ? [`Descuento por monto −${formatCatalogPrice(pack.discount)}`] : []),
     `IVA (13%): ${formatCatalogPrice(pack.iva)}`,
     `${pack.ready ? "Total estimado" : "Total parcial; paquete incompleto"}: ${formatCatalogPrice(pack.total)}. Envío no incluido.`,
     ...(!pack.ready ? ["Pendiente de revisión:", ...pack.issues] : []),
@@ -33,4 +39,15 @@ export function packageWhatsAppUrl(pack: FeedingPackage, pet: FeedingResult, day
   const url = new URL(contact.whatsapp.url);
   url.searchParams.set("text", message);
   return url.toString();
+}
+
+export function packageReviewReason(pack: FeedingPackage) {
+  const codes = new Set(pack.commercialIssues?.map(issue => issue.code));
+  if (codes.has("SNACK_BUDGET_EXCEEDED")) return "Los snacks superan el presupuesto de este período. Consultanos antes de elegir.";
+  if (codes.has("INSUFFICIENT_STOCK")) return "No hay suficientes unidades para completar el paquete.";
+  if (codes.has("UNKNOWN_AVAILABILITY")) return "Falta confirmar las existencias de una presentación.";
+  if (codes.has("MISSING_PRICE")) return "Falta confirmar el precio de una presentación.";
+  if (codes.has("INACTIVE_OFFER")) return "Una presentación ya no está disponible.";
+  if (codes.has("SNACK_KIT_REQUIRED") || codes.has("MISSING_COMPONENT")) return "Falta un producto compatible para este paquete.";
+  return "Hay productos o pautas por confirmar.";
 }

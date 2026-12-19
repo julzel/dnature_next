@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 test("live search matches answer text, accents and common query forms, and recovers from no results", async ({ page }) => {
   const input = page.getByRole("searchbox", { name: "Buscar en las preguntas" });
   const status = page.locator("#faq-result-status");
-  await expect(status).toHaveText("65 preguntas en 7 temas");
+  await expect(status).toHaveText("70 preguntas en 7 temas");
   await input.fill("DESCONGELAR");
   await expect(status).toHaveText(/resultado/);
   await expect(page.getByText("¿Cómo descongelo correctamente la comida?")).toBeVisible();
@@ -25,6 +25,12 @@ test("live search matches answer text, accents and common query forms, and recov
   await expect(page.getByRole("navigation", { name: "Respuestas para empezar" })).toBeHidden();
   await input.fill("envíos");
   await expect(page.getByText("¿Cuál es el costo de envío?")).toBeVisible();
+  await input.fill("sinpe movil");
+  await expect(page.locator("#pregunta-metodos-de-pago")).toBeVisible();
+  await input.fill("repartidor");
+  await expect(page.locator("#pregunta-retiro-de-pedido")).toBeVisible();
+  await input.fill("lipidosis hepatica");
+  await expect(page.locator("#pregunta-ayuno-en-gatos")).toBeVisible();
   await input.fill("PORCION");
   await expect(page.getByRole("heading", { name: "Alimentación natural" })).toBeVisible();
   await input.fill("no-existe-esta-palabra");
@@ -33,9 +39,9 @@ test("live search matches answer text, accents and common query forms, and recov
   await page.getByRole("button", { name: "Ver todas las preguntas" }).click();
   await expect(input).toBeFocused();
   await expect(input).toHaveValue("");
-  await expect(status).toHaveText("65 preguntas en 7 temas");
+  await expect(status).toHaveText("70 preguntas en 7 temas");
   await (await topicNavigation(page)).getByRole("link", { name: /Para gatos/ }).click();
-  await expect(status).toHaveText("5 preguntas · Para gatos");
+  await expect(status).toHaveText("7 preguntas · Para gatos");
   await input.fill("costo envio");
   await expect(page.getByText("¿Cuál es el costo de envío?")).toBeVisible();
   await expect(status).not.toContainText("Para gatos");
@@ -59,7 +65,7 @@ test("topics and multiple answers work with keyboard and browser history", async
   await page.goBack();
   await expect(page.locator("#faq-result-status")).toHaveText("8 preguntas · Conservación y preparación");
   await page.goForward();
-  await expect(page.locator("#faq-result-status")).toHaveText("5 preguntas · Para gatos");
+  await expect(page.locator("#faq-result-status")).toHaveText("7 preguntas · Para gatos");
 });
 
 test("shortcuts open an answer and bookmarked answers survive reload", async ({ page }) => {
@@ -92,7 +98,7 @@ test("all answers are in the HTML and remain browsable without JavaScript", asyn
   const html = await response!.text();
   for (const item of faq.questions) expect(html).toContain(item.question);
   await expect(page.locator("#faq-search")).toBeHidden();
-  await expect(page.locator("#respuestas details[id^='pregunta-']")).toHaveCount(65);
+  await expect(page.locator("#respuestas details[id^='pregunta-']")).toHaveCount(70);
   await (await topicNavigation(page)).getByRole("link", { name: /Dietas DNAture/ }).click();
   const question = page.locator("#pregunta-ingredientes-de-las-dietas");
   await question.locator("summary").click();

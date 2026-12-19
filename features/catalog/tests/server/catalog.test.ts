@@ -51,7 +51,7 @@ test("missing or unpublished image assets are omitted; duplicate SKU mappings fa
 });
 
 test("concurrent cart and quote lookups share only in-flight inventory and recover after throttling", async (t) => {
-  const fetch = t.mock.method(globalThis, "fetch", async () => new Response("", { status: 429 }));
+  const fetch = t.mock.method(globalThis, "fetch", async () => new Response("", { status: 429, headers: { "Retry-After": "12" } }));
   const both = await Promise.allSettled([loadAvifyProductsBySkus([commerce.sku]), loadAvifyCatalog()]);
   assert.deepEqual(both.map((result) => result.status), ["rejected", "rejected"]);
   assert.equal(fetch.mock.callCount(), 1);
@@ -66,7 +66,7 @@ test("concurrent cart and quote lookups share only in-flight inventory and recov
 test("loads every Avify page and rejects an incomplete catalog", async (t) => {
   const fetch = t.mock.method(globalThis, "fetch", async (_url: URL, init: RequestInit) => {
     const pageNum = JSON.parse(init.body as string).variables.pageNum;
-    return Response.json({ data: { products: { products: pageNum === 1 ? Array.from({ length: 100 }, (_, index) => ({ ...commerce, id: String(index), sku: `P-${index}` })) : [commerce], pageSize: 100, totalCount: 101 } } });
+    return Response.json({ data: { products: { products: pageNum === 1 ? Array.from({ length: 100 }, (_, index) => ({ ...commerce, children: [], id: String(index), sku: `P-${index}` })) : [commerce], pageSize: 100, totalCount: 101 } } });
   });
   const products = await loadAvifyCatalog();
   assert.equal(products.length, 101);
@@ -78,15 +78,15 @@ test("loads every Avify page and rejects an incomplete catalog", async (t) => {
   await assert.rejects(loadAvifyCatalog(), { code: "INVALID_RESPONSE" });
 });
 
-test("accepts Avify's observed off-by-one total on a short final page", async (t) => {
+test("rejects a partial final page", async (t) => {
   t.mock.method(globalThis, "fetch", async (_url: URL, init: RequestInit) => {
     const pageNum = JSON.parse(init.body as string).variables.pageNum;
     const products = pageNum === 1
-      ? Array.from({ length: 100 }, (_, index) => ({ ...commerce, id: String(index), sku: `P-${index}` }))
+      ? Array.from({ length: 100 }, (_, index) => ({ ...commerce, children: [], id: String(index), sku: `P-${index}` }))
       : [commerce];
     return Response.json({ data: { products: { products, pageSize: 100, totalCount: 102 } } });
   });
-  assert.equal((await loadAvifyCatalog()).length, 101);
+  await assert.rejects(loadAvifyCatalog(), { code: "INVALID_RESPONSE" });
 });
 
 test("cart and checkout SKU lookup finds later-page products when Avify ignores SKU filters", async (t) => {
@@ -94,7 +94,7 @@ test("cart and checkout SKU lookup finds later-page products when Avify ignores 
     const variables = JSON.parse(init.body as string).variables;
     assert.equal(variables.skus, undefined);
     const products = variables.pageNum === 3 ? [commerce]
-      : Array.from({ length: 100 }, (_, index) => ({ ...commerce, sku: `P-${variables.pageNum}-${index}` }));
+      : Array.from({ length: 100 }, (_, index) => ({ ...commerce, children: [], sku: `P-${variables.pageNum}-${index}` }));
     return Response.json({ data: { products: { products, pageSize: 100, totalCount: 201 } } });
   });
   const selected = await loadAvifyProductsBySkus(["PARENT-1", "P-1-0"]);
@@ -134,4 +134,68 @@ test("loads all Contentful pages and rejects a missing later page", async (t) =>
     return Response.json({ items: skip === 0 ? Array.from({ length: 1000 }, () => content) : [], total: 1001, skip, limit: 1000 });
   });
   await assert.rejects(loadPublishedProductContent(), { code: "INVALID_RESPONSE" });
+});
+
+test("global status and prices are joined to local reservations without global stock fallback", async t => {
+  process.env.AVIFY_LOCATION_ID = "1815";
+  const other = { ...commerce.children[0], sku: "absent" };
+  t.mock.method(globalThis,"fetch",async (_url:URL,init:RequestInit) => {
+    const { query, variables } = JSON.parse(init.body as string);
+    assert.equal(variables.locationId,1815);
+    assert.match(query,/stock1: products\(pageNum: 1, pageSize: \$pageSize, locationId: \$locationId\)/);
+    assert.match(query,/catalog1: products\(pageNum: 1, pageSize: \$pageSize\)/);
+    const local = { ...commerce, status:"inactive",children:[{...commerce.children[0],price:20,qty:9,reserved:4}] };
+    const global = { ...commerce, children:[...commerce.children, other] };
+    return Response.json({data:{
+      catalog1:{products:[global],pageSize:100,totalCount:1},
+      stock1:{products:[local],pageSize:100,totalCount:1},
+    }});
+  });
+  const [product] = await loadAvifyCatalog();
+  assert.equal(product.status,"active");
+  const {productOptions} = await import("../../lib/product-offer");
+  const [available, unknown] = productOptions(product);
+  assert.equal(available.price,600);
+  assert.equal(available.quantityAvailable,5);
+  assert.equal(unknown.quantityAvailable,null);
+  assert.equal(unknown.inStock,false);
+});
+
+test("batches independent global and location pages and rejects missing aliases", async t => {
+  process.env.AVIFY_LOCATION_ID = "1815";
+  const page = (start:number, totalCount:number) => ({ pageSize:100, totalCount,
+    products:Array.from({length:Math.min(100,totalCount-start)},(_,i)=>({
+      ...commerce, children:[], sku:"product-"+(start+i),qty:1,
+    })),
+  });
+  let partial = false;
+  let stockTotal = 105;
+  const fetch = t.mock.method(globalThis,"fetch",async (_url:URL,init:RequestInit) => {
+    const {query} = JSON.parse(init.body as string);
+    const first = query.includes("catalog1:") ? {catalog1:page(0,201),stock1:page(0,stockTotal)} : {};
+    if (!query.includes("catalog2:")) return Response.json({data:first});
+    for (const key of ["catalog2:", "catalog3:", "stock2:"]) assert.ok(query.includes(key));
+    assert.doesNotMatch(query,/stock3:/);
+    return Response.json({data:{...first,catalog2:page(100,201),catalog3:page(200,201),stock2:partial?null:page(100,stockTotal)}});
+  });
+  const products = await loadAvifyCatalog();
+  assert.equal(fetch.mock.callCount(),2);
+  assert.equal(products[104].qty,1);
+  assert.equal(products[105].qty,null);
+  partial = true;
+  await assert.rejects(loadAvifyCatalog(),{code:"INVALID_RESPONSE"});
+  assert.equal(fetch.mock.callCount(),3);
+  partial = false;
+  stockTotal = 100;
+  assert.equal((await loadAvifyCatalog())[104].qty,null);
+  assert.equal(fetch.mock.callCount(),4);
+});
+
+test("short rate limits retry reads twice and never release a partial snapshot",async t => {
+  const fetch = t.mock.method(globalThis,"fetch",async () =>
+    new Response("",{status:429,headers:{"Retry-After":"0"}}));
+  await assert.rejects(loadAvifyCatalog(),{status:429});
+  assert.equal(fetch.mock.callCount(),3);
+  fetch.mock.mockImplementation(async () => Response.json({data:{products:{products:[commerce],pageSize:100,totalCount:1}}}));
+  assert.equal((await loadAvifyCatalog()).length,1);
 });

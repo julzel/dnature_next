@@ -1,0 +1,1917 @@
+{
+  "asOf": "2026-12-18T23:44:25.174Z",
+  "products": [
+    {
+      "row": 3,
+      "sku": "ae9f9d2c-7046-49f7-9587-cc3c91e6dc60",
+      "name": "Alas de Pollo",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2100,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "34ad4017-f80a-4001-a0dc-208ed2d2558b",
+          "name": "1k",
+          "status": "active",
+          "qty": 3,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 4000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "69f9edca-d305-42e3-ae90-956a52c64f13",
+          "name": "500g",
+          "status": "active",
+          "qty": 11,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2100,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "sku": "c3d436aa-effb-40bd-95d3-952217361df9",
+      "name": "Bazo de cordero",
+      "status": "active",
+      "qty": 46,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 5,
+      "sku": "0b5eb046-1a52-46ed-aca1-9f1c4781939c",
+      "name": "Bazo de res",
+      "status": "active",
+      "qty": 33,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 6,
+      "sku": "578e0565-f5e2-4c3d-91be-5609470a7ea4",
+      "name": "Bazo de ternero",
+      "status": "active",
+      "qty": 26,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 7,
+      "sku": "a21895c4-e251-41fa-8f22-0a7f5d6fcf43",
+      "name": "Bazo deshidratado",
+      "status": "active",
+      "qty": 4,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 8,
+      "sku": "559b6d9a-71ac-434b-a0bc-681b4ca1b420",
+      "name": "Bully sticks deshidratados",
+      "status": "active",
+      "qty": 9,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 5000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 9,
+      "sku": "c9691b8e-0baa-4ff0-9c1a-9af858a158e1",
+      "name": "Caballo cocinado con verdura 500g",
+      "status": "active",
+      "qty": 86,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2600,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 10,
+      "sku": "d9e90246-24ad-403a-b79d-243ea791126d",
+      "name": "Caballo cocinado sin verdura 500g",
+      "status": "active",
+      "qty": 99,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2600,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 11,
+      "sku": "f20156ef-a3d9-4e31-9f93-0c8b3e57f1e7",
+      "name": "Caballo en trozos",
+      "status": "active",
+      "qty": 224,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1900,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 13,
+      "sku": "dfa19886-6ae3-4571-b48e-e0eac987bcde",
+      "name": "Caja treats",
+      "status": "active",
+      "qty": 5,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 10000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 15,
+      "sku": "924a14e0-7e7e-41db-afc0-97985a0d27cb",
+      "name": "Caldo hueso",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "63530bfd-f282-4d47-9f1b-5f96bbcd32f1",
+          "name": "1L",
+          "status": "active",
+          "qty": 37,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1l"
+            }
+          ]
+        },
+        {
+          "sku": "00342cc6-b2ab-4e33-a497-b828692554a7",
+          "name": "500ml",
+          "status": "active",
+          "qty": 38,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1200,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500ml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 18,
+      "sku": "655fc73a-6abc-4d42-9d78-08a264680822",
+      "name": "Chucrut",
+      "status": "active",
+      "qty": 16,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 19,
+      "sku": "8f3c172c-cec9-425d-99bd-956ede848473",
+      "name": "Codorniz cruda",
+      "status": "active",
+      "qty": 7,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 20,
+      "sku": "02471b63-f804-428d-8a38-56e53fe90c61",
+      "name": "Codorniz Deshidratada",
+      "status": "active",
+      "qty": 7,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 21,
+      "sku": "3e73ada1-0706-45e3-a95e-6127d26fa588",
+      "name": "Colágeno",
+      "status": "active",
+      "qty": 85,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 22,
+      "sku": "2d01f0f2-8c79-4747-8f7b-d681d4f933e5",
+      "name": "Corazón de cordero",
+      "status": "active",
+      "qty": 24,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 24,
+      "sku": "8dc28b82-f1a3-4124-becb-bd5b2a907e9f",
+      "name": "Corazón de res",
+      "status": "active",
+      "qty": 34,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 27,
+      "sku": "49ac0aa6-e895-4918-ba8a-2ccf3ada01d2",
+      "name": "Corazón de cordero deshidratado",
+      "status": "active",
+      "qty": 13,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 29,
+      "sku": "e4eda22a-8beb-4aaa-828b-d78ab1ef43ab",
+      "name": "Corazón de ternero",
+      "status": "active",
+      "qty": 51,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 30,
+      "sku": "f14f6b83-ff70-4a61-9482-a29545a11c20",
+      "name": "Costillas",
+      "status": "active",
+      "qty": 24,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 32,
+      "sku": "4d650574-b071-4c76-8d4a-45982464d902",
+      "name": "Cuellos de Pollo deshidratados",
+      "status": "active",
+      "qty": 5,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 34,
+      "sku": "366742bf-bc27-4403-88cd-ab239e08a947",
+      "name": "Cuerno de res deshidratado",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "5c687a9d-ea68-4c13-8aea-4851b33b8788",
+          "name": "grande",
+          "status": "active",
+          "qty": 3,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "grande"
+            }
+          ]
+        },
+        {
+          "sku": "3fe66e91-5e25-49cc-a7a8-288417e5fe3c",
+          "name": "pequeño",
+          "status": "active",
+          "qty": 0,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "pequeno"
+            }
+          ]
+        },
+        {
+          "sku": "9490e3df-0ace-4b26-bda6-00e6a77dff87",
+          "name": "mediano",
+          "status": "active",
+          "qty": 0,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2500,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "mediano"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 35,
+      "sku": "4c904817-eff8-4a04-b570-04b02c6b9c2c",
+      "name": "Deshidratados grandes",
+      "status": "active",
+      "qty": 10,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 4000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 37,
+      "sku": "4a13599b-441f-486b-a687-ba70beccc24f",
+      "name": "DNAture Gato",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1300,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "5085af64-fe53-40b2-a678-a24290a11153",
+          "name": "500g",
+          "status": "active",
+          "qty": 92,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2500,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "c5818a9d-556a-4595-bb43-758f2552436a",
+          "name": "200g",
+          "status": "active",
+          "qty": 129,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1300,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 38,
+      "sku": "7179b3d5-9413-497b-bf70-ccbd7813e889",
+      "name": "DNAture Pollo",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1900,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "0d6b70be-fbcc-400f-894a-3cf6e97400ab",
+          "name": "1k",
+          "status": "active",
+          "qty": 359,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3500,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "d6fcd342-1e00-4582-8a59-4639c64c7931",
+          "name": "500g",
+          "status": "active",
+          "qty": 222,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "686d681b-af38-4b21-9aea-699bddfb6a9e",
+          "name": "200g",
+          "status": "active",
+          "qty": 238,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 850,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 39,
+      "sku": "f502620c-60fb-4cb4-b871-abdf0c1c66ea",
+      "name": "DNAture Pollo Búfalo",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1900,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "e1108f55-d4a4-43f9-b4fd-9db52427f433",
+          "name": "1k",
+          "status": "active",
+          "qty": 15,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3500,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "1cc4c514-37dc-46bb-8f72-b7b84fc9cdb3",
+          "name": "500g",
+          "status": "active",
+          "qty": 15,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "3504f515-88d2-4448-aab7-c6f7af55a185",
+          "name": "200g",
+          "status": "active",
+          "qty": 12,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 850,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 40,
+      "sku": "d9656e77-726f-4001-9b13-0baffb7b6f79",
+      "name": "DNAture Pollo Caballo",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1900,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "956b6fab-0df3-4ae6-958d-c3ef93c3c10a",
+          "name": "1k",
+          "status": "active",
+          "qty": 268,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3500,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "7f442734-f28d-4d3e-ac6e-010b14c1910c",
+          "name": "500g",
+          "status": "active",
+          "qty": 216,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "c93ef24a-11e0-4c4a-8028-755fa7bfed3c",
+          "name": "200g",
+          "status": "active",
+          "qty": 326,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 850,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 41,
+      "sku": "38584603-d5df-4eee-9acd-1e4df55b004e",
+      "name": "DNAture Pollo Cordero",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "ef70977d-4bf4-4be7-8c8e-63190082f1c9",
+          "name": "1k",
+          "status": "active",
+          "qty": 123,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3700,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "f8ae56a8-5237-410e-a958-fbdac89cdde8",
+          "name": "500g",
+          "status": "active",
+          "qty": 73,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "a2a16c4b-caf3-4bf8-a531-8ddccf823bf4",
+          "name": "200g",
+          "status": "active",
+          "qty": 101,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 42,
+      "sku": "6b2ee0f9-f533-496c-8f43-a7956c49fdfb",
+      "name": "DNAture Pollo Res",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1900,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "544de04c-7938-457a-a955-2326613de1dc",
+          "name": "1k",
+          "status": "active",
+          "qty": 408,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3500,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "05f412c0-751e-46e5-997f-94197a45f22b",
+          "name": "500g",
+          "status": "active",
+          "qty": 305,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "7009fb83-1099-469b-81a4-3db4e0f5c75e",
+          "name": "200g",
+          "status": "active",
+          "qty": 347,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 850,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 43,
+      "sku": "05243112-a02f-45a1-808f-f8eb6a56b389",
+      "name": "DNAture Pollo Ternero",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1900,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "b2fd109a-70b7-44b7-a0d4-4abe2a3a75de",
+          "name": "1k",
+          "status": "active",
+          "qty": 27,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3500,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "e1d93c4a-de44-4d16-9cd2-db4a286b0f26",
+          "name": "500g",
+          "status": "active",
+          "qty": 50,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "ba6ca09d-475c-43f9-9969-01147d029d5f",
+          "name": "200g",
+          "status": "active",
+          "qty": 100,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 850,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 44,
+      "sku": "c850bb2a-025a-429b-a53c-56f6feb728dd",
+      "name": "DNAture Trucha Búfalo",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "dc7c8c1c-1dd0-4194-94c4-06c49480c754",
+          "name": "1k",
+          "status": "active",
+          "qty": 0,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3700,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "c02f2c95-29bd-40e2-b454-c78973007afc",
+          "name": "500g",
+          "status": "active",
+          "qty": 0,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "c5405e69-d78e-4553-b733-03f335555f80",
+          "name": "200g",
+          "status": "active",
+          "qty": 0,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 45,
+      "sku": "7816a6b3-2781-476c-9a94-4a4fafc5bac8",
+      "name": "DNAture Trucha Caballo",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "1c37b931-32bc-4eaf-be08-f82d9406e999",
+          "name": "1k",
+          "status": "active",
+          "qty": 53,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3700,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "f8b296da-4792-4d52-bb2c-2d911374db90",
+          "name": "500g",
+          "status": "active",
+          "qty": 84,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "45473e7d-51cf-4344-af64-faa443958f45",
+          "name": "200g",
+          "status": "active",
+          "qty": 103,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 46,
+      "sku": "295f082d-7274-4162-92e2-1253fa375f48",
+      "name": "DNAture Trucha Pollo",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "e206199c-450e-4165-882a-cb259b03a03b",
+          "name": "1k",
+          "status": "active",
+          "qty": 81,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3700,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "14ad1a37-1333-464b-81e7-025681001866",
+          "name": "500g",
+          "status": "active",
+          "qty": 59,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "ee990d92-367d-437d-8437-c18e537f71b9",
+          "name": "200g",
+          "status": "active",
+          "qty": 29,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 47,
+      "sku": "5ff8ec31-9df9-4b53-aa02-dc5e5d488a1d",
+      "name": "DNAture Trucha Res",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "792dcde4-3672-44d8-848a-8b2d763baac4",
+          "name": "1k",
+          "status": "active",
+          "qty": 16,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3700,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "1eb3bb02-3861-40e0-b624-64e44e16acad",
+          "name": "500g",
+          "status": "active",
+          "qty": 105,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        },
+        {
+          "sku": "22e3cfd6-315b-4e26-b5e2-cde61e19edbb",
+          "name": "200g",
+          "status": "active",
+          "qty": 63,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 48,
+      "sku": "525edd4a-4593-43a4-8b33-e535fcb37079",
+      "name": "DNAture Wild Ancestor (Sardina)",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2700,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "2c558ee3-683f-4c02-8753-7909b29c0822",
+          "name": "1k",
+          "status": "active",
+          "qty": 12,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 4900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "92a76a6b-348b-4493-b00b-6ddd066ecf3b",
+          "name": "500g",
+          "status": "active",
+          "qty": 5,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2700,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 49,
+      "sku": "5b3248df-51f1-496c-86f6-6038d210669a",
+      "name": "DNAture Wild Spirit (Trucha)",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2700,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "8e72bce2-87ee-4ee2-bf82-9a975af52aa9",
+          "name": "1k",
+          "status": "active",
+          "qty": 28,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 4900,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "07ceba94-1a12-47c9-8535-de97e679aa79",
+          "name": "500g",
+          "status": "active",
+          "qty": 0,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2700,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 50,
+      "sku": "c4dc49f3-96f9-41cf-bc6a-6703f7ba9c80",
+      "name": "Esófago deshidratado",
+      "status": "active",
+      "qty": 16,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 51,
+      "sku": "8a06209c-ba3f-42a1-9363-62e974116f84",
+      "name": "Espadines",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 53,
+      "sku": "8aafaaab-54c6-41c4-99f0-749df3d6c467",
+      "name": "Esqueleto de trucha deshidratado",
+      "status": "active",
+      "qty": 9,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 55,
+      "sku": "239c6574-513d-4fd6-8939-deffc713bba5",
+      "name": "Galleta wild deshidratada",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 56,
+      "sku": "cbf0ac07-9554-45f1-995c-0c1cbea67ff0",
+      "name": "Hemp seeds",
+      "status": "active",
+      "qty": 7,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1600,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 57,
+      "sku": "b6fa1a12-9bcb-4eea-ad72-9083bd52f1d2",
+      "name": "Hígado de cordero",
+      "status": "active",
+      "qty": 33,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 59,
+      "sku": "697dc123-8af4-4ec9-be68-bf3a029a8086",
+      "name": "Hígado de res",
+      "status": "active",
+      "qty": 70,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 61,
+      "sku": "23ef1b92-2709-40a8-93c8-332c03917b9a",
+      "name": "Hígado de cordero deshidratado",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 63,
+      "sku": "6da19766-f64e-4388-bd2b-1da18c622281",
+      "name": "Hígado de ternero",
+      "status": "active",
+      "qty": 29,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 65,
+      "sku": "a2b3ee45-af7e-4df9-9422-e1b3b37da640",
+      "name": "Huesos",
+      "status": "active",
+      "qty": 54,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 66,
+      "sku": "c26cc30c-ff11-49f7-9361-1e867ac44015",
+      "name": "Huevos de codorniz (10)",
+      "status": "active",
+      "qty": 10,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 67,
+      "sku": "963809d1-13e7-4c84-901f-ebff4f573001",
+      "name": "Kefir de leche de cabra",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1500,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "b23ccbd5-21b7-4138-9537-aa114557e105",
+          "name": "500ml",
+          "status": "active",
+          "qty": 3,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 3250,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500ml"
+            }
+          ]
+        },
+        {
+          "sku": "ec91ac89-063a-4e1b-be7d-8a76d0e11e9b",
+          "name": "200ml",
+          "status": "active",
+          "qty": 26,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1500,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "200ml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 70,
+      "sku": "a81812ad-3a37-4577-b6c4-014d30766db1",
+      "name": "Lengua de Cordero",
+      "status": "active",
+      "qty": 48,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 71,
+      "sku": "40832f31-0470-4ede-95ea-73ff499e801b",
+      "name": "Levadura de cerveza",
+      "status": "active",
+      "qty": 41,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 72,
+      "sku": "5e8be6b0-091e-47a9-a599-0d1216864351",
+      "name": "Levadura nutricional",
+      "status": "active",
+      "qty": 32,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 74,
+      "sku": "4d0ba99e-f34b-48a9-9b25-07d92995122d",
+      "name": "Mejillón de labio verde cápsula",
+      "status": "active",
+      "qty": 4,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 75,
+      "sku": "4dc2fedf-0871-422c-a83a-aa3cdf3656c5",
+      "name": "Mejillón de Labio Verde en polvo",
+      "status": "active",
+      "qty": 6,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 76,
+      "sku": "947c194f-8495-40aa-8650-e8bfc27a9c0b",
+      "name": "Mejillones deshidratados",
+      "status": "active",
+      "qty": 8,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 85,
+      "sku": "ee8c6a1a-497e-4f1f-ab58-ca1488ec5887",
+      "name": "Oreja de res sin pelo deshidratada",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1000,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "532bd328-a05d-41f9-b7ca-0caaf9d0a293",
+          "name": "grande",
+          "status": "active",
+          "qty": 13,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1200,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "grande"
+            }
+          ]
+        },
+        {
+          "sku": "0df04aa8-c91d-4e39-a66a-85a435f57dec",
+          "name": "pequeño",
+          "status": "active",
+          "qty": 10,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 800,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "pequeno"
+            }
+          ]
+        },
+        {
+          "sku": "5acc9380-2995-4830-ae0a-4e65912f7d31",
+          "name": "mediano",
+          "status": "active",
+          "qty": 87,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "mediano"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 86,
+      "sku": "a1edfbbb-0c58-4397-819b-bfc49f15840b",
+      "name": "Orejas de cordero deshidratadas",
+      "status": "active",
+      "qty": 1,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 87,
+      "sku": "88df998f-fd6c-4944-8cd0-199910b2db8b",
+      "name": "Oreja de res con pelo deshidratada",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1000,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "b0e17e63-221c-4ddc-b163-77cd96ab7304",
+          "name": "grande",
+          "status": "active",
+          "qty": 15,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1500,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "grande"
+            }
+          ]
+        },
+        {
+          "sku": "93c67a5b-2006-46ba-bddc-7e7511c36c96",
+          "name": "pequeño",
+          "status": "active",
+          "qty": 12,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 800,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "pequeno"
+            }
+          ]
+        },
+        {
+          "sku": "0ef0f0a8-7f49-44df-9408-89ccf59550cd",
+          "name": "mediano",
+          "status": "active",
+          "qty": 10,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 1000,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "mediano"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 88,
+      "sku": "b06c3a2d-3890-4990-8e29-e2b6b9dc7eec",
+      "name": "Pata de cordero deshidratada",
+      "status": "active",
+      "qty": 12,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 89,
+      "sku": "489854b5-ca93-4536-918b-854f617c804e",
+      "name": "Patas de Conejo Crudas",
+      "status": "active",
+      "qty": 6,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 90,
+      "sku": "9ac368fa-d805-4f5a-8f87-70373cec2151",
+      "name": "Patas de Conejo deshidratadas",
+      "status": "active",
+      "qty": 23,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 91,
+      "sku": "9239f3d9-e7f0-4d74-9e78-396753137a7f",
+      "name": "Patas de pollo crudas",
+      "status": "active",
+      "qty": 34,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 92,
+      "sku": "281e0609-ac5b-495a-a977-8b89d7cc04f4",
+      "name": "Patas de pollo deshidratadas",
+      "status": "active",
+      "qty": 8,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 93,
+      "sku": "76ddf42b-e80b-4f40-a291-a24919736b27",
+      "name": "Pechuga",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2100,
+      "salePrice": null,
+      "children": [
+        {
+          "sku": "fe73574d-e792-49ad-99d3-537a92bcc7b9",
+          "name": "1k",
+          "status": "active",
+          "qty": 5,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 4200,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "1k"
+            }
+          ]
+        },
+        {
+          "sku": "cf68bb37-7abe-42b2-a0f9-fd414b46b33c",
+          "name": "500g",
+          "status": "active",
+          "qty": 9,
+          "reserved": 0,
+          "onDemand": false,
+          "price": 2100,
+          "salePrice": null,
+          "attributes": [
+            {
+              "code": "url_key",
+              "value": "500g"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 95,
+      "sku": "77f56183-9d79-49db-84fa-12dd71312603",
+      "name": "Polen",
+      "status": "active",
+      "qty": 11,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1800,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 98,
+      "sku": "4b9fe628-0a8d-4fcb-984c-54f6c8979ab8",
+      "name": "Potasio",
+      "status": "active",
+      "qty": 4,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 99,
+      "sku": "93754920-00cc-40ff-aa6f-866e9f9b1aa7",
+      "name": "Proteína de Res 500g",
+      "status": "active",
+      "qty": 84,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 100,
+      "sku": "fee35c53-c49c-4826-80e2-1a2ba92d1252",
+      "name": "Proteína de res y caballo 500g",
+      "status": "active",
+      "qty": 33,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 102,
+      "sku": "c3c214a1-ba7a-4e03-8a5a-9e13e6e4e16e",
+      "name": "Pulmón de res deshidratado",
+      "status": "active",
+      "qty": 10,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 111,
+      "sku": "31399b39-e2e1-485c-a4aa-bde9e87cc715",
+      "name": "Res cocinada",
+      "status": "active",
+      "qty": 0,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 112,
+      "sku": "60495dd1-9d3e-4d15-a4f6-8a1f51f8464f",
+      "name": "Riñones de cordero",
+      "status": "active",
+      "qty": 36,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1200,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 113,
+      "sku": "4e355b9e-7a05-4585-8f3a-d902f1bf38c6",
+      "name": "Riñones de res",
+      "status": "active",
+      "qty": 47,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 114,
+      "sku": "51a48453-c7b9-4d9f-915f-5dc836bd3c16",
+      "name": "Riñones de ternero",
+      "status": "active",
+      "qty": 27,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 116,
+      "sku": "062eea3b-5b2b-4585-93ac-4817f51cb35e",
+      "name": "Rosehip powder",
+      "status": "active",
+      "qty": 5,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 117,
+      "sku": "97e7dfad-44a5-4450-b813-2d8269cd6de4",
+      "name": "Sardinas crudas",
+      "status": "active",
+      "qty": 26,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 118,
+      "sku": "b979a9b3-e6c7-46e4-a16a-4d3928465970",
+      "name": "Sardinas deshidratadas",
+      "status": "active",
+      "qty": 11,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 119,
+      "sku": "19be5682-2d11-43ed-a5d8-5fa310589d7b",
+      "name": "Suplemento senior",
+      "status": "active",
+      "qty": 5,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 4500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 120,
+      "sku": "18831629-2300-42bb-bff1-3361b477305d",
+      "name": "Tendones de caballo deshidratados",
+      "status": "active",
+      "qty": 11,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 122,
+      "sku": "cda575a6-ae0f-4a56-9155-91c9cb1c3db8",
+      "name": "Testículos",
+      "status": "active",
+      "qty": 19,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 123,
+      "sku": "80e5744c-d87f-47ba-9743-86a67f89343c",
+      "name": "Testículos deshidratados",
+      "status": "active",
+      "qty": 8,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 128,
+      "sku": "a29e0d5a-c1ab-4c86-b1a5-40e6c8f538c2",
+      "name": "Tráqueas de cordero deshidratadas",
+      "status": "active",
+      "qty": 14,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 129,
+      "sku": "bb1a8788-e1a8-4a42-a1cf-594cf8ec5fd1",
+      "name": "Tráqueas de res deshidratadas",
+      "status": "active",
+      "qty": 11,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 3000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 130,
+      "sku": "2acb43c6-06f8-4448-b320-5bcc84b2dc06",
+      "name": "Trenza Bully Sticks deshidratada",
+      "status": "active",
+      "qty": 10,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 6000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 131,
+      "sku": "eccc67df-e4eb-4812-be3f-502eb4fa7449",
+      "name": "Tripa",
+      "status": "active",
+      "qty": 16,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 135,
+      "sku": "d4d9cfed-e992-463b-b5f1-afdd8777f395",
+      "name": "Truchas crudas (cabezas)",
+      "status": "active",
+      "qty": 35,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 136,
+      "sku": "79ad6e09-7135-41d9-b8b2-fb57ab831e7d",
+      "name": "Truchas deshidratadas",
+      "status": "active",
+      "qty": 15,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2500,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 137,
+      "sku": "67947aa1-862c-45f0-a440-5ae05021e346",
+      "name": "Vinagre de manzana",
+      "status": "active",
+      "qty": 81,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 2000,
+      "salePrice": null,
+      "children": []
+    },
+    {
+      "row": 138,
+      "sku": "162b321d-00a6-4167-b2c8-4a7db6940cac",
+      "name": "Vitamina E",
+      "status": "active",
+      "qty": 10,
+      "reserved": 0,
+      "onDemand": false,
+      "price": 1500,
+      "salePrice": null,
+      "children": []
+    }
+  ]
+}

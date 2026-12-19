@@ -186,6 +186,8 @@ test("variant mapping and Avify reconciliation reject ambiguous options, shippin
   assert.throws(() =>
     mapProducts(order, [{ ...product, children: [{ sku: "S", status: "active", qty: 1 }] }]),
   );
+  assert.throws(() => mapProducts(order, [{ ...product, status:"inactive" }]));
+  assert.throws(() => mapProducts(order, [{ ...product, children:[{...product.children[0],reserved:1}] }]));
   product.variantOptions[0].values.push(option);
   assert.throws(() => mapProducts(order, [product]));
   const totals = {
@@ -198,6 +200,11 @@ test("variant mapping and Avify reconciliation reject ambiguous options, shippin
     items: [{ sku: "S", qty: 2, price: 1000 }],
   };
   verifyTotals(order, totals);
+  const bulk = { ...order, items: [{ ...order.items[0], quantity: 77 }], totals: orderTotals([{ quantity: 77, price: 1000 }], "pickup", "") };
+  const discounted = { ...totals, subtotal: 77000, discount: 2310, tax: 9710, total: 84400, items: [{ sku: "S", qty: 77, price: 1000 }] };
+  verifyTotals(bulk, discounted);
+  assert.throws(() => verifyTotals(bulk, { ...discounted, discount: 0 }));
+  assert.throws(() => verifyTotals(order, { ...totals, discount: 5 }));
   assert.throws(() => verifyTotals(order, { ...totals, tax: 0 }));
   assert.throws(() => verifyTotals(order, { ...totals, shipping: 3500 }));
 });

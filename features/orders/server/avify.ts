@@ -1,4 +1,5 @@
 import "server-only";
+import { inventory } from "@dnature/feeding-engine/avify";
 import { queryAvify } from "@/lib/server/avify-client";
 import type { Order } from "../model";
 import { commerceConfig } from "./config";
@@ -9,8 +10,9 @@ const product = z.object({
   sku: z.string(),
   status: z.string().nullable(),
   qty: z.number().nullable(),
+  reserved: z.number().nullish(), onDemand: z.boolean().nullish(),
   children: z
-    .array(z.object({ sku: z.string(), status: z.string().nullable(), qty: z.number().nullable() }))
+    .array(z.object({ sku: z.string(), status: z.string().nullable(), qty: z.number().nullable(), reserved: z.number().nullish(), onDemand: z.boolean().nullish() }))
     .nullish(),
   variantOptions: z
     .array(
@@ -35,9 +37,10 @@ export function mapProducts(order: Order, products: z.infer<typeof product>[]) {
     const candidates =
       item.sku === parent.sku ? [parent] : (parent.children ?? []).filter((child) => child.sku === item.sku);
     if (
+      parent.status !== "active" ||
       candidates.length !== 1 ||
       candidates[0].status !== "active" ||
-      (candidates[0].qty ?? 0) < item.quantity
+      (inventory({ qty:candidates[0].qty, reserved:candidates[0].reserved ?? null, onDemand:candidates[0].onDemand ?? false }).available ?? 0) < item.quantity
     )
       throw new Error("Unavailable presentation");
     const attributes = (parent.variantOptions ?? []).map((option) => {
@@ -67,7 +70,7 @@ export function verifyTotals(order: Order, raw: unknown) {
     order.totals.iva !== totals.tax ||
     order.totals.delivery !== totals.shipping ||
     order.totals.subtotal !== totals.subtotal ||
-    totals.discount !== 0 ||
+    totals.discount !== (order.totals.discount ?? 0) ||
     totals.items.length !== order.items.length ||
     order.items.some(
       (i) => !totals.items.some((a) => a.sku === i.sku && a.qty === i.quantity && a.price === i.price),
@@ -87,7 +90,7 @@ export async function sendSandboxOrder(order: Order, beforeDispatch: () => Promi
   for (let page = 1; page <= 100; page++) {
     const result = await queryAvify(
       `query ProductOptions($page:Int,$location:Int){
-      products(pageNum:$page,pageSize:100,locationId:$location){totalCount products{id sku status qty children{sku status qty} variantOptions{id values{id productsSku}}}}
+      products(pageNum:$page,pageSize:100,locationId:$location){totalCount products{id sku status qty reserved onDemand children{sku status qty reserved onDemand} variantOptions{id values{id productsSku}}}}
     }`,
       { page, location: locationId },
       true,

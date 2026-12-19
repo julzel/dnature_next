@@ -10,7 +10,12 @@ adding it. The header exposes the cart on every page.
 ## Current business rules
 
 - Product prices are treated as **before IVA**, per the checkout requirement.
-- Subtotal is rounded to whole colones; IVA is 13% of that subtotal, rounded once.
+- The shared engine applies one volume discount to merchandise before IVA.
+  The public cart cannot claim a referral or first-purchase discount. The cart
+  recomputes the benefit after each edit and the server reprices validated SKUs.
+- Round the net merchandise amount to whole colones, then round 13% IVA once.
+  Avify must return the same discount, product prices, tax, shipping and total.
+  A mismatch blocks submission to Avify.
 - Pickup adds no delivery fee and does not request/send an address.
 - GAM delivery adds ₡3,500 **after** product IVA. This is the final delivery fee;
   no additional IVA is applied to delivery in this implementation.

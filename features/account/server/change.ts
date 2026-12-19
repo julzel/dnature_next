@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { MAX_PETS } from "@/features/experience/data/pet-profiles";
 import { plansFromQuote, reusablePlan } from "@/features/feeding/lib/saved-feeding-plans";
 import { createFeedingQuote } from "@/features/feeding/server/quote";
-import { feedingPetSchema, petDetailsSchema, type PetDetails, type QuoteRequest } from "@/features/feeding/lib/intake";
-import { petIdentity, profileDetails, today, type Command, type Pet } from "../model";
+import { petDetailsSchema, type PetDetails, type QuoteRequest } from "@/features/feeding/lib/intake";
+import { quotePet, profileDetails, today, type Command, type Pet } from "../model";
 
 export const conflict = "Los datos cambiaron. Recargá la página antes de volver a guardar.";
 
@@ -18,11 +18,6 @@ function saveDetails(pet: Pet, input: PetDetails) {
   }
   if (pet.birthday) delete details.age;
   pet.details = details;
-}
-
-function quotePet(pet: Pet) {
-  const identity = petIdentity(pet);
-  return feedingPetSchema.safeParse(pet.species === "dog" ? { ...identity, ...profileDetails(pet) } : identity);
 }
 
 function refreshPlan(pet: Pet) {

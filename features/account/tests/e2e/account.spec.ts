@@ -174,6 +174,9 @@ test("guest profiles transfer only after confirmation, preserving the shared car
   await button("Estimar porción y ver paquetes").click();
   await expect(page.getByRole("heading", { name: "Hecho para Sol." })).toBeVisible({ timeout: 25_000 });
   await page.reload();
+  const bio = page.getByRole("complementary", { name: "Perfil de Sol" });
+  await expect(bio).toContainText(/\d+ g al día/);
+  await expect(bio).toContainText(/\d+ g de mezcla \+ \d+ g de complemento/);
   await button("Alimentación").click();
   await expect(page.locator("article[data-ready]")).toHaveCount(4);
   for (const width of [320, 840, 1280]) {

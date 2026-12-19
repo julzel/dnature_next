@@ -1,6 +1,6 @@
 import "server-only";
 import sourceData from "../data/product-reference.generated.json";
-import bindings from "../data/product-reference-bindings.json";
+import { onlineBindings as bindings } from "@dnature/feeding-engine/catalog";
 import type { CatalogReferenceSource } from "../types/product-reference";
 
 const source = sourceData as CatalogReferenceSource;

@@ -1,3 +1,4 @@
+import { priceOrder } from "@dnature/feeding-engine/discounts";
 import { validPhone } from "@/lib/phone";
 import type { CartItemRequest } from "@/features/cart/types/cart";
 import type { CheckoutErrors, CheckoutFields, OrderTotals } from "../types/order";
@@ -18,19 +19,24 @@ export const emptyCheckout: CheckoutFields = {
   notes: "",
 };
 
-/** Whole-colón checkout policy: round the product subtotal, then IVA once, then add shipping. */
+/** Price the entire order once. Only volume eligibility is verifiable from public cart lines. */
 export function orderTotals(
   items: { price: number; quantity: number }[],
   fulfillment: CheckoutFields["fulfillment"],
   zone: CheckoutFields["zone"],
 ): OrderTotals {
-  const subtotal = Math.round(items.reduce((sum, item) => sum + item.price * item.quantity, 0));
-  const iva = Math.round((subtotal * IVA_PERCENT) / 100);
+  const gross = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  if (!Number.isFinite(gross) || gross < 0) throw new RangeError("El importe del pedido no es válido.");
+  const merchandise = priceOrder(gross, { firstPurchase: false });
+  const subtotal = Math.round(merchandise.subtotal);
+  const net = Math.round(merchandise.total);
+  const discount = subtotal - net;
+  const iva = Math.round((net * IVA_PERCENT) / 100);
   const delivery =
     fulfillment === "pickup" ? 0 : fulfillment === "delivery" && zone === "gam" ? GAM_DELIVERY_FEE : null;
-  const total = subtotal + iva + (delivery ?? 0);
+  const total = net + iva + (delivery ?? 0);
   if (!Number.isSafeInteger(total) || total < 0) throw new RangeError("El importe del pedido no es válido.");
-  return { subtotal, iva, delivery, total };
+  return { subtotal, ...(discount ? { discount } : {}), iva, delivery, total };
 }
 
 function cleanFields(value: unknown) {

@@ -15,7 +15,7 @@
     "catalogReference": {
       "source": "docs/SEO-GEO/catalog-products.md",
       "generatedData": "features/catalog/data/product-reference.generated.json",
-      "skuBindings": "features/catalog/data/product-reference-bindings.json",
+      "skuBindings": "@dnature/feeding-engine/catalog#onlineBindings",
       "join": "Explicit parent SKU → source row",
       "provides": "Descriptive profile and selection cautions"
     },

@@ -4,18 +4,28 @@ import { IntegrationError } from "@/lib/server/integration-error";
 import { integerInRange, invalidResponse, responseRecord, responseString } from "@/lib/server/integration-http";
 import type { AvifyCategory, AvifyProduct, AvifyProductPage, AvifyProductQuery, AvifyVariant } from "../types/avify";
 
-const PRODUCTS_QUERY = `query DnatureProducts($pageNum: Int, $pageSize: Int, $skus: [String], $locationId: Int, $selectMode: ProductSelectMode) {
-  products(pageNum: $pageNum, pageSize: $pageSize, skus: $skus, locationId: $locationId, selectMode: $selectMode) {
+const PRODUCT_FIELDS = `
     products {
-      id sku name slug status type price salePrice qty description
+      id sku name slug status type price salePrice qty reserved onDemand description
       categories { id label parentId }
-      children { id sku name status price salePrice qty }
+      children { id sku name status price salePrice qty reserved onDemand attributes { code value } }
     }
-    pageSize totalCount
+    pageSize totalCount`;
+
+const STOCK_FIELDS = `
+    products {
+      id sku name qty reserved onDemand
+      children { id sku name qty reserved onDemand }
+    }
+    pageSize totalCount`;
+
+const PRODUCTS_QUERY = `query DnatureProducts($pageNum: Int, $pageSize: Int, $skus: [String], $locationId: Int) {
+  products(pageNum: $pageNum, pageSize: $pageSize, skus: $skus, locationId: $locationId) {
+    ${PRODUCT_FIELDS}
   }
 }`;
 
-function locationId(override: number | null | undefined): number | null {
+export function locationId(override: number | null | undefined): number | null {
   if (override !== undefined) return override === null ? null : integerInRange(override, 1, 2_147_483_647, "locationId");
   const configured = process.env.AVIFY_LOCATION_ID?.trim();
   if (!configured) return null;
@@ -44,6 +54,8 @@ function number(value: unknown, path: string): number | null {
 
 function variant(value: unknown, path: string): AvifyVariant {
   const item = responseRecord(value, "Avify", path);
+  if (item.onDemand != null && typeof item.onDemand !== "boolean") invalidResponse("Avify", path);
+  if (item.attributes != null && !Array.isArray(item.attributes)) invalidResponse("Avify", path);
   return {
     id: identifier(item.id, `${path}.id`),
     sku: responseString(item.sku, "Avify", `${path}.sku`),
@@ -52,6 +64,12 @@ function variant(value: unknown, path: string): AvifyVariant {
     price: number(item.price, `${path}.price`),
     salePrice: number(item.salePrice, `${path}.salePrice`),
     qty: number(item.qty, `${path}.qty`),
+    reserved: number(item.reserved, `${path}.reserved`),
+    onDemand: item.onDemand === true,
+    attributes: ((item.attributes ?? []) as unknown[]).map(raw => {
+      const attr = responseRecord(raw, "Avify", path);
+      return { code: responseString(attr.code, "Avify", path), value: typeof attr.value === "number" ? String(attr.value) : responseString(attr.value, "Avify", path) };
+    }),
   };
 }
 
@@ -87,12 +105,37 @@ export async function getAvifyProducts(options: AvifyProductQuery = {}): Promise
     throw new RangeError("skus must contain between 1 and 100 nonempty SKU strings of at most 200 characters.");
   }
   const data = await queryAvify(PRODUCTS_QUERY, {
-    pageNum: page, pageSize, locationId: locationId(options.locationId), selectMode: "S",
+    pageNum: page, pageSize, locationId: locationId(options.locationId),
     ...(options.skus ? { skus: [...new Set(options.skus)] } : {}),
   });
-  const result = responseRecord(data.products, "Avify", "products");
+  return parseProductPage(data.products, page);
+}
+
+function parseProductPage(value: unknown, page: number): AvifyProductPage {
+  const result = responseRecord(value, "Avify", "products");
   if (!Array.isArray(result.products)) invalidResponse("Avify", "products.products");
   if (!Number.isSafeInteger(result.totalCount) || (result.totalCount as number) < 0) invalidResponse("Avify", "products.totalCount");
   if (!Number.isSafeInteger(result.pageSize) || (result.pageSize as number) < 1) invalidResponse("Avify", "products.pageSize");
   return { products: result.products.map(product), page, pageSize: result.pageSize as number, totalCount: result.totalCount as number };
+}
+
+export type InventoryPage = { scope: "catalog" | "stock"; page: number };
+
+/** Pair global prices and local stock without assuming their pages contain the same SKUs. */
+export async function getInventoryPages(requests: InventoryPage[], location: number | null, pageSize: number) {
+  if (location === null) {
+    const [request] = requests;
+    return [{ ...request, ...await getAvifyProducts({ page: request.page, pageSize, locationId: null }) }];
+  }
+  const fields = requests.map(({ scope, page }) => {
+    const local = scope === "stock";
+    const number = integerInRange(page, 1, 2_147_483_647, "page");
+    return `${scope}${number}: products(pageNum: ${number}, pageSize: $pageSize${local ? ", locationId: $locationId" : ""}) {
+      ${local ? STOCK_FIELDS : PRODUCT_FIELDS}
+    }`;
+  });
+  const withStock = requests.some(request => request.scope === "stock");
+  const query = `query DnatureInventory($pageSize: Int${withStock ? ", $locationId: Int" : ""}) { ${fields.join("\n")} }`;
+  const data = await queryAvify(query, { pageSize, ...(withStock ? { locationId: location } : {}) });
+  return requests.map(({ scope, page }) => ({ scope, ...parseProductPage(data[scope + page], page) }));
 }

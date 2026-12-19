@@ -94,6 +94,7 @@ test("switching pets separates quotes and referrals and preserves answers for ed
   await expect(page.getByRole("article")).toHaveCount(0);
   await page.getByRole("button", { name: "Editar respuestas y recalcular" }).click();
   await expect(page.getByRole("article", { name: "Información de Luna" })).toContainText("20 kg");
+  await page.getByRole("tab", { name: /Toby/ }).click();
   await expect(page.getByRole("article", { name: "Información de Toby" })).toContainText("5 kg");
 });
 
@@ -116,7 +117,7 @@ test("correcting one pet’s allergy answer keeps the other pets’ estimates an
   await expect(toby.getByText(/Marcaste «No lo sé»/)).toBeVisible();
   await expect(page.getByRole("region", { name: "Paquetes para Toby" })).toHaveCount(0);
   await toby.getByRole("button", { name: "Corregir respuesta de alergias" }).click();
-  const form = page.getByRole("form", { name: "Datos de Toby" });
+  const form = page.getByRole("form", { name: "Últimos detalles · Toby" });
   await form.getByRole("combobox", { name: "¿Tiene alergias o restricciones alimentarias?" }).click();
   await page.getByRole("listbox").getByRole("option", { name: "No", exact: true }).click();
   await form.getByRole("button", { name: "Guardar y revisar" }).click();
@@ -222,7 +223,7 @@ test("returning visitors can add and edit pets in the drawer without losing save
 
   await nina.getByRole("button", { name: "Completar perfil de Nina" }).click();
   const feeding = page.getByRole("dialog", { name: "Alimentación de Nina" });
-  await expect(feeding.getByRole("heading", { name: "Datos esenciales" })).toBeVisible();
+  await expect(feeding.getByRole("form", { name: "Datos esenciales · Nina" })).toBeVisible();
   await feeding.getByRole("combobox", { name: "Etapa de vida" }).click();
   await feeding.getByRole("option", { name: "Adulto", exact: true }).click();
   await expect(feeding.getByRole("combobox", { name: "Etapa de vida" })).toHaveText("Adulto");
@@ -233,4 +234,76 @@ test("returning visitors can add and edit pets in the drawer without losing save
   await revisit.goto("/mi-dnature/mis-mascotas");
   await expect(revisit.getByRole("article", { name: "Perfil de Nina", exact: true })).toContainText("Border Collie");
   await expect(revisit.getByRole("article", { name: "Perfil de Tobías", exact: true })).toContainText("150 g");
+});
+
+test("one household quote keeps individual portions and resets the price after a selection changes", async ({ page }, testInfo) => {
+  await results(page, true);
+  const planner = page.getByRole("region", { name: "Compra familiar", exact: true });
+  await expect(planner.getByRole("combobox", { name: "Milo" })).toHaveCount(0);
+  const requests: unknown[] = [];
+  await page.route("**/api/feeding/quote", (route) => {
+    const input = route.request().postDataJSON();
+    requests.push(input.selections.map(({ pet, choice }: { pet: { id: string }; choice: string }) => [pet.id, choice]));
+    return route.fulfill({ json: {
+      engineVersion: previewQuote.engineVersion, ready: true, days: input.days, issues: [],
+      lines: previewQuote.pets[0].packages[0].lines, packagingSavings: 10000,
+      portions: [{ id: "pet-1", name: "Luna", mix: 600, complement: 0, packageName: "Base", notes: [] },
+        { id: "pet-2", name: "Toby", mix: 150, complement: 0, packageName: "Base", notes: [] }],
+      mixes: [{ name: "Complete de res", required: 21000, remaining: 0 }],
+      totals: { subtotal: 77000, discount: 2310, iva: 9710, total: 84400, delivery: null },
+    } });
+  });
+  await planner.getByRole("button", { name: "Calcular compra familiar" }).click();
+  await expect(planner.getByRole("status").getByText("₡84 400", { exact: true })).toBeVisible();
+  expect(requests).toEqual([[["pet-1", "base"], ["pet-2", "base"]]]);
+  await expect(planner.getByText("Descuento por monto")).toBeVisible();
+  await expect(planner.getByText("150 g de mezcla al día")).toBeVisible();
+  const add = planner.getByRole("button", { name: "Agregar compra familiar al carrito" });
+  await expect(add).toBeVisible();
+  await planner.screenshot({ path: testInfo.outputPath("household.png") });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await planner.getByRole("combobox", { name: "Toby" }).click();
+  await page.getByRole("option", { name: "No incluir" }).click();
+  await expect(add).toHaveCount(0);
+  await expect(planner.getByRole("button", { name: "Calcular compra familiar" })).toBeDisabled();
+});
+
+test("price changes require confirmation and a later stock failure leaves the cart untouched", async ({page}) => {
+  await results(page);
+  const base = page.getByRole("article", { name:"Paquete Base", exact:true });
+  const updated = structuredClone(previewQuote);
+  const pack = updated.pets[0].packages[0];
+  pack.lines[0].price += 100;
+  pack.subtotal += 1700;
+  pack.iva = Math.round(pack.subtotal * .13);
+  pack.total = pack.subtotal + pack.iva;
+  await page.route("**/api/feeding/quote", route => route.fulfill({json:updated}));
+  await base.getByRole("button",{name:"Agregar paquete Base al carrito"}).click();
+  await expect(base.getByText(/Cambió tu propuesta/)).toBeVisible();
+  pack.ready = false;
+  pack.issues = ["No hay existencias suficientes."];
+  await base.getByRole("button",{name:"Confirmar propuesta actualizada"}).click();
+  await expect(base.getByRole("alert")).toContainText("No hay existencias suficientes.");
+  await expect(base.getByRole("alert")).toContainText("No se agregó ningún producto.");
+});
+
+test("a returning guest can review a saved estimate against the real catalog and add the updated package", async ({page}) => {
+  test.skip(process.env.DNATURE_LIVE_CATALOG !== "1", "Requires the read-only catalog credentials.");
+  test.setTimeout(90_000);
+  await results(page);
+  await page.getByRole("button", {name:"Ver mis mascotas"}).click();
+  await page.unroute("**/api/feeding/quote");
+  await page.getByText("Ver paquetes guardados").click();
+  const base = page.getByRole("article", {name:"Paquete Base",exact:true});
+  await base.getByRole("button",{name:"Agregar paquete Base al carrito"}).click();
+  const confirm = base.getByRole("button",{name:"Confirmar propuesta actualizada"});
+  await expect(confirm).toBeVisible({timeout:25_000});
+  expect(await page.evaluate(()=>localStorage.getItem("dnature.cart.v1"))).toBeNull();
+  await confirm.click();
+  await expect(base.getByText("Paquete agregado.", {exact:false})).toBeVisible({timeout:35_000});
+  const items = await page.evaluate(()=>JSON.parse(localStorage.getItem("dnature.cart.v1") ?? "[]"));
+  expect(items.length).toBeGreaterThan(0);
+  expect(items.every((item:{price:number;quantity:number})=>item.price>0&&item.quantity>0)).toBeTruthy();
+  await base.getByRole("link",{name:"Ver carrito",exact:true}).click();
+  await expect(page).toHaveURL(/\/carrito$/);
 });

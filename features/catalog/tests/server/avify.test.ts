@@ -24,8 +24,8 @@ test("products use the documented api-key header and location-scoped pagination"
     assert.equal(headers.get("api-key"), "test-avify-secret");
     assert.equal(headers.get("Authorization"), null);
     const body = JSON.parse(init.body as string);
-    assert.deepEqual(body.variables, { pageNum: 2, pageSize: 10, locationId: 17, selectMode: "S", skus: ["DN-001"] });
-    assert.doesNotMatch(body.query, /\bcost\b|\bcustomer\b|\bmutation\b/);
+    assert.deepEqual(body.variables, { pageNum: 2, pageSize: 10, locationId: 17, skus: ["DN-001"] });
+    assert.doesNotMatch(body.query, /selectMode/); assert.match(body.query, /qty reserved onDemand/); assert.doesNotMatch(body.query, /\bcost\b|\bcustomer\b|\bmutation\b/);
     return Response.json({ data: { products: { products: [product], pageSize: 10, totalCount: 101 } } });
   });
   const page = await getAvifyProducts({ page: 2, pageSize: 10, skus: ["DN-001"] });

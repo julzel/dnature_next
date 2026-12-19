@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import source from "../../data/product-reference.generated.json";
-import bindings from "../../data/product-reference-bindings.json";
+import { onlineBindings as bindings } from "@dnature/feeding-engine/catalog";
 import { parseProductReference } from "../../lib/parse-product-reference";
 import { productReference } from "../../lib/product-reference";
 import { joinProducts } from "../../lib/join-products";
@@ -64,6 +64,7 @@ function pair(sku: string, name = "Nombre actualizado") {
 test("SKU bindings enrich the detail without replacing CMS copy or live offers", () => {
   const binding = bindings.find((item) => item.row === 85)!;
   const { commerce, content } = pair(binding.sku);
+  commerce.name = binding.avifyName!;
   const [product] = joinProducts([commerce], [content], []);
   const detail = buildProductDetail(product, [product]);
   assert.equal(detail.name, "Nombre actualizado");
@@ -75,6 +76,7 @@ test("SKU bindings enrich the detail without replacing CMS copy or live offers",
   const [unmatched] = joinProducts([unrelated.commerce], [unrelated.content], []);
   assert.equal(unmatched.reference, undefined);
   assert.equal(buildProductDetail(unmatched, [unmatched]).reference, null);
+  assert.deepEqual(buildProductDetail(unmatched, [unmatched]).options, []);
 });
 
 test("excluded and pending rows cannot reach any public joined catalog consumer", () => {

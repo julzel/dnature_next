@@ -1,5 +1,18 @@
 # Preguntas frecuentes
 
+The public FAQ contains 70 questions in seven topics. The December 2026
+review of `Preguntas frecuentes.pdf` revised 56 existing entries and added
+five. Entries marked `faq_pdf_revision` reflect this review. A null
+`source_question_id` identifies a new question absent from the development
+archive. Earlier answer hashes below describe the historical review.
+
+The PDF leaves the age and weight question blank. Its answer draws on the
+existing puppy guidance and linked CDC and WSAVA sources. The transition
+example retains the proportions and omits overlapping day ranges. The PDF
+both allows one refreeze and discourages refreezing, so the public answer
+keeps the guide's recommendation to avoid it. The feline fasting answer
+links to Cornell and encourages prompt veterinary advice.
+
 `data/development-faq.json` preserves the seven categories and 65 questions,
 including original answer blocks and links, from the remote `development`
 branch. Its tracked commit and Git blob are recorded in the JSON; the blob was
@@ -65,7 +78,7 @@ Back/Forward. A question link also opens its answer and moves keyboard focus to
 its summary. Each answer can copy a bookmarkable link; when clipboard access is
 blocked (including some HTTP/local browsers), a labeled, selectable URL is shown.
 Native disclosures allow more than one answer to remain open, animate when
-supported, and respect reduced motion. All 65 answers and source links remain in
+supported, and respect reduced motion. All answers and source links remain in
 the server-rendered HTML and readable without JavaScript. Search and clipboard
 controls are hidden in that fallback. Public nutritional and business answers
 remain in `data/faq.json`; this redesign does not introduce new health claims.

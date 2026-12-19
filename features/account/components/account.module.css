@@ -78,6 +78,7 @@
 .bio { display: grid; grid-template-columns: 30% minmax(0, 1fr); align-items: center; gap: var(--dn-space-4); }
 .bio > img { width: 100%; max-inline-size: 240px; height: auto; }
 .bio p { margin-block-start: var(--dn-space-1); font-size: .875rem; color: var(--dn-text-secondary); }
+.bio .portion { margin-block-start: var(--dn-space-4); border-block-start: 1px solid var(--dn-border-default); padding-block-start: var(--dn-space-2); }
 .bio strong { color: var(--dn-surface-dark); }
 .chart { grid-column: 1 / -1; font-size: .8125rem; font-weight: 700; }
 .chart svg { display: block; inline-size: 100%; max-block-size: 96px; margin-block-start: var(--dn-space-3); }

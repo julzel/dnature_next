@@ -9,7 +9,7 @@ function product(sku: string, options: { qty?: number; price?: number; category?
   return {
     sku,
     commerce: {
-      id: sku, sku, name: `Avify ${sku}`, status: "inactive", price, salePrice: null, qty,
+      id: sku, sku, name: `Avify ${sku}`, status: "active", price, salePrice: null, qty,
       slug: sku, type: "simple", description: null,
       categories: [{ id: "1", label: category, parentId: null }], children: [],
     },

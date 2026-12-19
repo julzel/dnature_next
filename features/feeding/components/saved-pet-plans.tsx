@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { MAX_PETS, type PetProfile } from "@/features/experience/data/pet-profiles";
 import type { SavedFeedingPlan } from "../lib/saved-feeding-plans";
+import { HouseholdPlanner } from "./household-planner";
 import { SavedPetPlanRow } from "./saved-pet-plan-row";
 import styles from "./saved-pet-plans.module.css";
 
@@ -29,6 +30,7 @@ export function SavedPetPlans({ pets, plans, onAdd, onEditProfile, onEditFeeding
       {pets.length < MAX_PETS ? <Button type="button" onClick={handleAdd}><Plus size={20} aria-hidden="true" />Agregar mascota</Button>
         : <p>Alcanzaste el máximo de {MAX_PETS} mascotas.</p>}
     </header>
+    <HouseholdPlanner key={plans.map(plan => plan.calculatedAt).join()} plans={plans} />
     <ul className={styles.pets} aria-label="Tus mascotas">
       {pets.map((pet) => <SavedPetPlanRow key={pet.id} pet={pet} plan={plans.find(({ pet: saved }) => saved.id === pet.id)}
         onEditProfile={onEditProfile} onEditFeeding={onEditFeeding} />)}

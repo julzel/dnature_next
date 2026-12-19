@@ -22,7 +22,7 @@ deployment environment. `.env.example` documents them without credentials.
 | --- | --- |
 | `AVIFY_GRAPHQL_URL` | Exact HTTPS GraphQL endpoint supplied by Avify |
 | `AVIFY_API_KEY` | Sent in Avify's `api-key` header, not as a Bearer token |
-| `AVIFY_LOCATION_ID` | Optional positive integer for location-scoped stock; blank means global stock |
+| `AVIFY_LOCATION_ID` | Set to 1815 for online quotes, cart and checkout |
 | `CONTENTFUL_SPACE_ID` | Existing Contentful space |
 | `CONTENTFUL_ENVIRONMENT_ID` | Existing environment or alias; defaults to `master` |
 | `CONTENTFUL_DELIVERY_API_KEY` | Read-only, published Content Delivery API access |
@@ -118,22 +118,22 @@ keeps `commerce` and `editorial` separate; `editorial.images` contains the
 published, resolved image assets. Missing or unpublished image links are omitted.
 Duplicate published SKU mappings fail rather than choosing one arbitrarily.
 
-Full-catalog reads request Avify pages of 100 and Contentful pages of 1000,
-joining in memory instead of doing one CMS request per product. The Contentful
-snapshot is cached with a five-minute revalidation period and tagged
-`contentful-products`; Avify price and stock are fetched on each uncached catalog call.
-The cache currently refreshes by time, with no webhook configured. Product UIs
-should still apply their own visibility and purchase rules to Avify statuses,
-quantities, and prices. Avify's `totalCount` can exceed the number of selectable
-products by one; the loader accepts a short final page but rejects empty pages
-before the end of the reported pagination range.
+The storefront batches global Avify offers and warehouse stock in one GraphQL
+operation while paginating each feed independently. The first read discovers
+the page counts. Later reads use those counts to request up to three pages per
+feed together. Each refresh checks the new totals, follows any additional
+pages and matches warehouse quantities by exact SKU. Missing records stay unknown.
+Duplicate or incomplete pages block the snapshot. Two short retries are allowed
+for rate-limited inventory reads. Quoting, cart validation and checkout always
+request fresh publication and inventory data. The browse cache revalidates
+Contentful after five minutes and Avify after 30 seconds.
 
 The shared join also applies the local source reference from
-`docs/SEO-GEO/catalog-products.md`, using explicit parent-SKU/row bindings in
-`features/catalog/data/product-reference-bindings.json`. Bound `Excluir` and
+`docs/SEO-GEO/catalog-products.md`, using explicit parent-SKU/row bindings from
+`@dnature/feeding-engine/catalog`. Bound `Excluir` and
 `Continuidad pendiente` records are omitted from all public consumers. Other
-bound records receive descriptive profile data; unmapped products retain their
-existing CMS/commerce content. The source never overrides price, inventory,
+bound records receive descriptive profile data; unmapped products keep their
+editorial pages and remain unavailable for purchase until reviewed. The source never overrides price, inventory,
 variants, ingredients, or images. See [product detail](../features/product/README.md)
 for import commands, inspected coverage, and the public-field boundary.
 
@@ -144,8 +144,7 @@ shows up to five product previews in a horizontally scrollable row,
 ordered by units sold in completed or processing orders over the last 30 days.
 Variant sales count toward the parent SKU. The shared sales ranking cache
 revalidates hourly; the catalog snapshot supplies current prices and stock.
-Availability is based on positive quantity because Avify currently reports all
-parent product statuses as `inactive`; unavailable products show “Agotado”.
+Availability requires active parent and variant statuses, a positive SKU price and finite stock after reservations.
 Category and search filters use query
 parameters, with the canonical URL remaining `/productos`. Product previews link
 to `/producto/<Contentful urlSlug>` (SKU fallback); detail pages provide
@@ -162,9 +161,7 @@ price. A configurable product uses the lowest priced stocked active variant and
 displays “Desde”. The sales ranking is cached for one hour. Prices and stock
 share the catalog’s 30-second revalidation window. Cart additions and checkout
 validate against fresh inventory. The section streams a loading state and offers a retry
-action on upstream errors. Avify currently marks every returned parent product
-`inactive`, including stocked simple products, so this feature uses quantity
-rather than parent status to decide whether a card appears.
+action on upstream errors.
 
 ## Fetching, caching, and errors
 

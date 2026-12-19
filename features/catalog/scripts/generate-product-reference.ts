@@ -3,13 +3,15 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseProductReference } from "../lib/parse-product-reference";
 import type { CatalogReferenceSource } from "../types/product-reference";
-import bindings from "../data/product-reference-bindings.json";
+import { onlineBindings as bindings } from "@dnature/feeding-engine/catalog";
+import engineCatalog from "@dnature/feeding-engine/catalog-source";
 
 async function main() {
   const source = "docs/SEO-GEO/catalog-products.md";
   const markdown = await readFile(resolve(source), "utf8");
   const workbookSha256 = markdown.match(/SHA-256 ([a-f0-9]{64})/)?.[1];
   if (!workbookSha256) throw new Error("The catalog source must identify its workbook SHA-256.");
+  if (workbookSha256 !== engineCatalog.sha256) throw new Error("The storefront reference and feeding engine use different workbooks.");
   const data: CatalogReferenceSource = {
     source,
     sourceSha256: createHash("sha256").update(markdown).digest("hex"),

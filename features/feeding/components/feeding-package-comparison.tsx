@@ -1,10 +1,11 @@
 import { useId, useState, type ChangeEvent } from "react";
 import { formatCatalogPrice } from "@/features/catalog/lib/catalog-money";
-import type { FeedingResult } from "../lib/result";
+import type { SavedFeedingPlan } from "../lib/saved-feeding-plans";
 import { FeedingPackage } from "./feeding-package";
 import styles from "./feeding-results.module.css";
 
-export function FeedingPackageComparison({ result, days, savedDate }: { result: FeedingResult; days: number; savedDate?: string }) {
+export function FeedingPackageComparison({ plan, savedDate }: { plan: SavedFeedingPlan; savedDate?: string }) {
+  const { result, days } = plan;
   const available = result.packages.filter((pack) => pack.ready).sort((a, b) => a.total - b.total);
   const [selected, setSelected] = useState(available[0]?.id ?? result.packages[0]?.id);
   const group = useId();
@@ -23,6 +24,6 @@ export function FeedingPackageComparison({ result, days, savedDate }: { result: 
       </label>)}</div>
       <p className="sr-only" role="status">Mostrando el paquete {result.packages.find((pack) => pack.id === selected)?.name} para {result.name}.</p>
     </fieldset>
-    <div className={styles.packages}>{result.packages.map((pack) => <FeedingPackage key={pack.id} pack={pack} days={days} pet={result} active={selected === pack.id} savedDate={savedDate} />)}</div>
+    <div className={styles.packages}>{result.packages.map((pack) => <FeedingPackage key={plan.calculatedAt + pack.id} profile={plan.pet} pack={pack} days={days} pet={result} active={selected === pack.id} savedDate={savedDate} />)}</div>
   </>;
 }

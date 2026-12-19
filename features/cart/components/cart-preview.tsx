@@ -12,7 +12,7 @@ import styles from "./cart-drawer.module.css";
 export default function CartPreview({ onClose }: { onClose: () => void }) {
   const { items, ready, error } = useCart();
   const { hasEdits, handleItemEditing } = useCartEdits(items);
-  const { subtotal } = orderTotals(items, "", "");
+  const { subtotal, discount = 0 } = orderTotals(items, "", "");
 
   function handleViewCart(event: { preventDefault: () => void }) {
     if (hasEdits) {
@@ -47,7 +47,7 @@ export default function CartPreview({ onClose }: { onClose: () => void }) {
       <div className={styles.footer}>
         {items.length > 0 && (
           <p className={styles.subtotal} aria-live="polite" aria-atomic="true">
-            Subtotal de productos <strong>{formatCatalogPrice(subtotal)}</strong>
+            {discount ? "Subtotal con descuento" : "Subtotal de productos"} <strong>{formatCatalogPrice(subtotal - discount)}</strong>
           </p>
         )}
         {hasEdits && <p role="status">Actualizá las cantidades pendientes para continuar.</p>}

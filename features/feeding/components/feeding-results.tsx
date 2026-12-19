@@ -6,12 +6,14 @@ import { Select } from "@/components/select";
 import type { PetProfile } from "@/features/experience/data/pet-profiles";
 import type { FeedingAnswers } from "../data/questions";
 import { feedingPlanDate, type SavedFeedingPlan } from "../lib/saved-feeding-plans";
+import { HouseholdPlanner } from "./household-planner";
 import { PetFeedingResult } from "./pet-feeding-result";
 import styles from "./feeding-results.module.css";
 
 type Props = {
   guest?: boolean;
   plans: SavedFeedingPlan[];
+  householdPlans?: SavedFeedingPlan[];
   freshIds: string[];
   pets: PetProfile[];
   answers: FeedingAnswers;
@@ -22,7 +24,7 @@ type Props = {
   onShowPets: () => void;
 };
 
-export function FeedingResults({ guest, plans, freshIds, pets, answers, headingRef, onEdit, onEditAllergies, initialPetId, onShowPets }: Props) {
+export function FeedingResults({ guest, plans, householdPlans = plans, freshIds, pets, answers, headingRef, onEdit, onEditAllergies, initialPetId, onShowPets }: Props) {
   const [activeId, setActiveId] = useState(initialPetId ?? plans[0].pet.id);
   const plan = plans.find(({ pet }) => pet.id === activeId) ?? plans[0];
   const active = plan.result;
@@ -48,11 +50,12 @@ export function FeedingResults({ guest, plans, freshIds, pets, answers, headingR
       </div>
       {guest && <a href="/mi-dnature" className={styles.saveAccount}><UserRoundPlus size={18} aria-hidden="true" />Guardar en Mi DNAture</a>}
     </header>
+    <HouseholdPlanner plans={householdPlans} />
     {multiple && <div className={styles.petSwitch}>
       <Select label="Ver la propuesta de" value={active.id} options={plans.map(({ pet }) => ({ value: pet.id, label: pet.name }))} onValueChange={handlePetChange} autocomplete={plans.length > 6} />
       <p>Elegí una mascota para ver su estimación o saber si necesita una revisión.</p>
       <span className="sr-only" role="status">{active.review ? `${active.name} necesita una revisión individual.` : `Mostrando la propuesta de ${active.name}.`}</span>
     </div>}
-    <PetFeedingResult key={active.id} result={active} days={plan.days} savedDate={savedDate} pet={profile} answers={answers} onEditAllergies={canEditAllergies ? handleEditAllergies : undefined} />
+    <PetFeedingResult key={active.id} plan={plan} savedDate={savedDate} pet={profile} answers={answers} onEditAllergies={canEditAllergies ? handleEditAllergies : undefined} />
   </div>;
 }

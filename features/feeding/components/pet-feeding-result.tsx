@@ -6,13 +6,14 @@ import contact from "@/features/contact/data/contact.json";
 import { getBreedArtwork } from "@/features/experience/data/pet-breeds";
 import type { PetProfile } from "@/features/experience/data/pet-profiles";
 import { answerLabel, type FeedingAnswers } from "../data/questions";
-import type { FeedingResult } from "../lib/result";
+import type { SavedFeedingPlan } from "../lib/saved-feeding-plans";
 import { FeedingPackageSection } from "./feeding-package-section";
 import styles from "./feeding-results.module.css";
 
-type Props = { result: FeedingResult; days: number; savedDate?: string; pet: PetProfile; answers: FeedingAnswers; onEditAllergies?: () => void };
+type Props = { plan: SavedFeedingPlan; savedDate?: string; pet: PetProfile; answers: FeedingAnswers; onEditAllergies?: () => void };
 
-export function PetFeedingResult({ result, days, savedDate, pet, answers, onEditAllergies }: Props) {
+export function PetFeedingResult({ plan, savedDate, pet, answers, onEditAllergies }: Props) {
+  const { result } = plan;
   const activity = answerLabel("activity", answers[`${pet.id}.activity`]);
   const gramsPerMeal = result.meals && result.dailyGrams ? Math.round(result.dailyGrams / result.meals * 10) / 10 : null;
 
@@ -51,7 +52,7 @@ export function PetFeedingResult({ result, days, savedDate, pet, answers, onEdit
           <p>Es una estimación orientativa del calculador DNAture. Revisá su evolución y ajustá la porción con un profesional.</p>
         </div>
       </details>
-      <FeedingPackageSection result={result} days={days} savedDate={savedDate} />
+      <FeedingPackageSection plan={plan} savedDate={savedDate} />
       <footer className={styles.support}>
         <div><p className={styles.overline}>Lo elegimos juntos</p><h2>¿Cuál va mejor con {result.name}?</h2><p>Si tenés dudas, conversemos sobre las opciones y su rutina.</p></div>
         <ArrowCta label="Ayudame a elegir" href={contact.whatsapp.url} target="_blank" rel="noopener noreferrer" tone="light" />
