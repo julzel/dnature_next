@@ -59,7 +59,7 @@
           "label": "¿En qué se diferencia del concentrado?",
           "answer_id": "natural-vs-concentrado",
           "details": [
-            { "answer_id": "que-es-alimentacion-natural", "label": "¿Qué es la alimentación natural?" },
+            { "answer_id": "que-es-alimentacion-natural", "label": "¿Qué es la alimentación natural?", "aliases": ["alimentación natural", "comida natural"] },
             { "answer_id": "natural-vs-barf", "label": "¿Es lo mismo que BARF?", "aliases": ["BARF", "qué es BARF"] }
           ],
           "related": ["costo-vs-concentrado", "como-hacer-transicion"]
@@ -76,8 +76,8 @@
           "details": [
             { "answer_id": "calculo-racion", "label": "¿Cómo calculan la ración de mi perro?" }
           ],
-          "related": ["cantidad-diaria", "costo-alimentacion", "presentaciones-pequenas"],
-          "aliases": ["porción", "cuánto le doy", "cuánto le doy a mi perro", "cuánto le doy a mi gato", "cuántos gramos al día"]
+          "related": ["cantidad-diaria", "frecuencia-perros-gatos", "costo-alimentacion", "presentaciones-pequenas"],
+          "aliases": ["porción", "ración", "raciones", "cuánto le doy", "cuánto le doy a mi perro", "cuánto le doy a mi gato", "cuántos gramos al día"]
         },
         {
           "label": "¿Cuánto le sirvo en cada comida?",
@@ -129,7 +129,7 @@
             { "answer_id": "anticipacion-pedido", "label": "¿Con cuánta anticipación tengo que pedir?", "aliases": ["hasta qué hora puedo pedir"] }
           ],
           "related": ["zonas-entrega", "retiro-de-pedido", "metodos-de-pago"],
-          "aliases": ["cómo compro", "dónde hago el pedido"]
+          "aliases": ["cómo compro", "dónde hago el pedido", "pedido", "quiero comprar", "quiero hacer mi primer pedido"]
         },
         {
           "label": "¿Cómo pago?",
@@ -167,7 +167,7 @@
           "label": "¿Cuánto cuesta el envío?",
           "answer_id": "costo-envio",
           "related": ["zonas-entrega", "retiro-de-pedido"],
-          "aliases": ["costo de envío", "cuánto cobran por llevarlo"]
+          "aliases": ["costo de envío", "precio envío", "cuánto cobran por llevarlo", "flete"]
         },
         {
           "label": "¿Qué día me entregan?",
@@ -212,7 +212,7 @@
             { "answer_id": "tiempo-descongelada", "label": "¿Cuánto dura en el congelador?", "aliases": ["cuánto dura congelada"] }
           ],
           "related": ["volver-a-congelar", "comida-danada"],
-          "aliases": ["cuánto dura descongelada", "cuánto dura en el refrigerador"]
+          "aliases": ["cuánto dura descongelada", "cuánto dura en el refrigerador", "cuánto dura en la nevera"]
         },
         {
           "label": "¿Puedo volver a congelarlo?",
@@ -296,7 +296,7 @@
           "label": "Mi gato dejó de comer. ¿Qué hago?",
           "answer_id": "ayuno-en-gatos",
           "related": ["gato-no-quiere-comer"],
-          "aliases": ["mi gato dejó de comer", "mi gata dejó de comer", "mi gato no quiere comer", "mi gato no come nada", "mi gato come mucho menos"]
+          "aliases": ["mi gato dejó de comer", "mi gata dejó de comer", "mi gato no quiere comer", "mi gata no quiere comer", "mi gato no come", "mi gata no come", "mi gato no come nada", "mi gato come mucho menos"]
         },
         {
           "label": "¿Qué hago si tiene problemas digestivos?",
@@ -355,18 +355,22 @@
   ],
   "paths": [
     {
+      "id": "primera-compra",
       "label": "Es mi primera compra",
       "answers": ["complete-vs-mezclas", "saber-cuanto-necesita", "costo-alimentacion", "hacer-pedido", "almacenar-comida", "descongelar-correctamente", "como-hacer-transicion", "cantidad-diaria"]
     },
     {
+      "id": "pedido-recibido",
       "label": "Ya recibí el pedido",
       "answers": ["almacenar-comida", "descongelar-correctamente", "duracion-refrigeracion", "cantidad-diaria", "calentar-comida"]
     },
     {
+      "id": "gatos",
       "label": "Tengo un gato",
       "answers": ["gatos-pueden-comer", "diferencia-perros-gatos", "saber-cuanto-necesita", "frecuencia-perros-gatos", "transicion-gato-concentrado", "gato-no-quiere-comer", "ayuno-en-gatos", "suplementos-para-gatos"]
     },
     {
+      "id": "ayuda",
       "label": "Algo salió mal",
       "answers": ["ayuno-en-gatos", "problemas-digestivos", "cristales-estruvita", "comida-danada", "volver-a-congelar", "no-estoy-en-casa", "cambios-pedido"]
     }

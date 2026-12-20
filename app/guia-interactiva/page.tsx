@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 export const metadata = pageMetadata({
   path: "/guia-interactiva",
   title: "Guía interactiva",
-  description: "Explorá una constelación de temas en esta demostración interactiva de DNAture.",
+  description: "Buscá respuestas sobre las recetas de DNAture, las porciones, la entrega y la preparación de la comida de tu perro o gato.",
   indexable: false,
 });
 

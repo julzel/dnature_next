@@ -1,6 +1,6 @@
 # De la primera compra al primer plato
 
-Propuesta para ordenar las 70 preguntas de DNAture. El [índice de la guía](data/customer-guide.json) usa las [respuestas vigentes](data/faq.json). La FAQ pública y la demo siguen como estaban.
+Propuesta para ordenar las 70 preguntas de DNAture. El [índice de la guía](data/customer-guide.json) usa las [respuestas vigentes](data/faq.json). La guía interactiva usa este orden y la FAQ pública conserva sus categorías originales.
 
 **¿Cuánto le doy?** Hoy hay que buscar entre *Alimentación natural*, *Pedidos y entregas*, *Precios y planes* y *Para gatos*. En la propuesta, **Porciones y horarios** reúne cuatro decisiones. Primero se estima el total del día, luego se reparte entre comidas, se revisa la frecuencia y se identifica cuándo conviene ajustar la cantidad. Quien ya conoce el total puede ir directo al reparto.
 

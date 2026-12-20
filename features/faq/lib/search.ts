@@ -1,8 +1,5 @@
 import faq from "../data/faq.json";
-
-export function normalizeFaqText(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es").trim();
-}
+import { normalizeFaqText } from "./normalize";
 
 const searchIndex = new Map(faq.questions.map((question) => {
   const topic = faq.topics.find((item) => item.id === question.topic_id);

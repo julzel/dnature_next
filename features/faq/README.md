@@ -1,6 +1,6 @@
 # Preguntas frecuentes
 
-## Customer guide proposal
+## Interactive guide
 
 The [Spanish review and full index](organizacion.md) groups the current FAQ by
 customer task. [The ordered map](data/customer-guide.json) references existing
@@ -8,9 +8,11 @@ question IDs. Each task opens its `answer_id` directly. Optional `details` belon
 to that task, while `related` and `paths` reuse answers from elsewhere. Only
 identical answers with matching sources and links may use `duplicate_of`.
 
-`findGuideAnswer` in [the draft lookup](lib/customer-guide.ts) resolves a known
+`findGuideAnswer` in [the guide lookup](lib/customer-guide.ts) resolves a known
 question, label or alternate phrase. An unknown phrase returns `undefined`.
-Neither the FAQ page nor the interactive demo imports the draft. Run
+The [interactive guide](../guide-map/search.ts) uses that match first, then
+ranks partial queries using titles, alternate phrases and answer text.
+The public FAQ retains its independent search and topic filters. Run
 `node --import tsx --test features/faq/tests/server/customer-guide.test.ts`
 to check coverage, destinations and phrase collisions after edits.
 

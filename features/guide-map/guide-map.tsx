@@ -1,16 +1,15 @@
 "use client";
 
-import {
-  useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ChangeEvent,
-  type FormEvent, type KeyboardEvent,
-} from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Hand, List, LocateFixed, Search, X } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { ArrowLeft, Hand, List, LocateFixed, Search, X } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { camera } from "./camera";
+import { GuideAnswer } from "./guide-answer";
+import { GuideSearch } from "./guide-search";
 import { Sky } from "./sky";
 import { TopicCluster } from "./topic-cluster";
-import { searchTopics, topics } from "./topics";
+import { getItem, overview, topics } from "./topics";
 import { useMapPan } from "./use-map-pan";
 import styles from "./guide-map.module.css";
 
@@ -31,50 +30,26 @@ export function GuideMap() {
   const location = useSyncExternalStore(subscribe, currentLocation, initialLocation);
   const [topicId, itemId] = location.split("/");
   const topic = topics.find(({ id }) => id === topicId);
-  const item = topic?.children.find(({ id }) => id === itemId);
-  const next = item && topic ? topic.children[(topic.children.findIndex((child) => child === item) + 1) % topic.children.length] : null;
+  const item = getItem(topic, itemId);
   const { frame, panned, resetPan, events } = useMapPan();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
-  const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
-  const finder = useRef<HTMLDivElement>(null);
-  const results = query.trim() ? searchTopics(query) : topics.map(({ id, name }) => ({ id, name, parent: "" }));
   const back = item && topic ? `#${topic.id}` : "#inicio";
   const level = item ? "detail" : topic ? "topic" : "overview";
+  const clusters = topic && !overview.includes(topic) ? [...overview, topic] : overview;
 
   useEffect(() => {
     function navigate() {
       resetPan();
       setSearching(false);
-      setQuery("");
+      if (!currentLocation() || currentLocation() === "inicio") setQuery("");
       title.current?.focus({ preventScroll: true });
     }
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, [resetPan]);
-
-  useLayoutEffect(() => {
-    if (!searching) return;
-    if (topic) input.current?.focus({ preventScroll: true });
-    // Keep the final result reachable above the software keyboard on mobile.
-    const viewport = window.visualViewport;
-    const panel = finder.current;
-    if (!viewport || !panel) return;
-    function fitResults() {
-      if (viewport && panel) {
-        const height = viewport.height + viewport.offsetTop - panel.getBoundingClientRect().top;
-        panel.style.maxHeight = `${height}px`;
-      }
-    }
-    fitResults();
-    viewport.addEventListener("resize", fitResults);
-    return () => {
-      viewport.removeEventListener("resize", fitResults);
-      panel.style.removeProperty("max-height");
-    };
-  }, [searching, topic]);
 
   function openSearch() { setSearching(true); }
 
@@ -84,21 +59,11 @@ export function GuideMap() {
     trigger.current?.focus({ preventScroll: true });
   }
 
-  function focusSearch() {
-    setQuery("");
-    input.current?.focus();
-  }
-
-  function changeQuery(event: ChangeEvent<HTMLInputElement>) {
-    setQuery(event.currentTarget.value);
-  }
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!query.trim() || !results.length) return;
-    window.location.hash = results[0].id;
-    closeSearch();
+  function chooseResult(id: string) {
+    setSearching(false);
     resetPan();
+    title.current?.focus({ preventScroll: true });
+    window.location.hash = id;
   }
 
   function handleKey(event: KeyboardEvent<HTMLElement>) {
@@ -119,7 +84,7 @@ export function GuideMap() {
       onKeyDown={handleKey}
     >
       <Sky />
-      <h1 tabIndex={-1} ref={title} className="sr-only">{item?.name ?? topic?.name ?? "Guía interactiva"}</h1>
+      <h1 tabIndex={-1} ref={title} className="sr-only">{item?.label ?? topic?.label ?? "Guía interactiva"}</h1>
       <header className={styles.bar}>
         {topic && !searching ? (
           <a href={back} className={styles.back}><ArrowLeft aria-hidden="true" />Atrás</a>
@@ -131,46 +96,18 @@ export function GuideMap() {
           <span>{searching ? "Cerrar" : topic ? "Buscar" : "Índice"}</span>
         </button>
       </header>
-      <div className={styles.canvas} {...events} inert={searching || !!item}>
+      <div className={styles.canvas} {...events} inert={searching || !!item} aria-hidden={searching || !!item}>
         <div className={styles.pan}>
           <div className={styles.world} style={camera(topic, item)}>
-            {topics.map((node) => <TopicCluster key={node.id} topic={node} current={topic} selected={item} />)}
+            {clusters.map((node) => <TopicCluster key={node.id} topic={node} current={topic} selected={item} />)}
           </div>
         </div>
       </div>
-      <div className={styles.finder} ref={finder}>
-        <form className={styles.field} role="search" onSubmit={submit}>
-          <Search aria-hidden="true" />
-          <input
-            type="search" ref={input} value={query} onFocus={openSearch}
-            onChange={changeQuery} placeholder="¿Qué querés saber?" aria-label="Buscar temas"
-            autoComplete="off" enterKeyHint="search"
-          />
-          {(!searching || query) && (
-            <button type="button" onClick={focusSearch} aria-label={query ? "Borrar búsqueda" : "Iniciar búsqueda"}>
-              {query ? <X aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
-            </button>
-          )}
-        </form>
-        {searching && (
-          <nav className={styles.results} aria-label="Índice de temas">
-            <p role="status">{!query.trim() ? "Todos los temas" : results.length ? "Resultados" : "No encontramos ese tema. Probá con otra palabra."}</p>
-            {results.map((result) => (
-              <a key={result.id} href={`#${result.id}`} onClick={closeSearch}>
-                <span>{result.name}{result.parent && <small>{result.parent}</small>}</span>
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-            ))}
-          </nav>
-        )}
-      </div>
-      {item && topic && next && !searching && (
-        <article key={item.id} className={styles.sheet} aria-label={item.name}>
-          <p className={styles.eyebrow}>{topic.name} · Demo</p>
-          <p>{item.text}</p>
-          <a href={`#${topic.id}/${next.id}`}>{next.name}<ChevronRight aria-hidden="true" /></a>
-        </article>
-      )}
+      <GuideSearch
+        searching={searching} query={query} onQuery={setQuery}
+        onOpen={openSearch} onChoose={chooseResult}
+      />
+      {item && topic && !searching && <GuideAnswer key={item.id} topic={topic} item={item} />}
       {!searching && (
         <div className={styles.bottom}>
           {topic ? (
