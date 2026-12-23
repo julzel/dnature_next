@@ -21,7 +21,7 @@ export type CatalogListing = {
   searchNames: string[];
   searchSkus: string[];
 };
-export type CatalogSort = "relevance" | "name" | "price-asc" | "price-desc";
+export type CatalogSort = "recent" | "relevance" | "name" | "price-asc" | "price-desc";
 export type CatalogFilters = {
   query: string;
   categoryIds: string[];
@@ -163,7 +163,7 @@ export function filterCatalog(
 
   const ranks = new Map(search && filters.sort === "relevance"
     ? products.map((product) => [product.sku, searchRank(product, search, words)]) : []);
-  products.sort((a, b) => {
+  if (filters.sort !== "recent") products.sort((a, b) => {
     if (filters.sort === "price-asc" || filters.sort === "price-desc") {
       if (a.offer.price === null && b.offer.price !== null) return 1;
       if (b.offer.price === null && a.offer.price !== null) return -1;

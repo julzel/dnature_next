@@ -1,3 +1,4 @@
+import { FavoritesSync } from "@/features/favorites/favorites-sync";
 import { CartSync } from "@/features/cart/components/cart-sync";
 import { commerceConfig } from "@/features/orders/server/config";
 import type { Metadata } from "next";
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         {commerceConfig().enabled && <CartSync />}
+        <FavoritesSync />
         {children}
       </body>
     </html>

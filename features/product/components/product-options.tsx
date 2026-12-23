@@ -1,5 +1,6 @@
 "use client";
 
+import { FavoriteButton } from "@/features/favorites/favorite-button";
 import { Button } from "@/components/button";
 import Link from "next/link";
 import { useId, useRef, useState, useTransition, type ChangeEvent, type FormEvent } from "react";
@@ -13,7 +14,7 @@ import { useProductSelection } from "./product-selection-provider";
 import { maximumQuantity, quantityError } from "../lib/product-quantity";
 import styles from "./product-detail.module.css";
 
-export function ProductOptions({ parentSku }: { parentSku: string }) {
+export function ProductOptions({ parentSku, name }: { parentSku: string; name:string }) {
   const groupId = useId();
   const { currentOptions, setCurrentOptions, sku, setSku, quantity, setQuantity, selected } = useProductSelection();
   const [feedback, setFeedback] = useState<{ error: boolean; message: string } | null>(null);
@@ -60,9 +61,12 @@ export function ProductOptions({ parentSku }: { parentSku: string }) {
     </div>
     <div className={styles.purchaseActions}>
       <ProductQuantity value={quantity} maximum={maximum} disabled={!available || pending} onChange={handleQuantityChange} />
+      <div className={styles.buyRow}>
       <Button type="submit" disabled={!canAdd}>
         <span>{pending ? "Agregando…" : "Agregar al carrito"}</span><ShoppingCart size={20} aria-hidden="true" />
       </Button>
+      <FavoriteButton sku={parentSku} name={name} detail/>
+      </div>
     </div>
     {feedback && <p className={styles.cartFeedback} role={feedback.error ? "alert" : "status"}>{feedback.message}</p>}
     {cart.error && <p className={styles.fieldError} role="alert">{cart.error} <Link href="/carrito">Revisar carrito</Link></p>}

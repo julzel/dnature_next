@@ -1,0 +1,99 @@
+.heart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dn-space-2);
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--dn-surface-dark);
+  background: var(--dn-surface-base);
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.heart[data-detail="false"] {
+  position: absolute;
+  right: var(--dn-space-1);
+  top: var(--dn-space-1);
+}
+.heart:hover {
+  background: var(--dn-surface-cool);
+}
+.heart:disabled {
+  cursor: wait;
+}
+.heart span {
+  display: none;
+}
+@media (min-width: 640px) {
+  .heart span {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heart svg {
+    transition: transform 160ms ease;
+  }
+  .heart[aria-pressed="true"] svg {
+    transform: scale(1.08);
+  }
+  .heart[aria-busy="true"] svg {
+    animation: spin 1s linear infinite;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.toast {
+  position: fixed;
+  bottom: var(--dn-space-4);
+  inset-inline: var(--dn-space-4);
+  margin: auto;
+  width: fit-content;
+  max-width: calc(100% - var(--dn-space-8));
+  background: var(--dn-surface-dark);
+  color: white;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: var(--dn-space-3) var(--dn-space-4);
+  gap: var(--dn-space-3);
+}
+.toast button,
+.toast a,
+.intro a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--dn-space-3);
+  padding-top: calc(var(--dn-header-height) + var(--dn-space-8));
+  padding-bottom: var(--dn-space-4);
+  color: var(--dn-surface-dark);
+}
+.intro h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.1;
+}
+.intro a:first-of-type {
+  background: #ff6a00;
+  color: #092d40;
+  padding-inline: var(--dn-space-4);
+  margin-right: var(--dn-space-4);
+  text-decoration: none;
+  font-weight: 700;
+}

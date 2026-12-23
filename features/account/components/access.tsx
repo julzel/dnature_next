@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/button";
 import { Input } from "@/components/input";
 import Image from "next/image";
@@ -11,7 +12,8 @@ import { submitAuth } from "../auth-client";
 import styles from "./account.module.css";
 
 export function Access() {
-  const [register, setRegister] = useState(true);
+  const favorites = useSearchParams().get("favoritos");
+  const [register, setRegister] = useState(favorites !== "ingreso");
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -28,7 +30,7 @@ export function Access() {
     setPending(true);
     setError("");
     const message = register ? await submitAuth("sign-up/email", { ...credentials, name }) : await submitAuth("sign-in/email", credentials);
-    if (!message) { window.location.replace("/mi-dnature"); return; }
+    if (!message) { window.location.replace(favorites ? "/favoritos" : "/mi-dnature"); return; }
     setError(message);
     setPending(false);
   }

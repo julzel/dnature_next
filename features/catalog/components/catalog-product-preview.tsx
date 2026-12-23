@@ -1,3 +1,4 @@
+import { FavoriteButton } from "@/features/favorites/favorite-button";
 import Image from "next/image";
 import { productImageSrc } from "@/features/catalog/lib/product-image-src";
 import Link from "next/link";
@@ -13,12 +14,15 @@ export function CatalogProductPreview({ product, categories = [], headingLevel =
   return (
     <li className={styles.preview} style={category ? categoryStyle(category) : undefined} data-availability={product.offer.inStock ? "available" : "sold-out"}>
       <article className={styles.catalogArticle}>
+        <div className={styles.imageArea}>
         <Link href={product.path} prefetch={false} className={styles.previewImage} aria-label={`Ver ${product.name}`}>
           {product.imageUrl
             ? <Image src={productImageSrc(product.imageUrl)} alt={product.imageAlt} fill sizes="(max-width: 639px) 40vw, (max-width: 899px) 46vw, (max-width: 1279px) 33vw, 304px" />
             : <span className={styles.imageFallback} aria-hidden="true">DN</span>}
           {category && <span className={`${styles.productCategory} ${styles.categoryOverlay}`}>{category.label}</span>}
         </Link>
+        <FavoriteButton sku={product.sku} name={product.name}/>
+        </div>
         <div className={`${styles.previewDetails} ${styles.catalogDetails}`}>
           <Heading><Link href={product.path} prefetch={false} title={product.name}>{product.name}</Link></Heading>
           <p className={styles.price}>{product.offer.price !== null ? <>{product.offer.fromPrice && <span>Desde </span>}{formatCatalogPrice(product.offer.price)}</> : "Precio a consultar"}</p>

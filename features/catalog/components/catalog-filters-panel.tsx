@@ -3,15 +3,16 @@ import type { ChangeEventHandler } from "react";
 import { categoryStyle, type CatalogCategory, type CatalogFilters } from "../lib/browse-catalog";
 import styles from "./catalog-page.module.css";
 
-export function CatalogFiltersPanel({ categories, filters, counts, availableCount, onChange }: {
+export function CatalogFiltersPanel({ base, categories, filters, counts, availableCount, onChange }: {
   categories: CatalogCategory[];
+  base:string;
   filters: CatalogFilters;
   counts: Record<string, number>;
   availableCount: number;
   onChange: ChangeEventHandler<HTMLFormElement>;
 }) {
   return (
-    <form action="/productos" method="get" onChange={onChange} className={styles.filterForm}>
+    <form action={base} method="get" onChange={onChange} className={styles.filterForm}>
       <input type="hidden" name="q" value={filters.query} />
       <input type="hidden" name="orden" value={filters.sort} />
       <fieldset>

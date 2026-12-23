@@ -8,6 +8,7 @@ import contact from "@/features/contact/data/contact.json";
 import styles from "./footer.module.css";
 
 const exploreLinks = [
+  { href: "/favoritos", label: "Mis favoritos" },
   { href: "/#experiencia-personalizada", label: "Visita guiada" },
   { href: "/mi-dnature", label: "Mi DNAture y mis mascotas" },
   { href: "/productos", label: "Productos" },

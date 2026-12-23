@@ -159,6 +159,8 @@
 }
 .cartFeedback { padding-block-start: var(--dn-space-3); border-block-start: 2px solid var(--dn-surface-dark); color: var(--dn-surface-dark); font-size: 14px; line-height: 1.6; }
 .presentation[data-available="false"] { color: var(--dn-text-secondary); }
+.buyRow { display:flex; align-items:center; flex-wrap:wrap; gap:var(--dn-space-2); }
+.buyRow > button:first-child { flex:1; }
 .purchaseActions { display: grid; align-items: end; gap: var(--dn-space-4); }
 @media (min-width: 640px) {
   .purchaseActions { grid-template-columns: auto minmax(0, 1fr); }

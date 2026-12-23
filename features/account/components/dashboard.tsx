@@ -6,7 +6,7 @@ import commerceStyles from "@/features/orders/components/commerce.module.css";
 import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState, type MouseEvent } from "react";
-import { ArrowLeft, LogOut, Plus, Trash2, UserRound } from "lucide-react";
+import { ArrowLeft, Heart, LogOut, Plus, Trash2, UserRound } from "lucide-react";
 import { Drawer } from "@/components/drawer";
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { PetProfileEditor } from "@/features/experience/components/pet-profile-editor";
@@ -158,6 +158,7 @@ export function Dashboard({ customer, initial, commerce, staff }: Props) {
         </div>
         <div className={styles.tools}>
           <button className={styles.link} type="button" onClick={handleCustomer} disabled={pending} aria-label="Mi perfil"><UserRound size={19} aria-hidden="true" /><span>Mi perfil</span></button>
+          <Link className={styles.link} href="/favoritos" aria-label="Favoritos"><Heart size={19} aria-hidden="true" /><span>Favoritos</span></Link>
           <button className={styles.link} type="button" onClick={handleLogout} disabled={pending} aria-label="Cerrar sesión"><LogOut size={19} aria-hidden="true" /><span>Cerrar sesión</span></button>
         </div>
       </div>

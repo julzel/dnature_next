@@ -62,7 +62,7 @@ test("pointer selection reorders products locally and outside clicks dismiss the
   expect(documentRequests).toEqual([]);
 
   await sort.click();
-  await page.getByRole("heading", { name: "Deshidratados", exact: true }).click();
+  await page.getByRole("searchbox", { name: "Buscar productos" }).click();
   await expect(sort).toHaveAttribute("aria-expanded", "false");
   await expect(sort).toHaveText("Mayor precio");
   await sort.click();

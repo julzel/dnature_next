@@ -15,7 +15,8 @@ export function selectPopupPosition(trigger: HTMLElement) {
   const viewport = window.visualViewport;
   const top = viewport?.offsetTop ?? 0;
   const bottom = top + (viewport?.height ?? innerHeight);
-  const width = Math.min(rect.width, innerWidth - 16);
+  const minWidth = parseFloat(getComputedStyle(trigger).getPropertyValue("--select-popup-min-width")) || 0;
+  const width = Math.min(Math.max(rect.width, minWidth), innerWidth - 16);
   const gap = 12;
   const below = bottom - rect.bottom - gap - 8;
   const above = rect.top - top - gap - 8;

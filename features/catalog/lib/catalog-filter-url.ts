@@ -12,6 +12,7 @@ export function readCatalogFilters(
   params: SearchParams,
   categories: readonly CatalogCategory[],
   defaultCategoryId = categories.find((category) => categoryFilterSlug(category) === "deshidratados")?.id ?? "",
+  favorites = false,
 ): CatalogFilters {
   const requested = params.getAll("categoria");
   const selected = categories.find((category) => requested.length
@@ -22,11 +23,11 @@ export function readCatalogFilters(
     query: singleParam(params, "q").slice(0, 100),
     categoryIds: selected ? [selected.id] : [],
     inStockOnly: singleParam(params, "disponible") === "1",
-    sort: SORTS.includes(sort as CatalogSort) ? sort as CatalogSort : "relevance",
+    sort: SORTS.includes(sort as CatalogSort) ? sort as CatalogSort : favorites ? "recent" : "relevance",
   };
 }
 
-export function catalogFilterUrl(filters: CatalogFilters, categories: readonly CatalogCategory[]): string {
+export function catalogFilterUrl(filters: CatalogFilters, categories: readonly CatalogCategory[], favorites = false): string {
   const params = new URLSearchParams();
   const query = filters.query.slice(0, 100);
   if (query) params.set("q", query);
@@ -34,6 +35,7 @@ export function catalogFilterUrl(filters: CatalogFilters, categories: readonly C
   // The bare catalog URL defaults to Deshidratados.
   params.set("categoria", selected ? categoryFilterSlug(selected) : "todas");
   if (filters.inStockOnly) params.set("disponible", "1");
-  if (filters.sort !== "relevance" && SORTS.includes(filters.sort)) params.set("orden", filters.sort);
+  if ((favorites || filters.sort !== "relevance") && SORTS.includes(filters.sort)) params.set("orden", filters.sort);
+  if (favorites) return `/favoritos?${params}`;
   return params.size ? `/productos?${params}` : "/productos";
 }

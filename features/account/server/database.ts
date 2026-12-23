@@ -73,6 +73,11 @@ async function initialize(migrate = false) {
       revision INTEGER NOT NULL,
       household TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS dn_favorites (
+      owner_id TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+      parent_sku TEXT NOT NULL, saved_at TEXT NOT NULL,
+      PRIMARY KEY(owner_id, parent_sku)
+    );
     ${commerceSchema}`;
     if (db instanceof Pool) await db.query(sql);
     else db.exec(sql);

@@ -38,12 +38,23 @@
 .resultHeading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--dn-space-6); margin-block-end: var(--dn-space-6); }
 .resultHeading h2 { color: var(--dn-surface-dark); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; }
 .resultHeading p { max-inline-size: 48ch; margin-block-start: var(--dn-space-2); color: var(--dn-text-secondary); font-size: 14px; overflow-wrap: anywhere; }
-.resultActions { display: flex; flex-wrap: wrap; align-items: end; gap: var(--dn-space-2); max-inline-size: 100%; }
-.sortSelect { inline-size: 224px; }
+.resultActions { position: relative; display: flex; flex-wrap: wrap; align-items: end; gap: var(--dn-space-2); max-inline-size: 100%; }
+.sortSelect > label { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+.sortSelect, .tools .skeletonSortControl { inline-size: 48px; }
+.sortIcon { position: absolute; inset: 0; margin: auto; z-index: 1; pointer-events: none; color: var(--dn-surface-dark); }
+@media (width < 640px) {
+  .sortSelect { --select-popup-min-width: 224px; }
+  .sortSelect button[role="combobox"] { padding-inline: 0; }
+  .sortSelect button[role="combobox"] > span { position: absolute; clip-path: inset(50%); }
+  .sortSelect svg { visibility: hidden; }
+  .sortSelect select { color: transparent; padding-inline: 0; }
+  .sortSelect option { color: var(--dn-text-primary); }
+}
 .productGrid { display: grid; align-items: start; gap: var(--dn-space-6); margin: 0; padding: 0; list-style: none; }
 .preview { min-inline-size: 0; padding-block-start: var(--dn-space-6); }
 .preview article { background: var(--dn-surface-base); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.75fr); align-items: start; gap: var(--dn-space-4); min-inline-size: 0; }
 .catalogArticle { padding-block-end: var(--dn-space-4); }
+.imageArea { position:relative; }
 .previewImage { position: relative; display: grid; place-items: center; inline-size: 100%; aspect-ratio: 1; overflow: hidden; background: var(--dn-surface-base); }
 .previewImage img { object-fit: contain; }
 .collection .previewImage img { padding: var(--dn-space-2); }
@@ -77,7 +88,6 @@
 .categoryDirectory a { min-block-size: 44px; padding-block: var(--dn-space-3); color: var(--dn-surface-dark); font-size: 13px; text-underline-offset: 4px; }
 .retry { margin-block-start: var(--dn-space-6); }
 .skeletonBlock { display: block; background: var(--dn-border-default); }
-.skeletonSearchLabel { color: var(--dn-surface-dark); font-size: 14px; font-weight: 650; }
 .skeletonSearchText { inline-size: min(38%, 240px); block-size: 16px; }
 .skeletonMobileFilter { flex: 0 0 48px; block-size: 48px; border: 1px solid var(--dn-border-control); }
 .skeletonFilters { display: none; }
@@ -87,7 +97,6 @@
 .skeletonFilterRow > span:first-child { flex: 0 0 16px; block-size: 16px; }
 .skeletonFilterRow > span:last-child { inline-size: 70%; block-size: 12px; }
 .skeletonFilterRow:nth-child(3n) > span:last-child { inline-size: 56%; }
-.skeletonSort { display: grid; gap: var(--dn-space-2); color: var(--dn-text-secondary); font-size: 12px; }
 .skeletonSortControl { display: flex; align-items: center; inline-size: 224px; max-inline-size: 100%; block-size: 48px; padding-inline: var(--dn-space-4); border: 1px solid var(--dn-border-control); background: var(--dn-surface-base); }
 .skeletonSortControl::after { content: ""; inline-size: 60%; block-size: 12px; background: var(--dn-border-default); }
 .skeletonImage::after { content: ""; inline-size: 68%; aspect-ratio: 1; background: var(--dn-surface-muted); }
@@ -108,6 +117,8 @@
   .categoryOverlay { display: block; }
   .searchForm { max-inline-size: 760px; margin-inline-start: auto; }
   .searchIcon { display: block; }
+  .sortIcon { display: none; }
+  .sortSelect, .tools .skeletonSortControl { inline-size: 224px; }
   .mobileFilterToggle > span { display: inline; }
   .productGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--dn-space-12) var(--dn-space-6); }
   .preview article { display: block; }

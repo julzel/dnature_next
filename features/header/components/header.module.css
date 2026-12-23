@@ -172,6 +172,7 @@
   }
 }
 
+@media (max-width: 479px) { .actions .account { display:none; } }
 @media (max-width: 375px) {
   .header { --header-gap: var(--dn-space-1); --header-gutter: var(--dn-space-3); }
   .actions { gap: 0; }

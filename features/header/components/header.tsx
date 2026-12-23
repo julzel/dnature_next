@@ -1,5 +1,6 @@
 "use client";
 
+import { HeaderHeart } from "@/features/favorites/header-heart";
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Search, UserRound } from "lucide-react";
@@ -101,12 +102,13 @@ export function Header({ solid = false }: { solid?: boolean }) {
               </Suspense>
             </nav>
             <div className={styles.actions}>
-              <a href="/mi-dnature" className={styles.actionControl} aria-label="Mi DNAture, mi cuenta" title="Mi DNAture">
+              <a href="/mi-dnature" className={`${styles.actionControl} ${styles.account}`} aria-label="Mi DNAture, mi cuenta" title="Mi DNAture">
                 <UserRound size={22} strokeWidth={1.5} aria-hidden="true" />
               </a>
               <Suspense fallback={<CartDrawer className={styles.actionControl} />}>
                 <ActiveCartDrawer className={styles.actionControl} />
               </Suspense>
+              <Suspense fallback={null}><HeaderHeart className={styles.actionControl} /></Suspense>
               <button
                 ref={searchButton}
                 className={styles.actionControl}

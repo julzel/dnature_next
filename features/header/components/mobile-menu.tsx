@@ -99,6 +99,7 @@ export function MobileMenu({ buttonClassName, onOpen }: MobileMenuProps) {
           <Suspense fallback={<HeaderLinks onNavigate={handleClose} />}>
             <ActiveHeaderLinks onNavigate={handleClose} />
           </Suspense>
+          <a href="/mi-dnature" onClick={handleClose}>Mi DNAture</a>
         </nav>
       </dialog>
     </>

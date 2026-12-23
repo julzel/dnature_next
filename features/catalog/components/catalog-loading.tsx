@@ -14,11 +14,11 @@ export function CatalogLoading() {
         <div className={styles.skeletonContent} aria-hidden="true">
           <div className={styles.tools}>
             <div className={styles.searchForm}>
-              <span className={styles.skeletonSearchLabel}>Buscar productos</span>
               <div className={`${formControl.control} ${styles.searchControl}`}>
                 <span className={`${styles.skeletonBlock} ${styles.skeletonSearchText}`} />
               </div>
             </div>
+            <span className={`${styles.skeletonBlock} ${styles.skeletonSortControl}`} />
             <span className={styles.skeletonMobileFilter} />
           </div>
           <div className={styles.collectionLayout}>
@@ -33,13 +33,6 @@ export function CatalogLoading() {
               </div>
             </aside>
             <div className={styles.collection}>
-              <div className={styles.resultHeading}>
-                <h2>Deshidratados</h2>
-                <div className={styles.skeletonSort}>
-                  <span>Ordenar</span>
-                  <span className={`${styles.skeletonBlock} ${styles.skeletonSortControl}`} />
-                </div>
-              </div>
               <ul className={styles.productGrid}>
                 {skeletonItems.map((item) => <CatalogProductSkeleton key={item} />)}
               </ul>

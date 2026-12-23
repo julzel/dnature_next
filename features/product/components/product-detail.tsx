@@ -37,7 +37,7 @@ export function ProductDetail({ product }: { product: ProductDetailData }) {
         <ProductIdentity name={product.name} />
         <ProductGallery images={product.images} name={product.name} />
         <div className={styles.summary}>
-          <ProductOptions parentSku={product.sku} />
+          <ProductOptions name={product.name} parentSku={product.sku} />
         </div>
       </div>
       <ProductTabs tabs={[
