@@ -151,3 +151,7 @@
   .mobileFilterToggle, .filters .viewResults, .clearSearch { display: none; }
   .skeletonContent { display: none; }
 }
+
+@media (width < 640px) {
+  .mobileFilterToggle { border-radius: var(--dn-icon-radius); }
+}

@@ -3,13 +3,14 @@ import { headerLinks } from "../data/navigation";
 import navEffect from "@/components/center-out-nav-link.module.css";
 import styles from "./header-links.module.css";
 
-type HeaderLinksProps = {
+export type HeaderLinksProps = {
+  links?: readonly { href: string; label: string }[];
   activeHref?: string;
   onNavigate?: () => void;
 };
 
-export function HeaderLinks({ activeHref, onNavigate }: HeaderLinksProps) {
-  return headerLinks.map(({ href, label }) => (
+export function HeaderLinks({ links = headerLinks, activeHref, onNavigate }: HeaderLinksProps) {
+  return links.map(({ href, label }) => (
     <Link
       key={href}
       href={href}

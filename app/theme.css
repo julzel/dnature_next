@@ -13,6 +13,7 @@
   --dn-space-20: 80px;
 
   --dn-radius: 0;
+  --dn-icon-radius: 50%;
   --dn-field-radius: 8px;
   --dn-shadow: none;
   --dn-page-gutter: var(--dn-space-4);

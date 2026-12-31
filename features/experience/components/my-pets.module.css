@@ -18,3 +18,7 @@
 .create { display: inline-flex; align-items: center; min-block-size: 48px; padding: 12px 24px; border: 2px solid #092f39; font-weight: 700; text-decoration: none; }
 .page :focus-visible { outline-color: #092f39; }
 @media (min-width: 1024px) { .manage span { display: inline; } .manage { padding-inline: 24px; } }
+
+@media (width < 1024px) {
+  .manage { border-radius: var(--dn-icon-radius); }
+}

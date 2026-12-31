@@ -35,7 +35,7 @@ img { display: block; max-width: 100%; }
 .text-link svg { width: 19px; }
 .text-link:hover { text-decoration: underline; }
 .text-button { background: transparent; border: 0; padding: 0; text-decoration: underline; }
-.icon-button { width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: var(--dn-radius); }
+.icon-button { width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: var(--dn-icon-radius); }
 .icon-button:hover { background: #edf5f5; }
 .brand-bar { background: var(--dn-surface-dark); color: #fff; font-size: 11px; }
 .brand-bar > div { display: flex; justify-content: space-between; align-items: center; min-height: 34px; gap: 20px; }

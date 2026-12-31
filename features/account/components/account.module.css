@@ -158,3 +158,7 @@
   font-weight: 700;
   color: var(--dn-surface-dark);
 }
+
+@media (width < 640px) {
+  .tools .link, button.inline { border-radius: var(--dn-icon-radius); }
+}

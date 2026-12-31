@@ -153,3 +153,7 @@
   font-size: clamp(1.25rem, 3vw, 1.875rem);
   line-height: 1.2;
 }
+
+@media (width < 640px) {
+  button.backButton, button.editButton { border-radius: var(--dn-icon-radius); }
+}

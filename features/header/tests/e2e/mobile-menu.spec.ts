@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/", { waitUntil: "commit" });
-  await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Perro", exact: true })).toBeVisible();
+  await page.goto("/", { waitUntil: "load" });
+  await expect(page.getByRole("button", { name: "Abrir menú", exact: true })).toBeVisible();
 });
 
 test("mobile menu sits beside search, traps focus, and closes with Escape", async ({ page }) => {
@@ -17,12 +17,17 @@ test("mobile menu sits beside search, traps focus, and closes with Escape", asyn
   await menu.click();
   const drawer = page.getByRole("dialog", { name: "Menú", exact: true });
   const close = drawer.getByRole("button", { name: "Cerrar menú", exact: true });
+  await expect(close).toHaveCSS("border-radius", "50%");
   await expect(drawer).toBeVisible();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await expect(close).toBeFocused();
-  expect((await drawer.boundingBox())!.x).toBe(0);
+  expect((await drawer.boundingBox())!.x).toBe(70);
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
   await expect(drawer).toHaveCSS("transition-duration", "0s");
+  const firstLink = drawer.getByRole("link").first();
+  await expect(firstLink).toHaveAccessibleName("Mi DNAture");
+  await expect(firstLink).toHaveAttribute("href", "/mi-dnature");
+  await expect(firstLink).toHaveCSS("text-transform", "uppercase");
   await close.press("Shift+Tab");
   await expect(drawer.getByRole("link", { name: "Contacto", exact: true })).toBeFocused();
   await page.keyboard.press("Tab");
@@ -34,7 +39,7 @@ test("mobile menu sits beside search, traps focus, and closes with Escape", asyn
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 });
 
-test("drawer slides from the left and dismisses through its backdrop and close button", async ({ page }, testInfo) => {
+test("drawer slides from the right and dismisses through its backdrop and close button", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const menu = page.getByRole("button", { name: "Abrir menú", exact: true });
   await menu.click();
@@ -46,10 +51,12 @@ test("drawer slides from the left and dismisses through its backdrop and close b
     return frames;
   });
   expect(transforms).toBeDefined();
-  expect(transforms![0]).toMatch(/-320|\-100%/);
-  expect((await drawer.boundingBox())!.x).toBe(0);
+  expect(transforms![0]).toMatch(/(?<!-)(320px|100%)/);
+  expect((await drawer.boundingBox())!.x).toBe(70);
   await page.screenshot({ path: testInfo.outputPath("mobile-menu-open.png") });
-  await page.mouse.click(380, 400);
+  await page.mouse.click(20, 400);
+  await expect(drawer).toHaveAttribute("data-closing", "");
+  await expect.poll(async () => (await drawer.boundingBox())?.x).toBeGreaterThan(70);
   await expect(drawer).not.toBeVisible();
   await menu.click();
   await drawer.getByRole("button", { name: "Cerrar menú", exact: true }).click();
@@ -71,8 +78,8 @@ test("search blocks the background menu; the drawer still navigates and dismisse
   const drawer = page.getByRole("dialog", { name: "Menú", exact: true });
   await drawer.getByRole("link", { name: "Nosotros", exact: true }).click();
   await expect(page).toHaveURL("/nosotros");
-  await page.goto("/", { waitUntil: "commit" });
-  await expect(page.locator("#experiencia-personalizada").getByRole("button", { name: "Perro", exact: true })).toBeVisible();
+  await page.goto("/", { waitUntil: "load" });
+  await expect(page.getByRole("button", { name: "Abrir menú", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Abrir menú", exact: true }).click();
   await page.setViewportSize({ width: 1024, height: 768 });
   await expect(drawer).not.toBeVisible();

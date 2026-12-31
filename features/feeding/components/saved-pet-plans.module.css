@@ -31,3 +31,7 @@
   .summary { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--dn-space-6); }
   .edit span, .editProfile span { display: inline; }
 }
+
+@media (width < 720px) {
+  button.edit, button.editProfile { border-radius: var(--dn-icon-radius); }
+}

@@ -55,7 +55,7 @@
 .cta:disabled { opacity: .5; cursor: not-allowed; }
 
 @media (max-width: 1023px) {
-  .cta[data-mobile-icon="true"] { justify-content: center; min-inline-size: 48px; }
+  .cta[data-mobile-icon="true"] { border-radius: var(--dn-icon-radius); justify-content: center; min-inline-size: 48px; }
   .cta[data-mobile-icon="true"] .label { display: none; }
   .cta[data-mobile-icon="true"][data-tone="dark"] svg { color: var(--dn-surface-dark); }
 }

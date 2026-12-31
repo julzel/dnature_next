@@ -23,3 +23,5 @@
   .cue svg { animation: nudge 1.8s ease-in-out 3; }
   @keyframes nudge { 50% { translate: 0 var(--dn-space-1); } }
 }
+
+.cue { border-radius: var(--dn-icon-radius); }

@@ -30,3 +30,7 @@
 .secondaryActions span { display: none; }
 @media (min-width: 1024px) { .secondaryActions span { display: inline; } }
 @media (prefers-reduced-motion: reduce) { .field input, .field textarea { transition: none; } }
+
+@media (width < 1024px) {
+  .secondaryActions button { border-radius: var(--dn-icon-radius); }
+}

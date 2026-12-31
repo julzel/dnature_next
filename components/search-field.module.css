@@ -23,3 +23,7 @@
     .field:focus-within::after { transform: scaleX(0); }
   }
 }
+
+@media (width < 640px) {
+  .action { border-radius: var(--dn-icon-radius); }
+}

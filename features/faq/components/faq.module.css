@@ -153,3 +153,7 @@
 .explore[data-searching="true"] .topicHeading svg { inline-size: 24px; block-size: 24px; }
 .explore[data-searching="true"] .topicHeading h3 { font-size: 20px; }
 .explore[data-searching="true"] .topicHeading p { display: none; }
+
+@media (width < 1024px) {
+  .reset { border-radius: var(--dn-icon-radius); }
+}

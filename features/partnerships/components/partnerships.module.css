@@ -66,3 +66,7 @@
   .socialLinks a { padding-inline: var(--dn-space-3); }
 }
 @media (prefers-reduced-motion: reduce) { .socialLinks a { transition: none; } }
+
+@media (width < 1024px) {
+  .socialLinks a { border-radius: var(--dn-icon-radius); }
+}

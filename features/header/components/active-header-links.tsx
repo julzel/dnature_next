@@ -3,9 +3,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { headerLinks } from "../data/navigation";
-import { HeaderLinks } from "./header-links";
+import { HeaderLinks, type HeaderLinksProps } from "./header-links";
 
-export function ActiveHeaderLinks({ onNavigate }: { onNavigate?: () => void }) {
+export function ActiveHeaderLinks({ links = headerLinks, onNavigate }: Omit<HeaderLinksProps, "activeHref">) {
   const pathname = usePathname();
   const [contactVisible, setContactVisible] = useState(false);
 
@@ -26,7 +26,7 @@ export function ActiveHeaderLinks({ onNavigate }: { onNavigate?: () => void }) {
   const activeHref = pathname === "/"
     ? (contactVisible ? "/#contacto" : undefined)
     : pathname.startsWith("/producto/") ? "/productos"
-    : headerLinks.find(({ href }) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`)))?.href;
+    : links.find(({ href }) => !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`)))?.href;
 
-  return <HeaderLinks activeHref={activeHref} onNavigate={onNavigate} />;
+  return <HeaderLinks links={links} activeHref={activeHref} onNavigate={onNavigate} />;
 }

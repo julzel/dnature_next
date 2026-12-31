@@ -90,8 +90,7 @@
 }
 
 .actionControl {
-  composes: link from "../../../components/center-out-nav-link.module.css";
-  --nav-ink: var(--dn-brand-teal);
+  position: relative;
 
   display: grid;
   place-items: center;
@@ -99,7 +98,7 @@
   inline-size: 44px;
   block-size: 44px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--dn-icon-radius);
   background: transparent;
   color: var(--header-blue);
 }
@@ -128,16 +127,14 @@
   color: #fff;
 }
 
-.actionControl::before {
-  content: none;
-}
-
-.actionControl:is(:active, [aria-expanded="true"])::after {
-  transform: scaleX(1);
+.header .actionControl:is(:hover, :active, :focus-visible, [aria-expanded="true"], [aria-current="page"]) {
+  background: color-mix(in srgb, var(--dn-brand-teal) 12%, var(--dn-surface-cool));
+  color: var(--dn-text-primary);
+  border: 1px solid var(--dn-brand-teal);
 }
 
 .actionControl:focus-visible {
-  outline: 3px solid var(--dn-focus-ring);
+  outline: 2px solid var(--dn-focus-ring);
 }
 
 .header:not([data-light-background]) .navigation a:focus-visible,

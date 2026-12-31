@@ -29,8 +29,9 @@ for (const width of [320, 1024, 1440]) {
       const hover = await appearance(cart);
       await search.hover();
       expect(await appearance(search)).toEqual(hover);
-      expect(hover.radius).toBe("0px");
-      expect(hover.color).toBe(path === "/" ? "rgb(255, 255, 255)" : "rgb(32, 50, 55)");
+      expect(hover.radius).toBe("50%");
+      expect(hover.border).toBe("1px solid rgb(0, 169, 181)");
+      expect(hover.color).toBe("rgb(32, 50, 55)");
       expect(hover.iconWidth).toBe("22px");
       await page.mouse.move(0, 200);
       await page.keyboard.press("Tab");
@@ -39,7 +40,7 @@ for (const width of [320, 1024, 1440]) {
       await search.focus();
       expect(await appearance(search)).toEqual(focus);
       expect(focus.outline).toContain("solid");
-      expect(focus.outline).toContain("3px");
+      expect(focus.outline).toContain("2px");
       await search.evaluate((element: HTMLButtonElement) => element.blur());
       const pressed = [];
       for (const control of [cart, search]) {
@@ -54,6 +55,8 @@ for (const width of [320, 1024, 1440]) {
       await search.click();
       await expect(search).toHaveAttribute("aria-expanded", "true");
       const expanded = await appearance(search);
+      const closeSearch = page.getByRole("button", { name: "Cerrar búsqueda", exact: true });
+      await expect(closeSearch).toHaveCSS("border-radius", width < 640 ? "50%" : "0px");
       expect(expanded.background).toBe(hover.background);
       expect(expanded.color).toBe(hover.color);
       await page.keyboard.press("Escape");
@@ -69,6 +72,6 @@ for (const width of [320, 1024, 1440]) {
     await page.goto("/carrito");
     const currentCart = page.getByRole("banner").getByRole("button", { name: /^Carrito,/ });
     await expect(currentCart).toHaveAttribute("aria-current", "page");
-    await expect.poll(() => currentCart.evaluate((button) => getComputedStyle(button, "::after").backgroundColor)).toBe("rgb(0, 169, 181)");
+    await expect(currentCart).toHaveCSS("border-bottom-color", "rgb(0, 169, 181)");
   });
 }

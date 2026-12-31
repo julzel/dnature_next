@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { Suspense, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { mobileHeaderLinks } from "../data/navigation";
 import { HeaderLinks } from "./header-links";
 import { ActiveHeaderLinks } from "./active-header-links";
 import styles from "./mobile-menu.module.css";
@@ -24,10 +25,28 @@ export function MobileMenu({ buttonClassName, onOpen }: MobileMenuProps) {
   }
 
   function handleClose() {
-    dialog.current?.close();
+    const element = dialog.current;
+    if (!element?.open || element.hasAttribute("data-closing")) return;
+
+    // Keep the modal and its backdrop in the top layer until the slide finishes.
+    element.setAttribute("data-closing", "");
+    const transitions = element.getAnimations();
+    if (!transitions.length) {
+      element.close();
+      return;
+    }
+    void Promise.allSettled(transitions.map((transition) => transition.finished)).then(() => {
+      if (element.hasAttribute("data-closing")) element.close();
+    });
+  }
+
+  function handleCancel(event: React.SyntheticEvent<HTMLDialogElement>) {
+    event.preventDefault();
+    handleClose();
   }
 
   function handleClosed() {
+    dialog.current?.removeAttribute("data-closing");
     setOpen(false);
   }
 
@@ -85,6 +104,7 @@ export function MobileMenu({ buttonClassName, onOpen }: MobileMenuProps) {
         id="mobile-menu"
         className={styles.drawer}
         aria-labelledby="mobile-menu-title"
+        onCancel={handleCancel}
         onClose={handleClosed}
         onClick={handleBackdropClick}
         onKeyDown={handleKeyDown}
@@ -96,10 +116,9 @@ export function MobileMenu({ buttonClassName, onOpen }: MobileMenuProps) {
           </button>
         </div>
         <nav className={styles.navigation} aria-label="Navegación móvil">
-          <Suspense fallback={<HeaderLinks onNavigate={handleClose} />}>
-            <ActiveHeaderLinks onNavigate={handleClose} />
+          <Suspense fallback={<HeaderLinks links={mobileHeaderLinks} onNavigate={handleClose} />}>
+            <ActiveHeaderLinks links={mobileHeaderLinks} onNavigate={handleClose} />
           </Suspense>
-          <a href="/mi-dnature" onClick={handleClose}>Mi DNAture</a>
         </nav>
       </dialog>
     </>

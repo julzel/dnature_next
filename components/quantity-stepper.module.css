@@ -42,3 +42,5 @@
 .stepper button:disabled { color: var(--dn-text-secondary); cursor: not-allowed; }
 .stepper input:focus { outline: none; }
 .stepper button:focus-visible { outline-offset: -3px; }
+
+.stepper button { border-radius: var(--dn-icon-radius); }

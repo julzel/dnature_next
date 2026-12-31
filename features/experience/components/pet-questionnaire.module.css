@@ -291,3 +291,7 @@
     animation: none;
   }
 }
+
+@media (width < 640px) {
+  button.back, button.next { border-radius: var(--dn-icon-radius); }
+}

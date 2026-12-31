@@ -141,3 +141,7 @@
 }
 .saveAccount { display: inline-flex; align-items: center; gap: var(--dn-space-2); margin-block-start: var(--dn-space-3); min-block-size: 44px; font-size: .9375rem; font-weight: 750; color: var(--dn-surface-dark); }
 .comparison .lowest { padding-inline-start: var(--dn-space-4); margin-block: var(--dn-space-6); border-inline-start: 4px solid var(--dn-brand-orange); color: var(--dn-surface-dark); font-size: .9375rem; }
+
+@media (width < 640px) {
+  button.edit { border-radius: var(--dn-icon-radius); }
+}

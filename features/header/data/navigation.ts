@@ -5,3 +5,8 @@ export const headerLinks = [
   { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
   { href: "/#contacto", label: "Contacto" },
 ] as const;
+
+export const mobileHeaderLinks = [
+  { href: "/mi-dnature", label: "Mi DNAture" },
+  ...headerLinks,
+] as const;

@@ -42,3 +42,5 @@
     .drawer[open]::backdrop { background-color: transparent; }
   }
 }
+
+.close { border-radius: var(--dn-icon-radius); }
